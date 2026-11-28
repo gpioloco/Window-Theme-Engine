@@ -2,7 +2,7 @@ use crate::palette::{mix, readable};
 use crate::theme::{Appearance, Palette, Rgb};
 use eframe::egui::*;
 
-pub const CONTROL_HEIGHT: f32 = 36.0;
+pub const CONTROL_HEIGHT: f32 = 32.0;
 
 pub fn color([r, g, b]: Rgb) -> Color32 {
     Color32::from_rgb(r, g, b)
@@ -14,13 +14,13 @@ pub fn title(s: impl Into<String>, size: f32) -> RichText {
     RichText::new(s).font(strong(size))
 }
 pub fn small(s: impl Into<String>) -> RichText {
-    RichText::new(s).monospace().size(11.5).weak()
+    RichText::new(s).monospace().size(12.0).weak()
 }
 pub fn muted(s: impl Into<String>) -> RichText {
-    RichText::new(s).weak().size(14.0)
+    RichText::new(s).weak().size(13.0)
 }
 pub fn button(ui: &mut Ui, label: &str, primary: bool) -> Response {
-    control(ui, label, primary, 120.0)
+    control(ui, label, primary, 108.0)
 }
 
 /// Buttons sharing a row use the same width and baseline.
@@ -41,7 +41,7 @@ pub fn control(ui: &mut Ui, label: &str, emphasized: bool, width: f32) -> Respon
             Button::new(title(label, 14.0).color(ink))
                 .fill(fill)
                 .stroke(stroke)
-                .corner_radius(6)
+                .corner_radius(4)
                 .min_size(vec2(width, CONTROL_HEIGHT))
                 .wrap_mode(TextWrapMode::Extend),
         )
@@ -49,8 +49,48 @@ pub fn control(ui: &mut Ui, label: &str, emphasized: bool, width: f32) -> Respon
     if response.hovered() || response.has_focus() {
         ui.painter().rect_stroke(
             response.rect,
-            6,
+            4,
             Stroke::new(1.5_f32, ui.visuals().hyperlink_color),
+            StrokeKind::Inside,
+        );
+    }
+    response
+}
+
+/// Navigation and view choices use an underline, leaving filled buttons for actions.
+pub fn tab(ui: &mut Ui, label: &str, selected: bool, width: f32) -> Response {
+    let v = ui.visuals();
+    let ink = if selected {
+        v.text_color()
+    } else {
+        v.weak_text_color()
+    };
+    let response = ui
+        .add(
+            Button::new(RichText::new(label).size(14.0).color(ink))
+                .selected(selected)
+                .frame(false)
+                .min_size(vec2(width, CONTROL_HEIGHT)),
+        )
+        .on_hover_cursor(CursorIcon::PointingHand);
+    if selected || response.hovered() {
+        let r = response.rect;
+        let line = if selected {
+            ui.visuals().hyperlink_color
+        } else {
+            ui.visuals().weak_text_color()
+        };
+        ui.painter().hline(
+            r.left() + 4.0..=r.right() - 4.0,
+            r.bottom() - 1.0,
+            Stroke::new(2.0_f32, line),
+        );
+    }
+    if response.has_focus() {
+        ui.painter().rect_stroke(
+            response.rect,
+            4,
+            Stroke::new(1.0_f32, ui.visuals().hyperlink_color),
             StrokeKind::Inside,
         );
     }
@@ -92,35 +132,45 @@ pub fn appearance(ctx: &Context, mode: Appearance, palette: &Palette) {
         Visuals::light()
     };
     let p = palette;
-    v.panel_fill = color(p.background);
-    v.window_fill = color(p.surface);
-    v.extreme_bg_color = color(p.background);
-    v.override_text_color = Some(color(readable(p.text, p.surface)));
-    v.weak_text_color = Some(color(readable(p.muted, p.surface)));
-    v.hyperlink_color = color(readable(p.accent, p.surface));
+    let (base, raised, text, muted) = if dark {
+        (24, 34, 235, 166)
+    } else {
+        (249, 239, 32, 93)
+    };
+    let background = mix([base; 3], p.background, 0.09);
+    let surface = mix([raised; 3], p.surface, 0.10);
+    let text = mix([text; 3], p.text, 0.08);
+    let muted = mix([muted; 3], p.muted, 0.10);
+    v.panel_fill = color(background);
+    v.window_fill = color(surface);
+    v.extreme_bg_color = color(background);
+    v.override_text_color = Some(color(readable(text, surface)));
+    v.weak_text_color = Some(color(readable(muted, surface)));
+    v.hyperlink_color = color(readable(p.accent, background));
     v.selection.bg_fill = color(p.accent);
-    v.selection.stroke = Stroke::new(1.0_f32, color(readable(p.text, p.accent)));
-    let outline = Stroke::new(1.0_f32, color(mix(p.surface, p.muted, 0.40)));
+    v.selection.stroke = Stroke::new(1.0_f32, color(readable(text, p.accent)));
+    let outline = Stroke::new(1.0_f32, color(mix(surface, text, 0.16)));
     v.window_stroke = outline;
     v.widgets.noninteractive.bg_stroke = outline;
     v.widgets.noninteractive.fg_stroke.color = v.text_color();
     for (widget, amount) in [
-        (&mut v.widgets.inactive, 0.12),
-        (&mut v.widgets.hovered, 0.28),
-        (&mut v.widgets.active, 0.42),
+        (&mut v.widgets.inactive, 0.0),
+        (&mut v.widgets.hovered, 0.08),
+        (&mut v.widgets.active, 0.14),
     ] {
-        let fill = mix(p.surface, p.accent, amount);
+        let fill = mix(surface, p.accent, amount);
         widget.bg_fill = color(fill);
         widget.weak_bg_fill = color(fill);
         widget.bg_stroke = outline;
-        widget.fg_stroke.color = color(readable(p.text, fill));
+        widget.fg_stroke.color = color(readable(text, fill));
+        widget.corner_radius = CornerRadius::same(4);
     }
     style.spacing.item_spacing = vec2(8.0, 8.0);
-    style.spacing.interact_size.y = 28.0;
-    style.spacing.button_padding = vec2(10.0, 5.0);
+    style.spacing.interact_size.y = 24.0;
+    style.spacing.button_padding = vec2(8.0, 4.0);
     style
         .text_styles
-        .insert(TextStyle::Body, FontId::proportional(15.0));
+        .insert(TextStyle::Body, FontId::proportional(14.0));
     style
         .text_styles
         .insert(TextStyle::Button, FontId::proportional(14.0));
@@ -160,30 +210,12 @@ pub fn photo(p: &Painter, rect: Rect, texture: &TextureHandle, radius: CornerRad
     p.add(epaint::RectShape::filled(rect, radius, Color32::WHITE).with_texture(texture.id(), uv));
 }
 
-pub fn swatches(p: &Painter, rect: Rect, colors: [Rgb; 6]) {
-    let gap = 3.0;
-    let w = (rect.width() - 5.0 * gap) / 6.0;
-    for (i, c) in colors.into_iter().enumerate() {
-        let r = Rect::from_min_size(
-            rect.min + vec2(i as f32 * (w + gap), 0.0),
-            vec2(w, rect.height()),
-        );
-        p.rect_filled(r, 2, color(c));
-        p.rect_stroke(
-            r,
-            2,
-            Stroke::new(0.7_f32, Color32::from_black_alpha(26)),
-            StrokeKind::Inside,
-        );
-    }
-}
-
 pub fn editor_sample(p: &Painter, rect: Rect, t: &crate::theme::Theme) {
     let q = &t.palette;
     let ink = |source| color(crate::exovoid::ink(t.mode, source));
     let scale = (rect.width() / 630.0)
-        .min((rect.height() - 100.0) / 139.0)
-        .clamp(0.68, 1.65);
+        .min((rect.height() - 32.0) / 139.0)
+        .clamp(0.92, 1.65);
     let r = Rect::from_center_size(rect.center(), vec2(355.0, 139.0) * scale);
     p.rect_filled(
         r.translate(vec2(0.0, 5.0)),

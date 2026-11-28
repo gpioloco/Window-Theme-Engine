@@ -322,8 +322,7 @@ impl App {
             .frame(
                 Frame::new()
                     .fill(style.visuals.window_fill)
-                    .stroke(style.visuals.widgets.noninteractive.bg_stroke)
-                    .inner_margin(Margin::symmetric(margin, 10)),
+                    .inner_margin(Margin::symmetric(margin, 8)),
             )
             .show(ctx, |ui| {
                 let narrow = ui.available_width() < 630.0;
@@ -331,15 +330,16 @@ impl App {
                     let (mark, _) = ui
                         .allocate_exact_size(vec2(CONTROL_HEIGHT, CONTROL_HEIGHT), Sense::hover());
                     logo(ui.painter(), mark, p);
-                    ui.label(title("WTE", 27.0));
+                    ui.label(title("WTE", 20.0));
                     if ui.available_width() > 880.0 {
                         ui.label(muted("Window Theme Engine"));
                     }
                     if !narrow {
-                        self.navigation(ui, 120.0);
+                        ui.add_space(12.0);
+                        self.navigation(ui, 96.0);
                     }
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        if button(ui, "New theme", true).clicked() {
+                        if button(ui, "New theme", false).clicked() {
                             self.start_edit(true);
                         }
                         let mode = self.library.app_mode;
@@ -369,7 +369,7 @@ impl App {
 
     fn navigation(&mut self, ui: &mut Ui, width: f32) {
         for (page, label) in [(Page::Library, "Library"), (Page::Editor, "Theme editor")] {
-            if control(ui, label, self.page == page, width).clicked() {
+            if tab(ui, label, self.page == page, width).clicked() {
                 if page == Page::Editor && self.draft.is_none() {
                     self.start_edit(false);
                 } else {
@@ -380,24 +380,136 @@ impl App {
     }
 
     fn library_ui(&mut self, ui: &mut Ui, height: f32) {
-        let bottom = ui.cursor().top() + height;
-        let selected = self.current();
         let width = ui.available_width();
-        let compact = width < 715.0;
-        let action_width = if width < 630.0 {
-            (width - ui.spacing().item_spacing.x) * 0.5
-        } else {
-            190.0
-        };
-        let actions = |ui: &mut Ui| {
-            if control(ui, "Theme from wallpaper…", false, action_width)
+        if width < 760.0 {
+            self.theme_list(ui, None);
+            ui.separator();
+            self.theme_workspace(ui, (width * 0.58).clamp(208.0, 360.0));
+            return;
+        }
+        let sidebar = (width * 0.25).clamp(232.0, 300.0);
+        let gap = 20.0;
+        ui.horizontal_top(|ui| {
+            ui.spacing_mut().item_spacing.x = gap;
+            column(ui, sidebar, |ui| self.theme_list(ui, Some(height)));
+            column(ui, width - sidebar - gap, |ui| {
+                self.theme_workspace(ui, (height - 208.0).max(212.0));
+            });
+        });
+    }
+
+    fn theme_list(&mut self, ui: &mut Ui, height: Option<f32>) {
+        ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
+        let top = ui.cursor().top();
+        ui.label(title("Theme library", 24.0));
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 4.0;
+            for (filter, label, width) in [
+                (Filter::All, "All themes", 76.0),
+                (Filter::Presets, "Presets", 64.0),
+                (Filter::Custom, "Custom", 64.0),
+            ] {
+                if tab(ui, label, self.filter == filter, width).clicked() {
+                    self.filter = filter;
+                }
+            }
+        });
+        let list_height =
+            height.map_or(168.0, |h| (h - (ui.cursor().top() - top) - 96.0).max(168.0));
+        ScrollArea::vertical()
+            .id_salt("theme-collection")
+            .max_height(list_height)
+            .min_scrolled_height(list_height)
+            .auto_shrink([false, height.is_none()])
+            .show(ui, |ui| {
+                ui.set_min_width(ui.available_width());
+                ui.spacing_mut().item_spacing.y = 4.0;
+                let mut empty = true;
+                for t in self.themes() {
+                    let custom = t.id.starts_with("custom-");
+                    if (self.filter == Filter::Presets && custom)
+                        || (self.filter == Filter::Custom && !custom)
+                    {
+                        continue;
+                    }
+                    empty = false;
+                    let active = t.id == self.library.selected;
+                    let (r, response) =
+                        ui.allocate_exact_size(vec2(ui.available_width(), 52.0), Sense::click());
+                    response.widget_info(|| {
+                        WidgetInfo::selected(WidgetType::SelectableLabel, true, active, &t.name)
+                    });
+                    if active || response.hovered() {
+                        ui.painter().rect_filled(
+                            r,
+                            4,
+                            if active {
+                                ui.visuals().window_fill
+                            } else {
+                                ui.visuals().widgets.hovered.weak_bg_fill
+                            },
+                        );
+                    }
+                    if active {
+                        ui.painter().rect_filled(
+                            Rect::from_min_size(r.min + vec2(0.0, 8.0), vec2(3.0, 36.0)),
+                            1,
+                            ui.visuals().hyperlink_color,
+                        );
+                    }
+                    let thumb = Rect::from_min_size(r.min + vec2(12.0, 8.0), vec2(52.0, 36.0));
+                    self.preview(ui, thumb, &t, CornerRadius::same(3), false);
+                    let text = Rect::from_min_max(
+                        pos2(thumb.right() + 12.0, r.top() + 5.0),
+                        r.max - vec2(8.0, 3.0),
+                    );
+                    let mut labels =
+                        ui.new_child(UiBuilder::new().max_rect(text).sense(Sense::hover()));
+                    labels.spacing_mut().item_spacing.y = 1.0;
+                    labels.add(
+                        Label::new(title(&t.name, 15.0))
+                            .truncate()
+                            .selectable(false),
+                    );
+                    labels.add(Label::new(muted(theme_kind(&t)).size(12.0)).selectable(false));
+                    if response.has_focus() {
+                        ui.painter().rect_stroke(
+                            r,
+                            4,
+                            Stroke::new(1.0_f32, ui.visuals().hyperlink_color),
+                            StrokeKind::Inside,
+                        );
+                    }
+                    if response
+                        .on_hover_cursor(CursorIcon::PointingHand)
+                        .on_hover_text(&t.name)
+                        .clicked()
+                        && !active
+                    {
+                        self.library.selected = t.id.clone();
+                        if let Err(e) = self.store.save(&self.library) {
+                            self.message =
+                                Some(("Could not save theme selection".into(), format!("{e:#}")));
+                        }
+                    }
+                }
+                if empty {
+                    ui.label(muted("No custom themes yet"));
+                    if button(ui, "Create a theme", false).clicked() {
+                        self.start_edit(true);
+                    }
+                }
+            });
+        ui.separator();
+        let mut actions = |ui: &mut Ui, width| {
+            if control(ui, "Theme from wallpaper…", false, width)
                 .on_hover_text("Create a theme from a wallpaper")
                 .clicked()
             {
                 self.choose_wallpaper(ui.ctx(), PickFor::NewTheme);
             }
             ui.add_enabled_ui(self.job.is_none(), |ui| {
-                if control(ui, "Restore", false, action_width)
+                if control(ui, "Restore", false, width)
                     .on_hover_text("Restore settings from before WTE applied a theme")
                     .clicked()
                 {
@@ -405,93 +517,60 @@ impl App {
                 }
             });
         };
-        page_heading(ui, "Theme library", actions);
-        let h = if compact {
-            (height * 0.60).max(400.0)
+        if height.is_none() {
+            let width = (ui.available_width() - ui.spacing().item_spacing.x) * 0.5;
+            ui.horizontal(|ui| actions(ui, width));
         } else {
-            ((height - 100.0) * 0.61).max(236.0)
-        };
-        let (rect, _) = ui.allocate_exact_size(vec2(width, h), Sense::hover());
-        let (left, right, photo_corners, detail_corners) = if compact {
-            let y = rect.bottom() - 201.0;
-            (
-                Rect::from_min_max(rect.min, pos2(rect.right(), y)),
-                Rect::from_min_max(pos2(rect.left(), y), rect.max),
-                CornerRadius {
-                    nw: 10,
-                    ne: 10,
-                    sw: 0,
-                    se: 0,
+            actions(ui, ui.available_width());
+        }
+    }
+
+    fn theme_workspace(&mut self, ui: &mut Ui, photo_height: f32) {
+        let selected = self.current();
+        ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
+        ui.horizontal(|ui| {
+            let width = ui.available_width();
+            let actions_width = 216.0 + ui.spacing().item_spacing.x;
+            column(
+                ui,
+                width - actions_width - ui.spacing().item_spacing.x,
+                |ui| {
+                    ui.spacing_mut().item_spacing.y = 0.0;
+                    ui.add(Label::new(title(&selected.name, 28.0)).truncate())
+                        .on_hover_text(&selected.name);
+                    ui.label(muted(theme_kind(&selected)));
                 },
-                CornerRadius {
-                    nw: 0,
-                    ne: 0,
-                    sw: 10,
-                    se: 10,
-                },
-            )
-        } else {
-            let split = rect.right() - (width * 0.36).clamp(316.0, 540.0);
-            (
-                Rect::from_min_max(rect.min, pos2(split, rect.bottom())),
-                Rect::from_min_max(pos2(split, rect.top()), rect.max),
-                CornerRadius {
-                    nw: 10,
-                    sw: 10,
-                    ne: 0,
-                    se: 0,
-                },
-                CornerRadius {
-                    nw: 0,
-                    sw: 0,
-                    ne: 10,
-                    se: 10,
-                },
-            )
-        };
-        self.preview(ui, left, &selected, photo_corners, true);
-        let palette = &selected.palette;
-        let ink = color(palette::readable(palette.text, palette.background));
-        let quiet = color(palette::readable(palette.muted, palette.background));
-        ui.painter()
-            .rect_filled(right, detail_corners, color(palette.background));
-        ui.painter().rect_stroke(
-            rect,
-            10,
-            ui.visuals().widgets.noninteractive.bg_stroke,
-            StrokeKind::Inside,
-        );
-        let inner = right.shrink2(vec2(18.0, 14.0));
-        let mut info = ui.new_child(
-            UiBuilder::new()
-                .id_salt("details")
-                .max_rect(inner)
-                .layout(Layout::top_down(Align::Min)),
-        );
-        info.spacing_mut().item_spacing.y = 5.0;
-        let builtin = !selected.id.starts_with("custom-");
-        info.label(
-            RichText::new(format!(
-                "{}  ·  {}",
-                if builtin { "Preset" } else { "Custom" },
-                selected.mode.label()
-            ))
-            .size(13.0)
-            .color(quiet),
-        );
-        info.add(
-            Label::new(title(&selected.name, if compact { 26.0 } else { 32.0 }).color(ink))
-                .truncate(),
-        )
-        .on_hover_text(&selected.name);
-        let (sw, _) = info.allocate_exact_size(vec2(info.available_width(), 16.0), Sense::hover());
-        swatches(info.painter(), sw, selected.palette.colors());
-        info.label(
-            RichText::new(format!("Accent  {}", hex(selected.palette.accent)))
-                .monospace()
-                .size(12.0)
-                .color(quiet),
-        );
+            );
+            let label = if self.job.is_some() {
+                "Working…"
+            } else {
+                "Apply theme"
+            };
+            if button(ui, "Edit theme", false).clicked() {
+                self.start_edit(false);
+            }
+            let apply = ui
+                .add_enabled_ui(self.job.is_none(), |ui| button(ui, label, true))
+                .inner;
+            let apply = if selected.vscode && selected.code_theme.trim().is_empty() {
+                apply.on_hover_text(format!(
+                    "VS Code uses {}. On first use WTE installs the bundled theme through VS Code.",
+                    crate::exovoid::name(selected.mode)
+                ))
+            } else {
+                apply
+            };
+            if apply.clicked() {
+                let t = selected.clone();
+                self.start_job(
+                    ui.ctx(),
+                    format!("Apply results · {}", t.name),
+                    move |root| apply::run(root, &t),
+                );
+            }
+        });
+        self.workspace_preview(ui, &selected, photo_height);
+        palette_readout(ui, &selected);
         let components = [
             (selected.desktop, "Windows"),
             (selected.vscode, "VS Code"),
@@ -506,183 +585,17 @@ impl App {
         .into_iter()
         .filter_map(|(on, name)| on.then_some(name))
         .collect::<Vec<_>>()
-        .join("  ·  ");
-        info.label(RichText::new(components).size(13.0).color(ink));
-        let buttons = Rect::from_min_max(pos2(inner.left(), inner.bottom() - 37.0), inner.max);
-        let mut actions = ui.new_child(
-            UiBuilder::new()
-                .max_rect(buttons)
-                .layout(Layout::left_to_right(Align::Center)),
-        );
-        let label = if self.job.is_some() {
-            "Working…"
-        } else {
-            "Apply theme"
-        };
-        let action_width = (inner.width() - actions.spacing().item_spacing.x) * 0.5;
-        let apply = actions
-            .add_enabled_ui(self.job.is_none(), |ui| {
-                control(ui, label, true, action_width)
-            })
-            .inner;
-        let apply = if selected.vscode && selected.code_theme.trim().is_empty() {
-            apply.on_hover_text(format!(
-                "VS Code uses {}. On first use WTE installs the bundled theme through VS Code.",
-                crate::exovoid::name(selected.mode)
-            ))
-        } else {
-            apply
-        };
-        if apply.clicked() {
-            let t = selected.clone();
-            self.start_job(
-                ui.ctx(),
-                format!("Apply results · {}", t.name),
-                move |root| apply::run(root, &t),
-            );
-        }
-        if control(&mut actions, "Edit theme", false, action_width).clicked() {
-            self.start_edit(false);
-        }
-        ui.add_space(18.0);
-        ui.horizontal(|ui| {
-            ui.label(title("Collection", 23.0));
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                for (f, label) in [
-                    (Filter::Custom, "Custom"),
-                    (Filter::Presets, "Presets"),
-                    (Filter::All, "All themes"),
-                ] {
-                    let active = f == self.filter;
-                    let resp = control(ui, label, active, 96.0);
-                    if resp.clicked() {
-                        self.filter = f;
-                    }
-                }
-            });
-        });
-        ui.add_space(6.0);
-        let themes: Vec<_> = self
-            .themes()
-            .into_iter()
-            .filter(|t| match self.filter {
-                Filter::All => true,
-                Filter::Custom => t.id.starts_with("custom-"),
-                Filter::Presets => !t.id.starts_with("custom-"),
-            })
-            .collect();
-        if themes.is_empty() {
-            Frame::new()
-                .fill(ui.visuals().window_fill)
-                .inner_margin(18)
-                .corner_radius(7)
-                .show(ui, |ui| {
-                    ui.label(title("Your custom collection is empty", 18.0));
-                    if control(ui, "Create a theme", true, 140.0).clicked() {
-                        self.start_edit(true);
-                    }
-                });
-            return;
-        }
-        let cols = ((width + 8.0) / 220.0).floor().max(1.0) as usize;
-        let cols = cols.min(themes.len());
-        let rows = themes.len().div_ceil(cols);
-        let card_height =
-            ((bottom - ui.cursor().top() - (rows - 1) as f32 * ui.spacing().item_spacing.y)
-                / rows as f32)
-                .max(135.0);
-        let card_width = (width - ui.spacing().item_spacing.x * (cols - 1) as f32) / cols as f32;
-        for row in themes.chunks(cols) {
-            ui.horizontal(|ui| {
-                for t in row {
-                    let (r, resp) =
-                        ui.allocate_exact_size(vec2(card_width, card_height), Sense::click());
-                    resp.widget_info(|| WidgetInfo::labeled(WidgetType::Button, true, &t.name));
-                    ui.painter().rect_filled(r, 7, ui.visuals().window_fill);
-                    let pic = Rect::from_min_max(
-                        r.min + vec2(1.0, 1.0),
-                        pos2(r.right() - 1.0, r.bottom() - 50.0),
-                    );
-                    self.preview(
-                        ui,
-                        pic,
-                        t,
-                        CornerRadius {
-                            nw: 7,
-                            ne: 7,
-                            sw: 0,
-                            se: 0,
-                        },
-                        false,
-                    );
-                    let active = t.id == self.library.selected;
-                    let p = ui
-                        .painter()
-                        .with_clip_rect(r.shrink(2.0).intersect(ui.clip_rect()));
-                    let y = r.bottom() - 26.0;
-                    let text_rect = Rect::from_min_max(
-                        pos2(r.left() + 12.0, y - 15.0),
-                        pos2(r.right() - 91.0, y + 16.0),
-                    );
-                    p.with_clip_rect(text_rect.intersect(ui.clip_rect())).text(
-                        pos2(text_rect.left(), y),
-                        Align2::LEFT_CENTER,
-                        &t.name,
-                        strong(17.0),
-                        ui.visuals().text_color(),
-                    );
-                    for (i, c) in [t.palette.surface, t.palette.accent, t.palette.secondary]
-                        .into_iter()
-                        .enumerate()
-                    {
-                        p.circle_filled(pos2(r.right() - 59.0 + i as f32 * 18.0, y), 6.0, color(c));
-                    }
-                    ui.painter().rect_stroke(
-                        r,
-                        7,
-                        Stroke::new(
-                            if active { 2.0_f32 } else { 1.0_f32 },
-                            if active {
-                                ui.visuals().hyperlink_color
-                            } else if resp.hovered() {
-                                ui.visuals().weak_text_color()
-                            } else {
-                                ui.visuals().widgets.noninteractive.bg_stroke.color
-                            },
-                        ),
-                        StrokeKind::Inside,
-                    );
-                    if active {
-                        let badge = Rect::from_min_size(r.min + vec2(9.0, 9.0), vec2(65.0, 20.0));
-                        p.rect_filled(badge, 10, ui.visuals().window_fill);
-                        p.text(
-                            badge.center(),
-                            Align2::CENTER_CENTER,
-                            "Selected",
-                            strong(11.0),
-                            ui.visuals().hyperlink_color,
-                        );
-                    }
-                    if resp.on_hover_cursor(CursorIcon::PointingHand).clicked()
-                        && self.library.selected != t.id
-                    {
-                        self.library.selected = t.id.clone();
-                        if let Err(e) = self.store.save(&self.library) {
-                            self.message =
-                                Some(("Could not save theme selection".into(), format!("{e:#}")));
-                        }
-                    }
-                }
-            });
-        }
+        .join(" · ");
+        ui.label(muted(format!("Applies to   {components}")));
     }
+
     fn preview(
         &mut self,
         ui: &mut Ui,
         rect: Rect,
         t: &Theme,
         radius: CornerRadius,
-        controls: bool,
+        full_preview: bool,
     ) {
         match self.photos.get(ui.ctx(), t) {
             Ok(texture) => photo(ui.painter(), rect, &texture, radius),
@@ -692,52 +605,43 @@ impl App {
                     radius,
                     ui.visuals().widgets.noninteractive.bg_stroke.color,
                 );
-                ui.painter().text(
-                    rect.center(),
-                    Align2::CENTER_CENTER,
-                    "Wallpaper unavailable",
-                    FontId::proportional(15.0),
-                    ui.visuals().text_color(),
-                );
+                if full_preview {
+                    ui.painter().text(
+                        rect.center(),
+                        Align2::CENTER_CENTER,
+                        "Wallpaper unavailable",
+                        FontId::proportional(15.0),
+                        ui.visuals().text_color(),
+                    );
+                }
                 ui.interact(rect, ui.id().with((&t.id, "error")), Sense::hover())
                     .on_hover_text(error);
             }
         }
-        if !controls {
-            return;
-        }
-        if self.show_code {
+        if full_preview && self.show_code {
             editor_sample(ui.painter(), rect, t);
         }
-        let labels = Rect::from_min_size(rect.min + vec2(12.0, 12.0), vec2(188.0, CONTROL_HEIGHT));
-        let mut switches = ui.new_child(
-            UiBuilder::new()
-                .max_rect(labels)
-                .id_salt("preview-mode")
-                .layout(Layout::left_to_right(Align::Center)),
-        );
-        switches.spacing_mut().item_spacing.x = 4.0;
-        for (code, name) in [(false, "Wallpaper"), (true, "Editor")] {
-            if control(&mut switches, name, self.show_code == code, 92.0).clicked() {
-                self.show_code = code;
+    }
+
+    fn workspace_preview(&mut self, ui: &mut Ui, t: &Theme, height: f32) {
+        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::hover());
+        self.preview(ui, r, t, CornerRadius::same(6), true);
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 4.0;
+            for (code, name, width) in [(false, "Wallpaper", 80.0), (true, "Editor", 56.0)] {
+                if tab(ui, name, self.show_code == code, width).clicked() {
+                    self.show_code = code;
+                }
             }
-        }
-        let byline = match &t.wallpaper {
-            Wallpaper::Bundled(p) => format!("Photo by {}", p.credit()),
-            Wallpaper::Local(_) => String::from("Custom wallpaper"),
-        };
-        let pos = rect.left_bottom() + vec2(14.0, -12.0);
-        let galley =
-            ui.painter()
-                .layout_no_wrap(byline, FontId::proportional(12.0), Color32::WHITE);
-        let box_rect = Rect::from_min_size(
-            pos - vec2(0.0, galley.size().y + 8.0),
-            galley.size() + vec2(14.0, 8.0),
-        );
-        ui.painter()
-            .rect_filled(box_rect, 3, Color32::from_black_alpha(156));
-        ui.painter()
-            .galley(box_rect.min + vec2(7.0, 4.0), galley, Color32::WHITE);
+            let credit = match &t.wallpaper {
+                Wallpaper::Bundled(p) => format!("Photo by {}", p.credit()),
+                Wallpaper::Local(_) => String::from("Custom wallpaper"),
+            };
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                ui.add(Label::new(muted(&credit).size(12.0)).truncate())
+                    .on_hover_text(credit);
+            });
+        });
     }
     fn editor_ui(&mut self, ui: &mut Ui, height: f32) {
         let Some(mut draft) = self.draft.take() else {
@@ -750,37 +654,43 @@ impl App {
             save = button(ui, "Save theme", true).clicked();
         });
         let width = ui.available_width();
-        let gap = ui.spacing().item_spacing.x;
-        if width < 785.0 {
-            self.editor_photo(ui, t, (width * 0.55).max(210.0));
-            self.wallpaper_section(ui, t);
-            effects_section(ui, t);
-            name_section(ui, t);
-            self.palette_section(ui, t);
+        let gap = 20.0;
+        let body_height = (height - 56.0).max(264.0);
+        if width < 760.0 {
+            self.workspace_preview(ui, t, (width * 0.56).clamp(208.0, 340.0));
+            self.editor_settings(ui, t);
             components_section(ui, t);
-        } else if width < 1310.0 {
-            ui.columns(2, |cols| {
-                self.editor_photo(&mut cols[0], t, (height - 377.0).max(235.0));
-                self.wallpaper_section(&mut cols[0], t);
-                effects_section(&mut cols[0], t);
-                name_section(&mut cols[1], t);
-                self.palette_section(&mut cols[1], t);
-                components_section(&mut cols[1], t);
-            });
         } else {
-            let photo_width = (width - 2.0 * gap) * 0.44;
-            let settings_width = (width - photo_width - 2.0 * gap) / 2.0;
+            let wide = width >= 1320.0;
+            let settings = (width * 0.235).clamp(276.0, 360.0);
+            let components = if wide {
+                (width * 0.22).clamp(284.0, 376.0)
+            } else {
+                0.0
+            };
+            let preview = width - settings - gap - if wide { components + gap } else { 0.0 };
             ui.horizontal_top(|ui| {
-                column(ui, photo_width, |ui| {
-                    self.editor_photo(ui, t, (height - 200.0).max(235.0));
-                    self.wallpaper_section(ui, t);
+                ui.spacing_mut().item_spacing.x = gap;
+                column(ui, settings, |ui| {
+                    inspector(ui, "theme-settings", body_height, |ui| {
+                        self.editor_settings(ui, t);
+                        if !wide {
+                            components_section(ui, t);
+                        }
+                    });
                 });
-                column(ui, settings_width, |ui| {
-                    name_section(ui, t);
-                    self.palette_section(ui, t);
-                    effects_section(ui, t);
+                column(ui, preview, |ui| {
+                    let caption_height = if preview < 480.0 { 164.0 } else { 104.0 };
+                    self.workspace_preview(ui, t, (body_height - caption_height).max(180.0));
+                    palette_readout(ui, t);
                 });
-                column(ui, settings_width, |ui| components_section(ui, t));
+                if wide {
+                    column(ui, components, |ui| {
+                        inspector(ui, "component-settings", body_height, |ui| {
+                            components_section(ui, t)
+                        });
+                    });
+                }
             });
         }
         self.draft = Some(draft);
@@ -788,10 +698,13 @@ impl App {
             self.message = Some(("Could not save theme".into(), format!("{e:#}")));
         }
     }
-    fn editor_photo(&mut self, ui: &mut Ui, t: &Theme, height: f32) {
-        let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::hover());
-        self.preview(ui, rect, t, CornerRadius::same(8), true);
+    fn editor_settings(&mut self, ui: &mut Ui, t: &mut Theme) {
+        name_section(ui, t);
+        self.wallpaper_section(ui, t);
+        effects_section(ui, t);
+        self.palette_section(ui, t);
     }
+
     fn wallpaper_section(&mut self, ui: &mut Ui, t: &mut Theme) {
         section(ui, "Wallpaper", |ui| {
             let selected = match &t.wallpaper {
@@ -824,7 +737,7 @@ impl App {
                 let mut mode = t.mode;
                 let width = (ui.available_width() - ui.spacing().item_spacing.x) * 0.5;
                 for value in [Appearance::Light, Appearance::Dark] {
-                    if control(ui, value.label(), mode == value, width).clicked() {
+                    if tab(ui, value.label(), mode == value, width).clicked() {
                         mode = value;
                     }
                 }
@@ -962,34 +875,80 @@ impl App {
     }
 }
 
-fn page_heading(ui: &mut Ui, name: &str, actions: impl FnOnce(&mut Ui)) {
-    if ui.available_width() < 630.0 {
-        ui.label(title(name, 30.0));
-        ui.allocate_ui_with_layout(
-            vec2(ui.available_width(), CONTROL_HEIGHT),
-            Layout::right_to_left(Align::Center),
-            actions,
-        );
+fn theme_kind(t: &Theme) -> String {
+    let source = if t.id.starts_with("custom-") {
+        "Custom"
     } else {
-        ui.horizontal(|ui| {
-            ui.label(title(name, 30.0));
-            ui.with_layout(Layout::right_to_left(Align::Center), actions);
-        });
+        "Preset"
+    };
+    format!("{source} · {}", t.mode.label())
+}
+
+fn palette_readout(ui: &mut Ui, t: &Theme) {
+    let colors = t.palette.colors();
+    let roles = [
+        "Background",
+        "Surface",
+        "Muted",
+        "Accent",
+        "Secondary",
+        "Text",
+    ];
+    let columns = if ui.available_width() < 480.0 { 3 } else { 6 };
+    for row in (0..6).step_by(columns) {
+        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 52.0), Sense::hover());
+        let w = r.width() / columns as f32;
+        for col in 0..columns {
+            let i = row + col;
+            let left = r.left() + col as f32 * w;
+            let origin = pos2(left, r.top());
+            ui.painter().rect_filled(
+                Rect::from_min_size(origin, vec2(w, 8.0)),
+                0,
+                color(colors[i]),
+            );
+            let label_rect = Rect::from_min_size(origin + vec2(0.0, 12.0), vec2(w, 40.0));
+            let mut labels = ui.new_child(UiBuilder::new().max_rect(label_rect));
+            labels.spacing_mut().item_spacing.y = 1.0;
+            labels.add(Label::new(RichText::new(roles[i]).size(12.0)).truncate());
+            labels.add(Label::new(small(hex(colors[i])).size(11.0)).truncate());
+        }
     }
+}
+
+fn page_heading(ui: &mut Ui, name: &str, actions: impl FnOnce(&mut Ui)) {
+    ui.horizontal(|ui| {
+        ui.label(title(name, 24.0));
+        ui.with_layout(Layout::right_to_left(Align::Center), actions);
+    });
     ui.add_space(4.0);
 }
+
 fn column(ui: &mut Ui, width: f32, body: impl FnOnce(&mut Ui)) {
     ui.allocate_ui_with_layout(vec2(width, 0.0), Layout::top_down(Align::Min), |ui| {
         ui.set_width(width);
+        ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
         body(ui);
     });
+}
+
+fn inspector(ui: &mut Ui, id: &str, height: f32, body: impl FnOnce(&mut Ui)) {
+    ScrollArea::vertical()
+        .id_salt(id)
+        .max_height(height)
+        .min_scrolled_height(height)
+        .auto_shrink([false, false])
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            body(ui);
+        });
 }
 fn name_section(ui: &mut Ui, t: &mut Theme) {
     section(ui, "Theme name", |ui| {
         ui.add(
             TextEdit::singleline(&mut t.name)
                 .background_color(ui.visuals().panel_fill)
-                .margin(Margin::symmetric(7, 5))
+                .margin(Margin::symmetric(8, 6))
                 .desired_width(f32::INFINITY)
                 .char_limit(64)
                 .hint_text("Theme name"),
@@ -1008,7 +967,7 @@ fn components_section(ui: &mut Ui, t: &mut Theme) {
         ui.checkbox(&mut t.desktop, "Windows wallpaper, accent and mode");
         ui.checkbox(&mut t.vscode, "Visual Studio Code");
         if t.vscode {
-            ui.add(TextEdit::singleline(&mut t.code_theme).background_color(ui.visuals().panel_fill).margin(Margin::symmetric(7,5)).hint_text("ExoVoid, or installed VS Code theme").desired_width(f32::INFINITY)).on_hover_text("Leave blank to use ExoVoid syntax with your palette. WTE installs the bundled ExoVoid theme through VS Code on first use.");
+            ui.add(TextEdit::singleline(&mut t.code_theme).background_color(ui.visuals().panel_fill).margin(Margin::symmetric(8,6)).hint_text("ExoVoid, or installed VS Code theme").desired_width(f32::INFINITY)).on_hover_text("Leave blank to use ExoVoid syntax with your palette. WTE installs the bundled ExoVoid theme through VS Code on first use.");
         }
         if t.vscode && t.code_theme.trim().is_empty() {
             ui.label(muted(
@@ -1020,7 +979,7 @@ fn components_section(ui: &mut Ui, t: &mut Theme) {
             ui.add(
                 TextEdit::singleline(&mut t.vim_scheme)
                     .background_color(ui.visuals().panel_fill)
-                    .margin(Margin::symmetric(7, 5))
+                    .margin(Margin::symmetric(8, 6))
                     .hint_text("ExoVoid syntax, or installed colorscheme")
                     .desired_width(f32::INFINITY),
             )
@@ -1055,18 +1014,11 @@ fn components_section(ui: &mut Ui, t: &mut Theme) {
     });
 }
 fn section(ui: &mut Ui, name: &str, body: impl FnOnce(&mut Ui)) {
-    Frame::new()
-        .fill(ui.visuals().window_fill)
-        .stroke(ui.visuals().widgets.noninteractive.bg_stroke)
-        .corner_radius(7)
-        .inner_margin(14)
-        .show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            ui.label(title(name, 17.0));
-            ui.add_space(2.0);
-            body(ui);
-        });
-    ui.add_space(3.0);
+    ui.label(title(name, 16.0));
+    body(ui);
+    ui.add_space(4.0);
+    ui.separator();
+    ui.add_space(4.0);
 }
 fn effect(ui: &mut Ui, label: &str, value: &mut u8) {
     ui.horizontal(|ui| {
@@ -1146,9 +1098,9 @@ impl eframe::App for App {
             self.styled = Some((mode, palette.clone()));
         }
         let margin = if ctx.content_rect().width() < 750.0 {
-            14
+            16
         } else if ctx.content_rect().width() > 1450.0 {
-            30
+            28
         } else {
             24
         };
