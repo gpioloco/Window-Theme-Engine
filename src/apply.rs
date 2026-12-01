@@ -130,7 +130,7 @@ pub struct Report {
     pub entries: Vec<Entry>,
 }
 impl Report {
-    fn record(&mut self, component: &'static str, result: Result<String>) {
+    pub(crate) fn record(&mut self, component: &'static str, result: Result<String>) {
         let (detail, error) = match result {
             Ok(s) => (s, false),
             Err(e) => (format!("{e:#}"), true),
@@ -479,15 +479,21 @@ mod platform {
             );
             return;
         };
-        terminal_settings(report, point, t, backups, base.data_local_dir());
+        terminal_settings(
+            report,
+            point,
+            |s| crate::terminal::configure(s, t),
+            backups,
+            base.data_local_dir(),
+        );
     }
 }
 
 #[cfg(any(windows, test))]
-fn terminal_settings(
+pub(crate) fn terminal_settings(
     report: &mut Report,
     point: &mut RestorePoint,
-    t: &Theme,
+    edit: impl Fn(&str) -> Result<String>,
     backups: &Path,
     local: &Path,
 ) {
@@ -524,9 +530,7 @@ fn terminal_settings(
             }
             Ok(true) => found = true,
         }
-        let result = edit_settings(point, Component::Terminal, &path, backups, backup, |s| {
-            crate::terminal::configure(s, t)
-        });
+        let result = edit_settings(point, Component::Terminal, &path, backups, backup, &edit);
         report.record(
             label,
             result.map(|changed| {
@@ -579,7 +583,7 @@ fn desktop_components(point: &mut RestorePoint, report: &mut Report, root: &Path
     }
 }
 
-fn restore_point(root: &Path) -> Result<RestorePoint> {
+pub(crate) fn restore_point(root: &Path) -> Result<RestorePoint> {
     let point = RestorePoint::load(root)?;
     #[cfg(windows)]
     {
@@ -666,9 +670,27 @@ pub fn restore(root: &Path) -> Result<Report> {
             Err(e) => report.record(Component::Desktop.name(), Err(e)),
         }
     }
+    // Release font files only after the settings that may refer to them have been restored.
+    point
+        .changes
+        .sort_by_key(|change| !matches!(change, Change::Font { .. }));
     for i in (0..point.changes.len()).rev() {
         let change = &point.changes[i];
         let component = change.component();
+        if matches!(change, Change::Font { .. })
+            && point.changes.iter().any(|other| {
+                matches!(other, Change::WindowsText { .. })
+                    || matches!(
+                        other,
+                        Change::File {
+                            component: Component::Code | Component::Terminal | Component::Neovim,
+                            ..
+                        }
+                    )
+            })
+        {
+            continue;
+        }
         #[cfg(windows)]
         if component == Component::Desktop
             && report
@@ -706,6 +728,10 @@ pub fn restore(root: &Path) -> Result<Report> {
             }
             #[cfg(windows)]
             Change::Desktop { .. } => continue,
+            #[cfg(windows)]
+            Change::Font { filename, registration, sha256 } => crate::fonts::windows::uninstall(filename, registration, sha256),
+            #[cfg(windows)]
+            Change::WindowsText { faces } => crate::fonts::windows::set_text_faces(faces),
             #[cfg(windows)]
             Change::Extension { mode } => platform::remove_extension(*mode),
             #[cfg(not(windows))]
@@ -761,6 +787,7 @@ pub fn restore(root: &Path) -> Result<Report> {
             }
             #[cfg(not(windows))]
             Component::Rillshift => "Restored the Rillshift profile.",
+            Component::Fonts => "Restored the previous Windows font setup.",
             Component::Terminal => "Restored your Windows Terminal settings. Open a fresh tab.",
             Component::Posh => {
                 "Restored the previous prompt file. Reopen the shell. If your profile points directly to the removed WTE file, reselect your previous Oh My Posh config."
@@ -813,7 +840,7 @@ mod tests {
             terminal_settings(
                 &mut report,
                 &mut point,
-                &theme,
+                |s| crate::terminal::configure(s, &theme),
                 &root.join("backups/test"),
                 &local,
             );

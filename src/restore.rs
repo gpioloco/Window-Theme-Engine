@@ -11,6 +11,7 @@ use std::{
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Component {
     Desktop,
+    Fonts,
     Code,
     Neovim,
     Glaze,
@@ -23,6 +24,7 @@ pub enum Component {
 impl Component {
     pub fn name(self) -> &'static str {
         match self {
+            Self::Fonts => "Windows fonts",
             Self::Desktop => "Windows desktop",
             Self::Code => "Visual Studio Code",
             Self::Neovim => "Neovim",
@@ -50,6 +52,14 @@ pub enum Change {
     Desktop {
         theme: PathBuf,
     },
+    Font {
+        filename: String,
+        registration: String,
+        sha256: String,
+    },
+    WindowsText {
+        faces: [String; 5],
+    },
     Extension {
         mode: crate::theme::Appearance,
     },
@@ -58,6 +68,7 @@ impl Change {
     pub fn component(&self) -> Component {
         match self {
             Self::File { component, .. } | Self::Directory { component, .. } => *component,
+            Self::Font { .. } | Self::WindowsText { .. } => Component::Fonts,
             Self::Desktop { .. } => Component::Desktop,
             Self::Extension { .. } => Component::Code,
         }

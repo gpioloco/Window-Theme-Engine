@@ -2,15 +2,15 @@
 
 WTE is a Rust desktop app for Windows 11. Apply one palette across your wallpaper, Windows appearance, mouse pointers, VS Code, Neovim, Windows Terminal, GlazeWM borders, and Rillshift borders and bar accent. Export a matching Oh My Posh prompt and themes for Chrome and Firefox. Start from one of three bundled presets or let WTE pick an accent and build a theme from a photograph. VS Code and Neovim share ExoVoid syntax colors in both modes, with darker ink for light backgrounds.
 
-[Install WTE](#install-wte) · [Build from source](#build-from-source) · [Apply a preset](#apply-a-preset) · [Restore previous settings](#restore-previous-settings) · [Create a custom theme](#create-a-custom-theme) · [Browser setup](#load-a-browser-theme) · [Screenshots](#screenshot-gallery)
+[Install WTE](#install-wte) · [Build from source](#build-from-source) · [Apply a preset](#apply-a-preset) · [Restore previous settings](#restore-previous-settings) · [Create a custom theme](#create-a-custom-theme) · [Nerd Fonts](#nerd-fonts) · [Browser setup](#load-a-browser-theme) · [Screenshots](#screenshot-gallery)
 
 ![WTE’s theme library with the Canopy forest wallpaper selected and the Sienna and Blue Hour presets beside it](docs/screenshots/theme-library.png)
 
 ## Install WTE
 
-Run `WTE-0.8.0-windows-x64-setup.exe`, then open **Window Theme Engine** from Start. Setup installs for your account in `%LOCALAPPDATA%\Programs\WTE`. To upgrade, close WTE and run the new installer. To uninstall, use **Settings → Apps → Installed apps → Window Theme Engine**. Your saved themes, pictures and restore points stay in `%LOCALAPPDATA%\WTE`. If you also want to undo applied themes, use **Library → Restore** before uninstalling.
+Run `WTE-0.9.0-windows-x64-setup.exe`, then open **Window Theme Engine** from Start. Setup installs for your account in `%LOCALAPPDATA%\Programs\WTE`. To upgrade, close WTE and run the new installer. To uninstall, use **Settings → Apps → Installed apps → Window Theme Engine**. Your saved themes, pictures and restore points stay in `%LOCALAPPDATA%\WTE`. If you also want to undo applied themes, use **Library → Restore** before uninstalling.
 
-For portable use, extract `WTE-0.8.0-windows-x64.zip` and double-click `wte.exe`.
+For portable use, extract `WTE-0.9.0-windows-x64.zip` and double-click `wte.exe`.
 
 WTE opens in **Library**. Select a card to preview its wallpaper and use its palette throughout the app. The **App · Light** or **App · Dark** button switches the window appearance independently of the selected theme. WTE remembers both choices. The editor follows draft palette changes as you make them. Each integration is optional. The apply results identify any enabled integration WTE could not find.
 
@@ -35,7 +35,7 @@ Install NSIS 3 on the build machine. On Windows the packager checks the standard
 cargo installer
 ```
 
-Cargo builds the x64 Windows release and packages it as `target/dist/WTE-0.8.0-windows-x64-setup.exe`. A custom `CARGO_TARGET_DIR` moves the `dist` folder there. The installer contains the application, fonts, wallpapers and license notices. It runs offline with standard user permissions.
+Cargo builds the x64 Windows release and packages it as `target/dist/WTE-0.9.0-windows-x64-setup.exe`. A custom `CARGO_TARGET_DIR` moves the `dist` folder there. The installer contains the application, fonts, wallpapers and license notices. It runs offline with standard user permissions.
 
 ### From Linux for Windows x64
 
@@ -115,6 +115,25 @@ The Sienna example below shows the Rillshift bar’s active Notepad indicator an
 
 On **Apply theme**, WTE checks for the selected ExoVoid base. If needed, it passes the bundled upstream 1.4.0 VSIX for dark mode, or a locally generated WTE ExoVoid Light VSIX for light mode, to VS Code’s extension manager. Both packages are declarative and work offline. If WTE cannot find the CLI, **Apply results** shows the local file to select with **Extensions: Install from VSIX…**. Organization extension policies apply. A named editor override skips this installation step.
 
+## Nerd Fonts
+
+Open the **Nerd Fonts** tab to browse all 72 families listed by the official catalog for v3.5.1. Search by patched name or original name and preview the actual letterforms and prompt icons offline. The tab includes a link to the live catalog and each family’s full ZIP for additional variants. [Nerd Fonts downloads](https://www.nerdfonts.com/font-downloads)
+
+1. Choose a family and select where to use it. Leave all targets unchecked to install the font for your account only.
+2. Choose **Download and apply**. WTE fetches the selected family’s compressed archive from the pinned release over HTTPS and verifies its published SHA-256 checksum. It installs one variant, preferring mono, with the styles shown in the preview. Fonts register only for your account. Symbols installs as an icon fallback. Proportional fonts offer Windows and VS Code editor targets. WTE reuses installed families and verified downloads. Font choices are independent of wallpaper and theme switches. [Nerd Fonts v3.5.1](https://github.com/ryanoasis/nerd-fonts/releases/tag/v3.5.1)
+3. Open a new terminal tab or reload your editor. **Library → Restore** restores previous settings and removes font files and registrations WTE added. Fonts you already had and the verified download cache stay available.
+
+| Target | Where the font appears |
+| --- | --- |
+| Classic Windows text | Opt in to change captions, menus, status bars and dialogs that use Windows system text settings. Start, Settings and apps that draw their own text choose their own fonts. [Windows typography](https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography) |
+| Windows Terminal | Sets the default font face and updates profile-specific face overrides. Neovim, lazygit and shell prompts in those profiles inherit the font. Font sizes and weights are preserved. [Terminal font settings](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-appearance#font-face) |
+| VS Code | Sets the editor and integrated terminal fonts in the default Stable user profile. Workspace and named-profile overrides still take precedence. [VS Code terminal fonts](https://code.visualstudio.com/docs/terminal/appearance#_text-style) |
+| Graphical Neovim | Sets `guifont` through a separate startup file in the detected Neovim profile and carries over existing size options. Restart a client that honors `guifont`, such as Neovide. For terminal Neovim, select its host above. [Neovim font options](https://neovim.io/doc/user/options/#%27guifont%27) |
+
+| Official catalog in dark mode | Search by original name in light mode |
+| --- | --- |
+| [![Nerd Fonts catalog with 0xProto selected](docs/screenshots/nerd-fonts.png)](docs/screenshots/nerd-fonts.png) | [![Searching for Atkinson Hyperlegible shows its patched family and application settings](docs/screenshots/nerd-font-search.png)](docs/screenshots/nerd-font-search.png) |
+
 ## Fit a tiled Windows Terminal
 
 If Neovim and lazygit both leave a strip inside the right window border, choose **Edit theme → Components → Fit terminal to tiled windows**, then **Save theme → Apply theme**. Open a fresh Terminal window with the affected profile. This option removes Terminal padding, hides the scrollbar and turns off character-grid snapping. It also updates padding and scrollbar overrides on individual profiles and fills missing default font metrics from the startup profile. This covers a known difference between the profile used to size a new window and the defaults used by directly launched console programs. [Terminal startup sizing discussion](https://github.com/microsoft/terminal/issues/18872)
@@ -176,7 +195,7 @@ WTE stores its restore point under `%LOCALAPPDATA%\WTE`. If you edited a file af
 
 Full restore points begin with version 0.4. WTE can also recover the earliest available VS Code backup from an older release and a GlazeWM backup when its other settings match the current profile. Earlier releases did not capture the original desktop or Neovim state.
 
-WTE runs with the current user’s privileges. Theme switching works offline without a service, scheduled task, startup entry, direct registry edits or editor extension downloads. Setup registers WTE in the current user’s Installed apps list. Local builds of the app and installer are unsigned. An organization’s application-control policy may require an approved or signed build. The repository includes the Rust source, dependency lockfile and Windows privilege manifest for review.
+WTE runs with the current user’s privileges. Theme switching works offline without a service, scheduled task, startup entry, direct registry edits or editor extension downloads. The separate Nerd Fonts installer uses Windows’ HTTPS client and the current user’s standard Fonts registration under `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts`. Setup registers WTE in the current user’s Installed apps list. Local builds of the app and installer are unsigned. An organization’s application-control policy may require an approved or signed build. The repository includes the Rust source, dependency lockfile and Windows privilege manifest for review.
 
 ## Credits
 

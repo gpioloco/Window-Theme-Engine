@@ -1,3 +1,4 @@
+mod font_browser;
 use crate::{
     apply,
     design::*,
@@ -14,10 +15,11 @@ use std::{
     sync::mpsc::{self, Receiver},
 };
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Hash)]
 enum Page {
     Library,
     Editor,
+    Fonts,
 }
 #[derive(Clone, Copy, PartialEq)]
 enum Filter {
@@ -124,6 +126,7 @@ pub struct App {
     styled: Option<(Appearance, Palette)>,
     page: Page,
     filter: Filter,
+    fonts: font_browser::FontBrowser,
     photos: Photos,
     draft: Option<Draft>,
     replace: Option<Theme>,
@@ -144,6 +147,7 @@ impl App {
             styled: None,
             page: Page::Library,
             filter: Filter::All,
+            fonts: Default::default(),
             photos: Photos::default(),
             draft: None,
             replace: None,
@@ -325,7 +329,7 @@ impl App {
                     .inner_margin(Margin::symmetric(margin, 8)),
             )
             .show(ctx, |ui| {
-                let narrow = ui.available_width() < 630.0;
+                let narrow = ui.available_width() < 725.0;
                 ui.horizontal(|ui| {
                     let (mark, _) = ui
                         .allocate_exact_size(vec2(CONTROL_HEIGHT, CONTROL_HEIGHT), Sense::hover());
@@ -361,18 +365,25 @@ impl App {
                     });
                 });
                 if narrow {
-                    let width = (ui.available_width() - ui.spacing().item_spacing.x) * 0.5;
+                    let width = (ui.available_width() - 2.0 * ui.spacing().item_spacing.x) / 3.0;
                     ui.horizontal(|ui| self.navigation(ui, width));
                 }
             });
     }
 
     fn navigation(&mut self, ui: &mut Ui, width: f32) {
-        for (page, label) in [(Page::Library, "Library"), (Page::Editor, "Theme editor")] {
+        for (page, label) in [
+            (Page::Library, "Library"),
+            (Page::Editor, "Theme editor"),
+            (Page::Fonts, "Nerd Fonts"),
+        ] {
             if tab(ui, label, self.page == page, width).clicked() {
                 if page == Page::Editor && self.draft.is_none() {
                     self.start_edit(false);
                 } else {
+                    if page == Page::Fonts {
+                        self.fonts.refresh();
+                    }
                     self.page = page;
                 }
             }
@@ -777,6 +788,7 @@ impl App {
         if let Some((name, rx)) = &self.job {
             match rx.try_recv() {
                 Ok(Ok(report)) => {
+                    self.fonts.refresh();
                     self.report = Some((name.clone(), report));
                     self.job = None;
                 }
@@ -1159,13 +1171,25 @@ impl eframe::App for App {
             .show(ctx, |ui| {
                 let height = ui.available_height();
                 ScrollArea::vertical()
-                    .id_salt(self.page == Page::Editor)
+                    .id_salt(self.page)
                     .auto_shrink([false, false])
                     .show(ui, |ui| {
                         ui.set_width(ui.available_width());
                         match self.page {
                             Page::Library => self.library_ui(ui, height),
                             Page::Editor => self.editor_ui(ui, height),
+                            Page::Fonts => {
+                                if let Some((index, targets)) =
+                                    self.fonts.show(ui, height, self.job.is_some())
+                                {
+                                    let font = &crate::fonts::CATALOG[index];
+                                    self.start_job(
+                                        ui.ctx(),
+                                        format!("{} · Font results", font.label),
+                                        move |root| crate::fonts::apply(root, font, targets),
+                                    );
+                                }
+                            }
                         }
                     });
             });

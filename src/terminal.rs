@@ -189,6 +189,59 @@ mod settings {
         Ok(())
     }
 
+    fn profiles(
+        obj: &CstObject,
+        visit: impl Fn(&CstObject, bool, bool) -> Result<()>,
+    ) -> Result<()> {
+        unique(obj, "profiles")?;
+        let legacy = obj.array_value("profiles");
+        let old_format = legacy.is_some();
+        let list = if old_format {
+            legacy
+        } else {
+            let profiles = object(obj, "profiles")?;
+            let defaults = object(&profiles, "defaults")?;
+            visit(&defaults, true, false)?;
+            unique(&profiles, "list")?;
+            let list = profiles.array_value("list");
+            ensure!(
+                list.is_some() || profiles.get("list").is_none(),
+                "Expected profiles.list to be an array"
+            );
+            list
+        };
+        if let Some(list) = list {
+            for item in list.elements() {
+                let item = item
+                    .as_object()
+                    .context("Expected a Terminal profile object")?;
+                visit(&item, old_format, old_format)?;
+            }
+        }
+        Ok(())
+    }
+
+    pub fn font(input: &str, family: &str) -> Result<String> {
+        let (bom, root) = jsonc(input)?;
+        let obj = root
+            .object_value_or_create()
+            .context("Expected Terminal settings to be an object")?;
+        profiles(&obj, |p, defaults, legacy| {
+            if legacy || p.get("fontFace").is_some() {
+                set(p, "fontFace", family)?;
+            }
+            if !legacy
+                && (defaults
+                    || p.object_value("font")
+                        .is_some_and(|f| f.get("face").is_some()))
+            {
+                set(&object(p, "font")?, "face", family)?;
+            }
+            Ok(())
+        })?;
+        Ok(format!("{bom}{root}"))
+    }
+
     pub fn configure(input: &str, t: &Theme) -> Result<String> {
         let (bom, root) = jsonc(input)?;
         let obj = root
@@ -235,40 +288,18 @@ mod settings {
         if t.terminal_fit {
             set(&obj, "snapToGridOnResize", false)?;
         }
-        unique(&obj, "profiles")?;
-        let legacy = obj.array_value("profiles");
-        let old_format = legacy.is_some();
-        let list = if old_format {
-            legacy
-        } else {
-            let profiles = object(&obj, "profiles")?;
-            let defaults = object(&profiles, "defaults")?;
-            profile(&defaults, t, true)?;
-            if t.terminal_fit {
-                inherit_startup_font(&obj, &profiles, &defaults)?;
-            }
-            unique(&profiles, "list")?;
-            let list = profiles.array_value("list");
-            ensure!(
-                list.is_some() || profiles.get("list").is_none(),
-                "Expected profiles.list to be an array"
-            );
-            list
-        };
-        if let Some(list) = list {
-            for item in list.elements() {
-                let item = item
-                    .as_object()
-                    .context("Expected a Terminal profile object")?;
-                profile(&item, t, old_format)?;
-            }
+        profiles(&obj, |p, defaults, _| profile(p, t, defaults))?;
+        if t.terminal_fit
+            && let Some(profiles) = obj.object_value("profiles")
+        {
+            inherit_startup_font(&obj, &profiles, &object(&profiles, "defaults")?)?;
         }
         Ok(format!("{bom}{root}"))
     }
 }
 
 #[cfg(any(windows, test))]
-pub use settings::configure;
+pub use settings::{configure, font};
 
 #[cfg(test)]
 mod tests {

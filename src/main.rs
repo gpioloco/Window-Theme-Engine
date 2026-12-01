@@ -7,6 +7,7 @@ mod design;
 #[cfg(windows)]
 mod desktop;
 mod exovoid;
+mod fonts;
 #[cfg(any(windows, test))]
 mod nvim;
 mod palette;

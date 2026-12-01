@@ -1,0 +1,2562 @@
+[
+  {
+    "label": "0xProto",
+    "alias": "0xProto",
+    "pack": "0xProto",
+    "bytes": 2275004,
+    "sha256": "3f2d36e4fa8b3af2f97b14b57c5b0f57f4c1bda5a59533fb913a9ff3344db7ce",
+    "classic_family": "0xProto Nerd Font Mono",
+    "family": "0xProto Nerd Font Mono",
+    "faces": [
+      {
+        "file": "0xProtoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "0xProto Nerd Font Mono",
+        "sha256": "9d8f521c75a8aa804a942baa3f6438cbfd311d12d59251af955aa75f51b8e135",
+        "bytes": 2520116
+      },
+      {
+        "file": "0xProtoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "0xProto Nerd Font Mono Bold",
+        "sha256": "77d1c2a6fd7d50686b9896fa476cb759bd9e5644998a959161e18068ae15b642",
+        "bytes": 2518844
+      },
+      {
+        "file": "0xProtoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "0xProto Nerd Font Mono Italic",
+        "sha256": "b99875f3bd1baa47484b101b0efb6f1f13cf7c1027d900d23a414884b897eaac",
+        "bytes": 2558196
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "3270",
+    "alias": "IBM 3270",
+    "pack": "3270",
+    "bytes": 5127512,
+    "sha256": "0be3de53807798fc5bdca90eb972225b0b3880bdd9b505121b3c06750a08b698",
+    "classic_family": "3270 Nerd Font Mono",
+    "family": "3270 Nerd Font Mono",
+    "faces": [
+      {
+        "file": "3270NerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "3270 Nerd Font Mono",
+        "sha256": "c14de7dc63d3af5a9556a5210c5567366707e3938da39daa9bbe3f20e35beeef",
+        "bytes": 2742224
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "AdwaitaMono",
+    "alias": "AdwaitaMono",
+    "pack": "AdwaitaMono",
+    "bytes": 3567360,
+    "sha256": "409118887ec166a2342c184ade6734faf5d236a097742cb7085ff42826a1dd94",
+    "classic_family": "AdwaitaMono Nerd Font Mono",
+    "family": "AdwaitaMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "AdwaitaMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "AdwaitaMono Nerd Font Mono",
+        "sha256": "b87d5879f6d0a75683d1ab8427f8262ddd3b8a75c49c4bf226b3bc48e97d812a",
+        "bytes": 4060440
+      },
+      {
+        "file": "AdwaitaMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "AdwaitaMono Nerd Font Mono Bold",
+        "sha256": "ec7473681fc44c24bba8d6a8a887cb6bc1bad6b57eb2d7577d30d2f131e02c19",
+        "bytes": 4060832
+      },
+      {
+        "file": "AdwaitaMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "AdwaitaMono Nerd Font Mono Italic",
+        "sha256": "1d9a3307b70bb4518d7a01cc3d03035c00ac80385a07291d878e8ef179eb7760",
+        "bytes": 4114836
+      },
+      {
+        "file": "AdwaitaMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "AdwaitaMono Nerd Font Mono Bold Italic",
+        "sha256": "e828caae1987c7b4566bdf993135b5cec73894ce2185a2930f3b7c6df2777784",
+        "bytes": 4121104
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Agave",
+    "alias": "Agave",
+    "pack": "Agave",
+    "bytes": 2429244,
+    "sha256": "0b29420ed47a4cc9bc2743d454ef17ea645ae31e6c348e86154d994b6ccc756e",
+    "classic_family": "Agave Nerd Font Mono",
+    "family": "Agave Nerd Font Mono",
+    "faces": [
+      {
+        "file": "AgaveNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Agave Nerd Font Mono Regular",
+        "sha256": "896711f20d7dcbb915b9e0c0926da5b4eb5e7b2e6d56950d98b62c3d62b5da1a",
+        "bytes": 2681420
+      },
+      {
+        "file": "AgaveNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Agave Nerd Font Mono Bold",
+        "sha256": "5db429658e9d38b6886d2de4dc5b388f2c15c921f28b314c49cb10e93904750b",
+        "bytes": 2602340
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "AnnotationM",
+    "alias": "Annotation Mono",
+    "pack": "AnnotationMono",
+    "bytes": 2868176,
+    "sha256": "bae334fde071ee7450cc8bbdc20fc5663a81466dce54d66f93815a48f59a308c",
+    "classic_family": "AnnotationM NFM",
+    "family": "AnnotationM Nerd Font Mono",
+    "faces": [
+      {
+        "file": "AnnotationMNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "AnnotationM NFM",
+        "sha256": "62008d934ab73fe49c6f2538d2e23d895f7883f9375cb516e92d0261794db924",
+        "bytes": 2415100
+      },
+      {
+        "file": "AnnotationMNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "AnnotationM NFM Bold",
+        "sha256": "58765400a66b856c86b9367385d31db763a36b1c5eda6f2522fabd15dc632bd5",
+        "bytes": 2414824
+      },
+      {
+        "file": "AnnotationMNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "AnnotationM NFM Italic",
+        "sha256": "32221e358cb29fa8dd2fdc9d7fb4e3ac2e211e8c7e6ae36d20d2aae1e4929d64",
+        "bytes": 2416936
+      },
+      {
+        "file": "AnnotationMNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "AnnotationM NFM Bold Italic",
+        "sha256": "1a7692e7f1cac19728b3d26355c01825d99bc835bf69356a517fe9c77304b486",
+        "bytes": 2416636
+      },
+      {
+        "file": "AnnotationMNerdFontMono-BoldOblique.ttf",
+        "style": "BoldOblique",
+        "full": "AnnotationM NFM Bold Oblique",
+        "sha256": "ae40a610a26b1708a1dd4d72a3367c3d6c4692075709629046ab8eeffe02952b",
+        "bytes": 2416804
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "AnonymicePro",
+    "alias": "Anonymous Pro",
+    "pack": "AnonymousPro",
+    "bytes": 2526408,
+    "sha256": "f84f067b4de991a14afdbd498e106239c429a553a27e76a364048638f2e1de70",
+    "classic_family": "AnonymicePro Nerd Font Mono",
+    "family": "AnonymicePro Nerd Font Mono",
+    "faces": [
+      {
+        "file": "AnonymiceProNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "AnonymicePro Nerd Font Mono",
+        "sha256": "173a56f1aaa12a71fd5a411a93411b97524c2a4d290478fab3852164e01764d2",
+        "bytes": 2611480
+      },
+      {
+        "file": "AnonymiceProNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "AnonymicePro Nerd Font Mono Bold",
+        "sha256": "a89ad21396fb52d0126ba3999d3339e5ca44a088e0daed93f55afeef95980d77",
+        "bytes": 2607984
+      },
+      {
+        "file": "AnonymiceProNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "AnonymicePro Nerd Font Mono Italic",
+        "sha256": "753524815354832fb4145604dcd13dc830367d28042784860d43962969877de5",
+        "bytes": 2597936
+      },
+      {
+        "file": "AnonymiceProNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "AnonymicePro Nerd Font Mono Bold Italic",
+        "sha256": "ed7d88f046007226e89e9f2fa0a609072607c5325feaf9fb52a4f606e813e10c",
+        "bytes": 2596356
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Arimo",
+    "alias": "Arimo",
+    "pack": "Arimo",
+    "bytes": 2098324,
+    "sha256": "997706a5e98185d9b0b74ef9593c65c6c3bf775721ade614f0bd156aeca6bace",
+    "classic_family": "Arimo Nerd Font",
+    "family": "Arimo Nerd Font",
+    "faces": [
+      {
+        "file": "ArimoNerdFont-Regular.ttf",
+        "style": "Regular",
+        "full": "Arimo Nerd Font Regular",
+        "sha256": "a6cae94960612218efc285af562db57ea1ed2fe1e7bb1f684582ce610d32eb86",
+        "bytes": 2982952
+      },
+      {
+        "file": "ArimoNerdFont-Bold.ttf",
+        "style": "Bold",
+        "full": "Arimo Nerd Font Bold",
+        "sha256": "e880d65be8468729e655befe915d94eb15fecc4d02df5c87cd49d243500500dd",
+        "bytes": 2991328
+      },
+      {
+        "file": "ArimoNerdFont-Italic.ttf",
+        "style": "Italic",
+        "full": "Arimo Nerd Font Italic",
+        "sha256": "2f4baed02a32ac793dde45da64e6c4d9bd1e664cccf7b2305ca4d9ef86a55282",
+        "bytes": 3004824
+      },
+      {
+        "file": "ArimoNerdFont-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Arimo Nerd Font Bold Italic",
+        "sha256": "022133db0f79a7cfc3e0e81c5ce497cecde49a44b2756a1c923a41ac35653770",
+        "bytes": 3012312
+      }
+    ],
+    "symbol_only": false,
+    "proportional": true
+  },
+  {
+    "label": "AtkynsonMono",
+    "alias": "Atkinson Hyperlegible Mono",
+    "pack": "AtkinsonHyperlegibleMono",
+    "bytes": 3085304,
+    "sha256": "a0fd13eb48ff2c7522f652369d2add4d285903f600525c6bb72be5cf2448ef55",
+    "classic_family": "AtkynsonMono NFM",
+    "family": "AtkynsonMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "AtkynsonMonoNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "AtkynsonMono NFM",
+        "sha256": "a3654b5233ba3f6a6f04fe740d9b544f267cad969e217b1b7a2889e7393cb02c",
+        "bytes": 2320852
+      },
+      {
+        "file": "AtkynsonMonoNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "AtkynsonMono NFM Bold",
+        "sha256": "e0754631c8aa1b7531383e9e0e00e0347171130010157b6c9f1c83319da32ead",
+        "bytes": 2322628
+      },
+      {
+        "file": "AtkynsonMonoNerdFontMono-Italic.otf",
+        "style": "Italic",
+        "full": "AtkynsonMono NFM Italic",
+        "sha256": "c9b61920f1f7316decb8f8b3401a2b7d9da413991641533738f271b9cf815da8",
+        "bytes": 2321716
+      },
+      {
+        "file": "AtkynsonMonoNerdFontMono-BoldItalic.otf",
+        "style": "BoldItalic",
+        "full": "AtkynsonMono NFM Bold Italic",
+        "sha256": "0208b43e2fed1ced3b711c4853bfef0915a84b511f49f07674d13f89af8f35d6",
+        "bytes": 2323216
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "AurulentSansM",
+    "alias": "Aurulent Sans Mono",
+    "pack": "AurulentSansMono",
+    "bytes": 2274720,
+    "sha256": "0cb5bb092b1a8b121762c9e8da70bd2b31a4ebcbc90b85cd34d7f883d7825048",
+    "classic_family": "AurulentSansM Nerd Font Mono",
+    "family": "AurulentSansM Nerd Font Mono",
+    "faces": [
+      {
+        "file": "AurulentSansMNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "AurulentSansM Nerd Font Mono Regular",
+        "sha256": "c87070c7deba6c3984a03a884020d13d85ad615c6cfa84a118f646480f2b47f5",
+        "bytes": 2308360
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "BigBlueTerm",
+    "alias": "BigBlue Terminal",
+    "pack": "BigBlueTerminal",
+    "bytes": 2163648,
+    "sha256": "5c2589a37394459fe2207a6e46ccb5c37a978c51c6a5a2f92985a1356be27846",
+    "classic_family": "BigBlueTermPlus Nerd Font Mono",
+    "family": "BigBlueTermPlus Nerd Font Mono",
+    "faces": [
+      {
+        "file": "BigBlueTermPlusNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "BigBlueTermPlus Nerd Font Mono",
+        "sha256": "7dbbf3d473c77eb137eccf3f09c9c3c61b4cdef890c33110d4fb08ffbf637c7e",
+        "bytes": 2427452
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "BitstromWera",
+    "alias": "Bitstream Vera Sans Mono",
+    "pack": "BitstreamVeraSansMono",
+    "bytes": 2498960,
+    "sha256": "a4827daaa24be2d8f7831b5a65b493fa3ec8e1e92a5076104d8377f94f1b3ada",
+    "classic_family": "BitstromWera Nerd Font Mono",
+    "family": "BitstromWera Nerd Font Mono",
+    "faces": [
+      {
+        "file": "BitstromWeraNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "BitstromWera Nerd Font Mono",
+        "sha256": "60e2b4dbc3b5e9bc7676657412a5db4c19177526bdd1acc6605fbfbeb5007253",
+        "bytes": 2527648
+      },
+      {
+        "file": "BitstromWeraNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "BitstromWera Nerd Font Mono Bold",
+        "sha256": "d51f1b8968c38b581629656998ed0a8a951a384b08d4ef49524d85d9f05341da",
+        "bytes": 2527520
+      },
+      {
+        "file": "BitstromWeraNerdFontMono-Oblique.ttf",
+        "style": "Oblique",
+        "full": "BitstromWera Nerd Font Mono Oblique",
+        "sha256": "532c185ed7ed9de16ac1848367b831ef60338b09b39b1500dadedc8740ac2aa3",
+        "bytes": 2532972
+      },
+      {
+        "file": "BitstromWeraNerdFontMono-BoldOblique.ttf",
+        "style": "BoldOblique",
+        "full": "BitstromWera Nerd Font Mono Bold Oblique",
+        "sha256": "5e171b82f306b69105d471dc7423ee0a4302097cff80cc52e9446f08b010a8d2",
+        "bytes": 2533516
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "BlexMono",
+    "alias": "IBM Plex Mono",
+    "pack": "IBMPlexMono",
+    "bytes": 3172456,
+    "sha256": "3d226683be9fc35f98683837568497f300307bc9b7aefc1617a368f190ef963a",
+    "classic_family": "BlexMono Nerd Font Mono",
+    "family": "BlexMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "BlexMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "BlexMono Nerd Font Mono",
+        "sha256": "9f8fe62fc71c7463677fb8dc6e47fe77aa470649383be0731706f746468b61eb",
+        "bytes": 2456564
+      },
+      {
+        "file": "BlexMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "BlexMono Nerd Font Mono Bold",
+        "sha256": "0f0b5fc5970a8272bfa3a97e4aae465dd91b4da0faa76662635bc7bd1b91731d",
+        "bytes": 2458472
+      },
+      {
+        "file": "BlexMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "BlexMono Nerd Font Mono Italic",
+        "sha256": "10de7ab123ded8e6e43cd4636e34fce6d6ac2c0a30a92af683b4567e9644cc15",
+        "bytes": 2464068
+      },
+      {
+        "file": "BlexMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "BlexMono Nerd Font Mono Bold Italic",
+        "sha256": "b90e11a0b64899b32c250c4a58070ff07357e674f0a7c066b64038a4194d5c9c",
+        "bytes": 2464544
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "CaskaydiaCove",
+    "alias": "Cascadia Code",
+    "pack": "CascadiaCode",
+    "bytes": 3592604,
+    "sha256": "ae598e9401e2846aa3ee364513715de0490b844a4b54f0768991f45f23aa8369",
+    "classic_family": "CaskaydiaCove NFM",
+    "family": "CaskaydiaCove Nerd Font Mono",
+    "faces": [
+      {
+        "file": "CaskaydiaCoveNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "CaskaydiaCove NFM Regular",
+        "sha256": "4e1e371b188bca589ec1ee7df494ca7bbb187c1c38228c059e5705f4029a9dc0",
+        "bytes": 2931984
+      },
+      {
+        "file": "CaskaydiaCoveNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "CaskaydiaCove NFM Bold",
+        "sha256": "fadc873712c25c12f1135709a6675f3a929bd624ddb77aecec3adb8db070592c",
+        "bytes": 2932056
+      },
+      {
+        "file": "CaskaydiaCoveNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "CaskaydiaCove NFM Italic",
+        "sha256": "6d7a0d3eaa4d1c54597f04a560ed516e3cbdbc3e02afa63390eb146875d9979e",
+        "bytes": 2796720
+      },
+      {
+        "file": "CaskaydiaCoveNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "CaskaydiaCove NFM Bold Italic",
+        "sha256": "4652b0cf7c7fdd8b8200d9bf54847c31c560652fc95af46ede697fe65e79a629",
+        "bytes": 2796336
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "CaskaydiaMono",
+    "alias": "Cascadia Mono",
+    "pack": "CascadiaMono",
+    "bytes": 3577856,
+    "sha256": "e4fe0248bbe2558e907d26b55ed287403972f946239a4ea3f7a8afd3365ad6ba",
+    "classic_family": "CaskaydiaMono NFM",
+    "family": "CaskaydiaMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "CaskaydiaMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "CaskaydiaMono NFM Regular",
+        "sha256": "0bc1e80eb7d1c0a1debb433a21da6e686b15556e1d54fcfe47f87f7379276830",
+        "bytes": 2902268
+      },
+      {
+        "file": "CaskaydiaMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "CaskaydiaMono NFM Bold",
+        "sha256": "55fe130e13258d1dfc7b46f373f0a21ef5bdd8cc97b0dfac118e45685f93e516",
+        "bytes": 2902340
+      },
+      {
+        "file": "CaskaydiaMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "CaskaydiaMono NFM Italic",
+        "sha256": "dd7a5723b449417dc815691b4e793f42fbad2ca4395e60c56198a49d5d90f281",
+        "bytes": 2774920
+      },
+      {
+        "file": "CaskaydiaMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "CaskaydiaMono NFM Bold Italic",
+        "sha256": "a8fe6269bec2920d335ff801e1d3b75738029437079eaf12a41e330653ea1450",
+        "bytes": 2774536
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "CodeNewRoman",
+    "alias": "CodeNewRoman",
+    "pack": "CodeNewRoman",
+    "bytes": 4687384,
+    "sha256": "eb902759ff5bc6c4011821c566f4001139c7c571abeb8990f3a3cdfdf661da4e",
+    "classic_family": "CodeNewRoman Nerd Font Mono",
+    "family": "CodeNewRoman Nerd Font Mono",
+    "faces": [
+      {
+        "file": "CodeNewRomanNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "CodeNewRoman Nerd Font Mono",
+        "sha256": "25027ac653b92de5f463c4479f010dbe4683c784bff80c253d89e3a8e05d5025",
+        "bytes": 7370092
+      },
+      {
+        "file": "CodeNewRomanNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "CodeNewRoman Nerd Font Mono Bold",
+        "sha256": "27af1fe22ea423ea13a68fb757306085ec33c83df002f9959f2dc02e511f3971",
+        "bytes": 7375772
+      },
+      {
+        "file": "CodeNewRomanNerdFontMono-Italic.otf",
+        "style": "Italic",
+        "full": "CodeNewRoman Nerd Font Mono Italic",
+        "sha256": "43f177fa2184670899f17a76b0df4b7533d62c44edb37b8d7027e36a2e203839",
+        "bytes": 7408364
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "ComicShannsMono",
+    "alias": "ComicShannsMono",
+    "pack": "ComicShannsMono",
+    "bytes": 2492092,
+    "sha256": "0ca2a0aac547d52a395551a19c2bed0d6ee9541feb06c90cbd48f314ec995045",
+    "classic_family": "ComicShannsMono Nerd Font Mono",
+    "family": "ComicShannsMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "ComicShannsMonoNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "ComicShannsMono Nerd Font Mono",
+        "sha256": "74763d9655f4f446ed7ba145cfcaa27ccf4093d079be9e4dff41027645da0946",
+        "bytes": 2440448
+      },
+      {
+        "file": "ComicShannsMonoNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "ComicShannsMono Nerd Font Mono Bold",
+        "sha256": "6c1db1a424e44f4a2f5a2b483394f746a575d328f7fb800e6dd58f8fc1b8ec43",
+        "bytes": 2432064
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "CommitMono",
+    "alias": "CommitMono",
+    "pack": "CommitMono",
+    "bytes": 2712752,
+    "sha256": "7ee1e16909f0fd05cee30db4299753c33a6134c418c828d6d8523d246ee3f836",
+    "classic_family": "CommitMono Nerd Font Mono",
+    "family": "CommitMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "CommitMonoNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "CommitMono Nerd Font Mono",
+        "sha256": "24776d3423687cb3c18e5872f44678c9c2d0fe9564e50ee393931b80d7663fa5",
+        "bytes": 2409656
+      },
+      {
+        "file": "CommitMonoNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "CommitMono Nerd Font Mono Bold",
+        "sha256": "75c09f6c291d46d3d83031613009ca9696ebee5d4ab87e61cff8cb9060716693",
+        "bytes": 2409408
+      },
+      {
+        "file": "CommitMonoNerdFontMono-Italic.otf",
+        "style": "Italic",
+        "full": "CommitMono Nerd Font Mono Italic",
+        "sha256": "984b18c5ce1b60000fa813cd6db45994ff6f60721839bf4679b11e87788d5405",
+        "bytes": 2416272
+      },
+      {
+        "file": "CommitMonoNerdFontMono-BoldItalic.otf",
+        "style": "BoldItalic",
+        "full": "CommitMono Nerd Font Mono Bold Italic",
+        "sha256": "9205a4541784fbbcca3cf2f01dcd3d7deb6464285cb29b8cd32db929db4906bb",
+        "bytes": 2415216
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Cousine",
+    "alias": "Cousine",
+    "pack": "Cousine",
+    "bytes": 2816276,
+    "sha256": "4fdef49cf4f77b5ba96be58f6304239573b8f679bc64af4a4ea423d5d09c5c33",
+    "classic_family": "Cousine Nerd Font Mono",
+    "family": "Cousine Nerd Font Mono",
+    "faces": [
+      {
+        "file": "CousineNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Cousine Nerd Font Mono Regular",
+        "sha256": "6b00669c50a3d02fd73488325d8ce6a92b5b78a6630fb81220c4f4153799ee9b",
+        "bytes": 2768760
+      },
+      {
+        "file": "CousineNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Cousine Nerd Font Mono Bold",
+        "sha256": "2e79b83192d7195510d46cda6fbe43dd239fb27e48dd0c1f96dd692e08b03ac2",
+        "bytes": 2769704
+      },
+      {
+        "file": "CousineNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Cousine Nerd Font Mono Italic",
+        "sha256": "4c84db6828e9993a1c55bbd8c87644488a5c8fe5a6015bd9ae3e73cf1aeafcef",
+        "bytes": 2777948
+      },
+      {
+        "file": "CousineNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Cousine Nerd Font Mono Bold Italic",
+        "sha256": "7d66052429c7ee353b840ad1d24157968412d8ed6bbab2dc26387bfef7feeb6a",
+        "bytes": 2779364
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "D2KodingLigature",
+    "alias": "D2Coding",
+    "pack": "D2Coding",
+    "bytes": 5351588,
+    "sha256": "acdc66f5df6e64a7e1d41f89930b163da5345cf45f7dd08e41a98da255002c95",
+    "classic_family": "D2KodingLigature Nerd Font Mono",
+    "family": "D2KodingLigature Nerd Font Mono",
+    "faces": [
+      {
+        "file": "D2KodingLigatureNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "D2KodingLigature Nerd Font Mono",
+        "sha256": "7cb0d9ff115ce2de495cfc42768781268652d99548be26f43a9c14f9e566c485",
+        "bytes": 6553296
+      },
+      {
+        "file": "D2KodingLigatureNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "D2KodingLigature Nerd Font Mono Bold",
+        "sha256": "a6635d892bed813bda81427c1859dd766c502894baf82113dae6454deb8735d5",
+        "bytes": 6771448
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "DaddyTimeMono",
+    "alias": "DaddyTimeMono",
+    "pack": "DaddyTimeMono",
+    "bytes": 2218680,
+    "sha256": "d5c67428e6aefe687e3400e5086ff5ad5c5b0c166388a67ba0e94a57a9cc154e",
+    "classic_family": "DaddyTimeMono Nerd Font Mono",
+    "family": "DaddyTimeMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "DaddyTimeMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "DaddyTimeMono Nerd Font Mono",
+        "sha256": "3892fc5dfbe684dbe250ba4fad2cd65ec7595cfe02aead9c5f9f35176426135c",
+        "bytes": 2524300
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "DejaVuSansM",
+    "alias": "DejaVu Sans Mono",
+    "pack": "DejaVuSansMono",
+    "bytes": 2834408,
+    "sha256": "9d3f2d60faa790b101903c2984b89c11397fc63b9ce43f2dcd25ffed4fb44e5f",
+    "classic_family": "DejaVuSansM Nerd Font Mono",
+    "family": "DejaVuSansM Nerd Font Mono",
+    "faces": [
+      {
+        "file": "DejaVuSansMNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "DejaVuSansM Nerd Font Mono",
+        "sha256": "9b55ade625f2d3f2a273ed16d9db2d924ad6236222920f9fd1324941cdc3c712",
+        "bytes": 2814292
+      },
+      {
+        "file": "DejaVuSansMNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "DejaVuSansM Nerd Font Mono Bold",
+        "sha256": "a849a8c8e913f5267b3f189a1e6516e605cbf314c15c5529a2121ec29dcbcc21",
+        "bytes": 2805568
+      },
+      {
+        "file": "DejaVuSansMNerdFontMono-Oblique.ttf",
+        "style": "Oblique",
+        "full": "DejaVuSansM Nerd Font Mono Oblique",
+        "sha256": "20bc4dbea700a9f16c4d648754600904b4a05d4f09d6c7f5ac59b96203260d30",
+        "bytes": 2725560
+      },
+      {
+        "file": "DejaVuSansMNerdFontMono-BoldOblique.ttf",
+        "style": "BoldOblique",
+        "full": "DejaVuSansM Nerd Font Mono Bold Oblique",
+        "sha256": "cc62cb72f6ba32bbea7109262b33aeab8491bfa322c42037f6c3c89da11dda18",
+        "bytes": 2727208
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "DepartureMono",
+    "alias": "DepartureMono",
+    "pack": "DepartureMono",
+    "bytes": 2055128,
+    "sha256": "7d2d86db20730e26ee4fc926e3c64429d6f9da6fce91e74c325fe1c5ee74d9ee",
+    "classic_family": "DepartureMono Nerd Font Mono",
+    "family": "DepartureMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "DepartureMonoNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "DepartureMono Nerd Font Mono",
+        "sha256": "534cb9e9f8292ceec427f8524a92b94f15d798a9d96139f890d63ba4a5284a1d",
+        "bytes": 2278380
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "DroidSansM",
+    "alias": "Droid Sans Mono",
+    "pack": "DroidSansMono",
+    "bytes": 2577052,
+    "sha256": "8e383ba1fde4e413996dcf47fbfaecbf544a7de940147a03af61fccd9ec9b8c4",
+    "classic_family": "DroidSansM Nerd Font Mono",
+    "family": "DroidSansM Nerd Font Mono",
+    "faces": [
+      {
+        "file": "DroidSansMNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "DroidSansM Nerd Font Mono",
+        "sha256": "8fd8bf911e16ceb8ba8482c598898eaba29c28cc21142bc2d58dd5cf424e78d3",
+        "bytes": 2533520
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "EnvyCodeR",
+    "alias": "Envy Code R",
+    "pack": "EnvyCodeR",
+    "bytes": 2422468,
+    "sha256": "911b420bed40268b4eb3c8fc1aedb1ccf498c3496dff645d72a5995f1e65a9a3",
+    "classic_family": "EnvyCodeR Nerd Font Mono",
+    "family": "EnvyCodeR Nerd Font Mono",
+    "faces": [
+      {
+        "file": "EnvyCodeRNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "EnvyCodeR Nerd Font Mono",
+        "sha256": "60a953d5ce8423b5d8234a13e5275b434fff0fff6007b5426ba096d408ef2e5d",
+        "bytes": 2546792
+      },
+      {
+        "file": "EnvyCodeRNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "EnvyCodeR Nerd Font Mono Bold",
+        "sha256": "3e0b7cff76a2d81db01a4c5082d9e1e809b5705cebd2a9874d7d23f5cefe3951",
+        "bytes": 2540732
+      },
+      {
+        "file": "EnvyCodeRNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "EnvyCodeR Nerd Font Mono Italic",
+        "sha256": "c52d109ca1655745fe4facd78f2ff62f7ee7c201b6bbc5fdf4b8b26a4e467916",
+        "bytes": 2537100
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "FantasqueSansM",
+    "alias": "Fantasque Sans Mono",
+    "pack": "FantasqueSansMono",
+    "bytes": 2678608,
+    "sha256": "e7e0d7bd558a4e1cc0b448b8dfc6ae0bb7977683aaab6ddab24761e274d0a3dc",
+    "classic_family": "FantasqueSansM Nerd Font Mono",
+    "family": "FantasqueSansM Nerd Font Mono",
+    "faces": [
+      {
+        "file": "FantasqueSansMNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "FantasqueSansM Nerd Font Mono Regular",
+        "sha256": "5c6baeb053844f734e9b7e1d22e0cd696322d6708729ce90829680e55475121f",
+        "bytes": 2621328
+      },
+      {
+        "file": "FantasqueSansMNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "FantasqueSansM Nerd Font Mono Bold",
+        "sha256": "272a979b6588f261bd904fbeae6cb04d546db8d16deee1524958a9ad4b5d9b74",
+        "bytes": 2617512
+      },
+      {
+        "file": "FantasqueSansMNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "FantasqueSansM Nerd Font Mono Italic",
+        "sha256": "236e3f239a5818a938bcdc09e96193c2188dd1e7c5ff33d25d53fefe27ae726b",
+        "bytes": 2626876
+      },
+      {
+        "file": "FantasqueSansMNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "FantasqueSansM Nerd Font Mono Bold Italic",
+        "sha256": "4150bfb89e7b5429b8ac68d9ef8789ea377e683fb1a4cc9cd62ac928a43ae7f0",
+        "bytes": 2632560
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "FiraCode",
+    "alias": "FiraCode",
+    "pack": "FiraCode",
+    "bytes": 3061404,
+    "sha256": "68e3bd6164864b8b514605bc34e3a87ac401c8c48682fcce6478c70263340207",
+    "classic_family": "FiraCode Nerd Font Mono",
+    "family": "FiraCode Nerd Font Mono",
+    "faces": [
+      {
+        "file": "FiraCodeNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "FiraCode Nerd Font Mono Reg",
+        "sha256": "53eebbaaa09c483ebb27fdd5cf21073cc4b760308e5d666728e9db2f41616c00",
+        "bytes": 2757772
+      },
+      {
+        "file": "FiraCodeNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "FiraCode Nerd Font Mono Bold",
+        "sha256": "7435c06ecc46dc975d2c356bf9bf1d8bc2226fdb1a877e6e9580193aae429519",
+        "bytes": 2787616
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "FiraMono",
+    "alias": "Fira",
+    "pack": "FiraMono",
+    "bytes": 2717120,
+    "sha256": "e3112075b65d9a900ef6ca562c30f1b5eb1d1a928e97de7469962ac8c45e93d6",
+    "classic_family": "FiraMono Nerd Font Mono",
+    "family": "FiraMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "FiraMonoNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "FiraMono Nerd Font Mono Regular",
+        "sha256": "648bf8fd0fe6c08ca7737fcd3757830f2b4e31870fc81d3de0344f6864988b64",
+        "bytes": 2398772
+      },
+      {
+        "file": "FiraMonoNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "FiraMono Nerd Font Mono Bold",
+        "sha256": "51b90b6fad92424548dbe4dc91e22ebdf02c625b2f102ac86a7b7b8a6c424e53",
+        "bytes": 2402416
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "GeistMono",
+    "alias": "GeistMono",
+    "pack": "GeistMono",
+    "bytes": 5268020,
+    "sha256": "d3ba4a7418cde16963fda0caa4f7ae866c509e0a864ec21e393455e1906e070c",
+    "classic_family": "GeistMono NFM",
+    "family": "GeistMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "GeistMonoNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "GeistMono NFM",
+        "sha256": "ac1fd18ba4cf7c2d0e58af2765f7c913f88c0f43b49f7b6609f9572755112756",
+        "bytes": 2383916
+      },
+      {
+        "file": "GeistMonoNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "GeistMono NFM Bold",
+        "sha256": "f1f3dc81e89f6c8cf4b5b0153eb380e80d5e21a880437025364e3dfba2ae946d",
+        "bytes": 2393440
+      },
+      {
+        "file": "GeistMonoNerdFontMono-Italic.otf",
+        "style": "Italic",
+        "full": "GeistMono NFM Italic",
+        "sha256": "8c24db903f8f3bd0c3ca091c2f63df732790a7a95b11cf93c11ca384e8d04cc4",
+        "bytes": 2383252
+      },
+      {
+        "file": "GeistMonoNerdFontMono-BoldItalic.otf",
+        "style": "BoldItalic",
+        "full": "GeistMono NFM Bold Italic",
+        "sha256": "0aeb9cb36e07c0566651d7b56150007831d9fd2260bfd59ca3a045c94953bac6",
+        "bytes": 2391936
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "GoMono",
+    "alias": "Go-Mono",
+    "pack": "Go-Mono",
+    "bytes": 2578872,
+    "sha256": "d993c556cf0e7c4b2455628063a5adb441b3517a297783185c262d77900d70dd",
+    "classic_family": "GoMono Nerd Font Mono",
+    "family": "GoMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "GoMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "GoMono Nerd Font Mono",
+        "sha256": "6002170e222b8f9dba20ed6116b42d1ebde52cb24289cd69b3e4ad7960c40b12",
+        "bytes": 2650188
+      },
+      {
+        "file": "GoMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "GoMono Nerd Font Mono Bold",
+        "sha256": "d81705c817676102170c89bc0bb4175bb4254f2ad72d4123ff927c2e4b93b230",
+        "bytes": 2655904
+      },
+      {
+        "file": "GoMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "GoMono Nerd Font Mono Italic",
+        "sha256": "8ea5e7d0763962b0c821778151240581f9d6ddf54bffa33016ac6a77c93fd2c0",
+        "bytes": 2659968
+      },
+      {
+        "file": "GoMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "GoMono Nerd Font Mono Bold Italic",
+        "sha256": "6fe08af7dcc9153c5ff2fd15a82079f7d6e8961dc3dd9b834dc246c312343442",
+        "bytes": 2665108
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "GohuFont",
+    "alias": "Gohu",
+    "pack": "Gohu",
+    "bytes": 3750900,
+    "sha256": "b56a359a7562beebcc443d2a1c3f57a29e1ac7ffb47da17eca1fa028a0017b5a",
+    "classic_family": "GohuFont 14 Nerd Font Mono",
+    "family": "GohuFont 14 Nerd Font Mono",
+    "faces": [
+      {
+        "file": "GohuFont14NerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "GohuFont 14 Nerd Font Mono",
+        "sha256": "6badd55de17fdedcfe9cb8bc2aebd7cafb09c76e69e0fb6c7467d78a4867745c",
+        "bytes": 2507424
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "GoogleSansCode",
+    "alias": "GoogleSansCode",
+    "pack": "GoogleSansCode",
+    "bytes": 2894120,
+    "sha256": "b5a2a79b6ac0f021049c63b67bb42a1dcf81d5bc4e447fc6205c79d969605f42",
+    "classic_family": "GoogleSansCode NFM",
+    "family": "GoogleSansCode Nerd Font Mono",
+    "faces": [
+      {
+        "file": "GoogleSansCodeNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "GoogleSansCode NFM",
+        "sha256": "6a0afe60cd75d889e039ab3841d328588355d69ef0283efa84f4edd5b43a7186",
+        "bytes": 2567276
+      },
+      {
+        "file": "GoogleSansCodeNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "GoogleSansCode NFM Bold",
+        "sha256": "2c684b24c02221c4498a616bfb0fec5e1d14ac5e0fe774686e3fc7ecb120bd38",
+        "bytes": 2567620
+      },
+      {
+        "file": "GoogleSansCodeNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "GoogleSansCode NFM Italic",
+        "sha256": "7ac98359cd2813f8ebe30d48a2735936f0a1eff61e0d88d8d8f2121afc74dcb4",
+        "bytes": 2568780
+      },
+      {
+        "file": "GoogleSansCodeNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "GoogleSansCode NFM Bold Italic",
+        "sha256": "a23f5c057073fe8fb96b79181e0ae90613f5119d197c8a03310ce552eb11bd3a",
+        "bytes": 2569180
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Hack",
+    "alias": "Hack",
+    "pack": "Hack",
+    "bytes": 2781192,
+    "sha256": "cdd389472e10e2261520140ff1b382b4f8a226af5fd0b2735b975d31151d9c3c",
+    "classic_family": "Hack Nerd Font Mono",
+    "family": "Hack Nerd Font Mono",
+    "faces": [
+      {
+        "file": "HackNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Hack Nerd Font Mono Regular",
+        "sha256": "e5aeb58577a8acf2b42083e4a07ce48bd53116fdd868636403cadb5b547351be",
+        "bytes": 2778948
+      },
+      {
+        "file": "HackNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Hack Nerd Font Mono Bold",
+        "sha256": "7c2c76c26ff80fb546798b204ae519335573417c969eb3142d202298722d3832",
+        "bytes": 2787176
+      },
+      {
+        "file": "HackNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Hack Nerd Font Mono Italic",
+        "sha256": "7b45fbee724e4a58bca6e23d176006d6334cdc848d0ec53ec38daef252900fa8",
+        "bytes": 2786320
+      },
+      {
+        "file": "HackNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Hack Nerd Font Mono Bold Italic",
+        "sha256": "ad9e8d4504c0ffaab07ff44bb98cc0cfd67655df9cda97f5c9fc15e77b301497",
+        "bytes": 2792948
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Hasklug",
+    "alias": "Hasklig",
+    "pack": "Hasklig",
+    "bytes": 4934340,
+    "sha256": "25f73bb44cf786939f6fe13914ce220ac0d8a1ffde7fc7ee87090854c0f3d83c",
+    "classic_family": "Hasklug Nerd Font Mono",
+    "family": "Hasklug Nerd Font Mono",
+    "faces": [
+      {
+        "file": "HasklugNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "Hasklug Nerd Font Mono",
+        "sha256": "ef891b4d7480774e0d2a9ec7cf87dbb91e30fd597197288b9d427b1c137b25ff",
+        "bytes": 2427120
+      },
+      {
+        "file": "HasklugNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "Hasklug Nerd Font Mono Bold",
+        "sha256": "7a4b8ea8af59778b9e9396f3aa261fb99cf6cba1c86030e5f9d26ef1c9410af0",
+        "bytes": 2430960
+      },
+      {
+        "file": "HasklugNerdFontMono-Italic.otf",
+        "style": "Italic",
+        "full": "Hasklug Nerd Font Mono Italic",
+        "sha256": "b8b7cbbed0ef7b62ba50634b62216b7ff9dd4119ef68bdee8ca5250adddbbc62",
+        "bytes": 2398860
+      },
+      {
+        "file": "HasklugNerdFontMono-BoldItalic.otf",
+        "style": "BoldItalic",
+        "full": "Hasklug Nerd Font Mono Bold Italic",
+        "sha256": "9f98765e704771c63741bc8c2d366479035029bdf9e56dcc98185882d5cd640c",
+        "bytes": 2402228
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "HeavyData",
+    "alias": "HeavyData",
+    "pack": "HeavyData",
+    "bytes": 1319956,
+    "sha256": "5137500fe224d8f7876557352136c0c9eef94b371ccea78cdee6aa0160e2e254",
+    "classic_family": "HeavyData Nerd Font",
+    "family": "HeavyData Nerd Font",
+    "faces": [
+      {
+        "file": "HeavyDataNerdFont-Regular.ttf",
+        "style": "Regular",
+        "full": "HeavyData Nerd Font",
+        "sha256": "86eaf937a2e00bb74499e23a9f5ba0361c010a85b534f6e9e09c3c6f8aabbb1d",
+        "bytes": 2480896
+      }
+    ],
+    "symbol_only": false,
+    "proportional": true
+  },
+  {
+    "label": "Hurmit",
+    "alias": "Hermit",
+    "pack": "Hermit",
+    "bytes": 2816424,
+    "sha256": "61c1a9e87216eb25b69171cd8f39098be86306ebdf65b3b3a273192f3a3bbbb0",
+    "classic_family": "Hurmit Nerd Font Mono",
+    "family": "Hurmit Nerd Font Mono",
+    "faces": [
+      {
+        "file": "HurmitNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "Hurmit Nerd Font Mono",
+        "sha256": "ff38d918302a09fa554c929bebc31fe8493d0d171e91d50d5cea5966a1a4f132",
+        "bytes": 2316168
+      },
+      {
+        "file": "HurmitNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "Hurmit Nerd Font Mono Bold",
+        "sha256": "d31f2b52309dc0ce0dd827353de420d3378a905f89ffd633d3bed693d0cd07dd",
+        "bytes": 2317956
+      },
+      {
+        "file": "HurmitNerdFontMono-Italic.otf",
+        "style": "Italic",
+        "full": "Hurmit Nerd Font Mono Italic",
+        "sha256": "eef6c1b1466b87087921775ee49348a5ca004df2a5b5091cb2847248650fe78b",
+        "bytes": 2320160
+      },
+      {
+        "file": "HurmitNerdFontMono-BoldItalic.otf",
+        "style": "BoldItalic",
+        "full": "Hurmit Nerd Font Mono Bold Italic",
+        "sha256": "7396f7a19e4c1e128aa35154772a139f62e51959f977492dfb3906dce1c9f24e",
+        "bytes": 2321296
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "iMWriting",
+    "alias": "iA Writer",
+    "pack": "iA-Writer",
+    "bytes": 4418088,
+    "sha256": "c6df9758b24f50eed8edbd17df72b93dd68a55b87d4791f7e777b95b52848afa",
+    "classic_family": "iMWritingMono Nerd Font Mono",
+    "family": "iMWritingMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "iMWritingMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "iMWritingMono Nerd Font Mono",
+        "sha256": "bc7f059cddd87cacb3fbcf0d48288b91ecf0482768edbf2b5506fc64b9d14b94",
+        "bytes": 2413788
+      },
+      {
+        "file": "iMWritingMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "iMWritingMono Nerd Font Mono Bold",
+        "sha256": "acce853c9c2e5c65fff1f25128b2017b97d8358260ff09e7405cbb771979e555",
+        "bytes": 2407484
+      },
+      {
+        "file": "iMWritingMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "iMWritingMono Nerd Font Mono Italic",
+        "sha256": "af149269d70f8fed8c3a71b7349ccd4e71d7b2fd5f2d837019846b586b8deb17",
+        "bytes": 2411128
+      },
+      {
+        "file": "iMWritingMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "iMWritingMono Nerd Font Mono Bold Italic",
+        "sha256": "18f311fe8c711a182ed681aa3a4e11e6ea707abe5348e2c4f5ed9bac95d8d829",
+        "bytes": 2410400
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Inconsolata",
+    "alias": "Inconsolata",
+    "pack": "Inconsolata",
+    "bytes": 2151920,
+    "sha256": "be1903b0016d398e3dc5b25814438b8d0fa44ca9e0ac5d9775130f406345d586",
+    "classic_family": "Inconsolata Nerd Font Mono",
+    "family": "Inconsolata Nerd Font Mono",
+    "faces": [
+      {
+        "file": "InconsolataNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Inconsolata Nerd Font Mono Regular",
+        "sha256": "80f6d19d66666b90420893585383934e62b710a031c7003c81536f896fdaaa7c",
+        "bytes": 2396084
+      },
+      {
+        "file": "InconsolataNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Inconsolata Nerd Font Mono Bold",
+        "sha256": "84e300d2ff41a0809bc99a718a8f618a0501ef829d56a558700cf2654867c321",
+        "bytes": 2396672
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "InconsolataGo",
+    "alias": "InconsolataGo",
+    "pack": "InconsolataGo",
+    "bytes": 4220952,
+    "sha256": "479de68fc16fc0c12de1ae1d27bf76a459a072ece092cfc3a440b6d58f7d2700",
+    "classic_family": "InconsolataGo Nerd Font Mono",
+    "family": "InconsolataGo Nerd Font Mono",
+    "faces": [
+      {
+        "file": "InconsolataGoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "InconsolataGo Nerd Font Mono",
+        "sha256": "e186c3417454475bf2a00f66cdb2c416942130f3e9e3531669d61698daed9e6f",
+        "bytes": 2373916
+      },
+      {
+        "file": "InconsolataGoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "InconsolataGo Nerd Font Mono Bold",
+        "sha256": "fe06afa5ea91c99fe43d2908455a8c1a4e86e92010f6ad9c0a065d8165745907",
+        "bytes": 2527352
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Inconsolata LGC",
+    "alias": "InconsolataLGC",
+    "pack": "InconsolataLGC",
+    "bytes": 2457516,
+    "sha256": "a44973ed4ae5989d07a61783febfe9ea558b14f19f9484b74f2f9f20f597b4e3",
+    "classic_family": "Inconsolata LGC Nerd Font Mono",
+    "family": "Inconsolata LGC Nerd Font Mono",
+    "faces": [
+      {
+        "file": "InconsolataLGCNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Inconsolata LGC Nerd Font Mono",
+        "sha256": "ea0e473a1af2aa8895831d99107712c7ef6ddb03f6a9029af8510105f20b01ad",
+        "bytes": 2570108
+      },
+      {
+        "file": "InconsolataLGCNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Inconsolata LGC Nerd Font Mono Bold",
+        "sha256": "3b9e567899db06bdceed59308d977758081a3af221ef9cd3a22a4ac361fec69e",
+        "bytes": 2570712
+      },
+      {
+        "file": "InconsolataLGCNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Inconsolata LGC Nerd Font Mono Italic",
+        "sha256": "7cfe52a7e4f97d9242fa079379f250fbcfbb69f9a12c21cc74b6f5bfbce26717",
+        "bytes": 2580436
+      },
+      {
+        "file": "InconsolataLGCNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Inconsolata LGC Nerd Font Mono Bold Italic",
+        "sha256": "e04c7d20c79f22bfc437264168b93da7b030159783a69a61d7b3f26909fbedb8",
+        "bytes": 2581428
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "IntoneMono",
+    "alias": "Intel One Mono",
+    "pack": "IntelOneMono",
+    "bytes": 2523236,
+    "sha256": "792614cd446b3044e8043abab487cc604233b307a49ee61460b57bdc97b90f39",
+    "classic_family": "IntoneMono NFM",
+    "family": "IntoneMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "IntoneMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "IntoneMono NFM",
+        "sha256": "a252e33ca5dcb50b9c34a6396bdaec55e4864ccf1f515e15029195d23dc79088",
+        "bytes": 2449408
+      },
+      {
+        "file": "IntoneMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "IntoneMono NFM Bold",
+        "sha256": "446cf74bece5e7182426221b9eae3a4544b010c1d21bc5596802c0493c48a51d",
+        "bytes": 2448272
+      },
+      {
+        "file": "IntoneMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "IntoneMono NFM Italic",
+        "sha256": "81d88e257db961bfb4ef996767ec65504ebdcb93af725c25e63536e479653394",
+        "bytes": 2452220
+      },
+      {
+        "file": "IntoneMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "IntoneMono NFM Bold Italic",
+        "sha256": "82a1469694034a99b35ac5a603e09e9ff740b78c3dcdf5ab39de6010f9d83ebf",
+        "bytes": 2451148
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Iosevka",
+    "alias": "Iosevka",
+    "pack": "Iosevka",
+    "bytes": 91681912,
+    "sha256": "3b94ea1dc3955756762f977b7677bca671947dd56bc755a6f8465a8e83b5f257",
+    "classic_family": "Iosevka NFM",
+    "family": "Iosevka Nerd Font Mono",
+    "faces": [
+      {
+        "file": "IosevkaNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Iosevka NFM",
+        "sha256": "f803b8eac0897b94eef776c54dd0468cd1780ec065b6877ad839cf79fcc6f162",
+        "bytes": 14384448
+      },
+      {
+        "file": "IosevkaNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Iosevka NFM Bold",
+        "sha256": "cb71bce0356159a074a92c77ee9aff5317fd53b3ef374118332a7b544c6798d9",
+        "bytes": 14436144
+      },
+      {
+        "file": "IosevkaNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Iosevka NFM Italic",
+        "sha256": "ea95fe353e4e448a28be08ab5a97a52502048f8088a0f58937e5185de4cd8257",
+        "bytes": 14972068
+      },
+      {
+        "file": "IosevkaNerdFontMono-Oblique.ttf",
+        "style": "Oblique",
+        "full": "Iosevka NFM Oblique",
+        "sha256": "a2b8493a9ddcbd387654ef794c88d1c39b349181ab47d49da8344c145bda0862",
+        "bytes": 14891460
+      },
+      {
+        "file": "IosevkaNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Iosevka NFM Bold Italic",
+        "sha256": "f77deb60986f36dfd857295a150320109cf2cae4fca3b396ab27eefea205b904",
+        "bytes": 15037096
+      },
+      {
+        "file": "IosevkaNerdFontMono-BoldOblique.ttf",
+        "style": "BoldOblique",
+        "full": "Iosevka NFM Bold Oblique",
+        "sha256": "31878e37e2c6e786a6034b002aaa88149383084682f251eeb5994bda974d3b98",
+        "bytes": 14954568
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "IosevkaTerm",
+    "alias": "IosevkaTerm",
+    "pack": "IosevkaTerm",
+    "bytes": 91698196,
+    "sha256": "054a4a369cdcc5d57e9bc91ea56dfefd66c71c253dcb0c0d7b72c0810373da26",
+    "classic_family": "IosevkaTerm NFM",
+    "family": "IosevkaTerm Nerd Font Mono",
+    "faces": [
+      {
+        "file": "IosevkaTermNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "IosevkaTerm NFM",
+        "sha256": "a1cd7f03639dd9b8c8ba94d1a17fe3785623ed81f2ddf22f08d72f4f79e18c8c",
+        "bytes": 14377008
+      },
+      {
+        "file": "IosevkaTermNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "IosevkaTerm NFM Bold",
+        "sha256": "5a99b5f37f91e13c074e04f527ba2bc853e841c7a9b78a2b5916ee1f7e4987e1",
+        "bytes": 14428604
+      },
+      {
+        "file": "IosevkaTermNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "IosevkaTerm NFM Italic",
+        "sha256": "e1c9e6de25ca2c27aae62727937d544f9ed22e5bc7e320d30e7417bb93a9eca7",
+        "bytes": 14964500
+      },
+      {
+        "file": "IosevkaTermNerdFontMono-Oblique.ttf",
+        "style": "Oblique",
+        "full": "IosevkaTerm NFM Oblique",
+        "sha256": "245cbcbd2ec87e34a8a5431a24a64a2117b4fc34cc46b569296cb9379d4350e8",
+        "bytes": 14883892
+      },
+      {
+        "file": "IosevkaTermNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "IosevkaTerm NFM Bold Italic",
+        "sha256": "102145355597d3785c714b8058c60f920931cfc4de2943ab3c0959de83ef1b2f",
+        "bytes": 15029428
+      },
+      {
+        "file": "IosevkaTermNerdFontMono-BoldOblique.ttf",
+        "style": "BoldOblique",
+        "full": "IosevkaTerm NFM Bold Oblique",
+        "sha256": "f350eb14c2e325dd1a38ad1823e5d66d3ca46cd15a7e6e25575db7e0c698a3f2",
+        "bytes": 14946896
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "IosevkaTermSlab",
+    "alias": "IosevkaTermSlab",
+    "pack": "IosevkaTermSlab",
+    "bytes": 55901188,
+    "sha256": "a31b73c260b5466a534c0a5e53e97b871353a93d19f37a5a522d11218313f95f",
+    "classic_family": "IosevkaTermSlab NFM",
+    "family": "IosevkaTermSlab Nerd Font Mono",
+    "faces": [
+      {
+        "file": "IosevkaTermSlabNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "IosevkaTermSlab NFM",
+        "sha256": "0884de27bd0ffc7354d354baa562972b08ea2e95538c98323cf27b148f7bbb15",
+        "bytes": 14459300
+      },
+      {
+        "file": "IosevkaTermSlabNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "IosevkaTermSlab NFM Bold",
+        "sha256": "51f6637509c850788975323afb569db5fcfe6b08fede69269274a623213499e9",
+        "bytes": 14567684
+      },
+      {
+        "file": "IosevkaTermSlabNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "IosevkaTermSlab NFM Italic",
+        "sha256": "863c78376dc322e274416f85d0f99ab19c5f0eab1515f2d4f6febcf1f1430f58",
+        "bytes": 15013836
+      },
+      {
+        "file": "IosevkaTermSlabNerdFontMono-Oblique.ttf",
+        "style": "Oblique",
+        "full": "IosevkaTermSlab NFM Oblique",
+        "sha256": "413852fcd8787084a62b1e1f23367bcd3a82cc21c24bab0776f4cb86a0a8cdd5",
+        "bytes": 14934216
+      },
+      {
+        "file": "IosevkaTermSlabNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "IosevkaTermSlab NFM Bold Italic",
+        "sha256": "b81475312ada0430e94303a006cd97b3dd72e08e5e51efbb433340d1e347bf93",
+        "bytes": 15135400
+      },
+      {
+        "file": "IosevkaTermSlabNerdFontMono-BoldOblique.ttf",
+        "style": "BoldOblique",
+        "full": "IosevkaTermSlab NFM Bold Oblique",
+        "sha256": "78693f6d6584dca37b8bd2e7761081206bcd8db6cd063b4389fb31cfed734bb7",
+        "bytes": 15061112
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "JetBrainsMono",
+    "alias": "JetBrainsMono",
+    "pack": "JetBrainsMono",
+    "bytes": 7284244,
+    "sha256": "04d5e8f903693f9dd13e16f867e994834e681eb3c72c0d337a770dcda09010cf",
+    "classic_family": "JetBrainsMono NFM",
+    "family": "JetBrainsMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "JetBrainsMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "JetBrainsMono NFM Regular",
+        "sha256": "f2a5ea6cfab397445ffab00c0370927b66d61e560a05db5db271b42006381c1a",
+        "bytes": 2573248
+      },
+      {
+        "file": "JetBrainsMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "JetBrainsMono NFM Bold",
+        "sha256": "bfcf9a917276ffc058867d87cbc8a5b2f1ab0f4b710e9170dc02763ccb80bd4b",
+        "bytes": 2577016
+      },
+      {
+        "file": "JetBrainsMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "JetBrainsMono NFM Italic",
+        "sha256": "31efd6ead98746f5b0afa1ee6dba60267ad48db36428360bee327bec10621f97",
+        "bytes": 2575368
+      },
+      {
+        "file": "JetBrainsMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "JetBrainsMono NFM Bold Italic",
+        "sha256": "9dba502e00e35209f6ed2a151c7376c051657b067cdebbc6e52d06cb9002cf31",
+        "bytes": 2578280
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Lekton",
+    "alias": "Lekton",
+    "pack": "Lekton",
+    "bytes": 2194136,
+    "sha256": "f69eb88d4f002ca3ea053551ae91edb522671b460662874c43ece6a7b8aabbe3",
+    "classic_family": "Lekton Nerd Font Mono",
+    "family": "Lekton Nerd Font Mono",
+    "faces": [
+      {
+        "file": "LektonNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Lekton Nerd Font Mono",
+        "sha256": "bab2a0f0a7c7f1f4e9b4969476d234734134ac7ef6de37b22820ebfde6d937c0",
+        "bytes": 2406252
+      },
+      {
+        "file": "LektonNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Lekton Nerd Font Mono Bold",
+        "sha256": "1765a4069a9b8dd41778e783121aa3da91fc45fb140c7deb9416cf59818e20d2",
+        "bytes": 2405644
+      },
+      {
+        "file": "LektonNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Lekton Nerd Font Mono Italic",
+        "sha256": "41d4694b346c7aab7aebc41aa69d068f2566062d6f96966cdb98c52e19b74455",
+        "bytes": 2326076
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "LiterationMono",
+    "alias": "Liberation Mono",
+    "pack": "LiberationMono",
+    "bytes": 4791708,
+    "sha256": "1106e496fb06fdc9bfc472c51191b5336cb56250952593f806486196efb71a66",
+    "classic_family": "LiterationMono Nerd Font Mono",
+    "family": "LiterationMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "LiterationMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "LiterationMono Nerd Font Mono",
+        "sha256": "454eb6757b20c23447bab3657abd6a8261aab317358754c8671ab6a80d1c966a",
+        "bytes": 2787008
+      },
+      {
+        "file": "LiterationMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "LiterationMono Nerd Font Mono Bold",
+        "sha256": "b23b61c6aba8569f3cb7d2af3a966d44126e0893572380c8df198ef8a9580227",
+        "bytes": 2775512
+      },
+      {
+        "file": "LiterationMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "LiterationMono Nerd Font Mono Italic",
+        "sha256": "c226633daa754825b4e688a775cd411d7b42a6170bb644dfb45185b96dfe4be3",
+        "bytes": 2749056
+      },
+      {
+        "file": "LiterationMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "LiterationMono Nerd Font Mono Bold Italic",
+        "sha256": "e1e7650802e2cfee127bde4f9de4a9c09b30b4b9bcd5988aec40f7b92da6b7ad",
+        "bytes": 2751604
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Lilex",
+    "alias": "Lilex",
+    "pack": "Lilex",
+    "bytes": 2874416,
+    "sha256": "34ba9564bcb32c03d2d8e1404e72c5c4320fa99231ba99f4c566a24224f350a3",
+    "classic_family": "Lilex Nerd Font Mono",
+    "family": "Lilex Nerd Font Mono",
+    "faces": [
+      {
+        "file": "LilexNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Lilex Nerd Font Mono Regular",
+        "sha256": "91b302cffd04cc5ff24d71a6eded03f9b6d7354e16c95376181d29038a852735",
+        "bytes": 2542304
+      },
+      {
+        "file": "LilexNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Lilex Nerd Font Mono Bold",
+        "sha256": "6d230502eaec4e09aaebaaf3822b0336c66653b888b0d7d6320e7e6897318268",
+        "bytes": 2541324
+      },
+      {
+        "file": "LilexNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Lilex Nerd Font Mono Italic",
+        "sha256": "46f70a7f2d709de67dc97e211464733ae5a325ec067e3ebe5779bcfcc0126933",
+        "bytes": 2502660
+      },
+      {
+        "file": "LilexNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Lilex Nerd Font Mono Bold Italic",
+        "sha256": "a7a682fa62cc5f0ea58e242342a19e75be1cbd29801c57454db83d5522f869bb",
+        "bytes": 2501968
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "MartianMono",
+    "alias": "MartianMono",
+    "pack": "MartianMono",
+    "bytes": 3325184,
+    "sha256": "804a5a458856725d45a03d96a778349e8c3c9a4a45f5df023f294e196fbe88f2",
+    "classic_family": "MartianMono NFM",
+    "family": "MartianMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "MartianMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "MartianMono NFM",
+        "sha256": "fb32a3a5565e83ebacad994a90e8179cbe5731886949435e7f8484567441e0b9",
+        "bytes": 2455132
+      },
+      {
+        "file": "MartianMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "MartianMono NFM Bold",
+        "sha256": "7e99c4e7f7424e4ed06a63a63129be2c8cb8a64864f86ba6e2fc31de45cf2281",
+        "bytes": 2460760
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "MesloLG",
+    "alias": "Meslo",
+    "pack": "Meslo",
+    "bytes": 5241168,
+    "sha256": "6b6624632dc6873dfb7681c3f818e7c01ab601ab707690b6440933bbe57e2b11",
+    "classic_family": "MesloLGS Nerd Font Mono",
+    "family": "MesloLGS Nerd Font Mono",
+    "faces": [
+      {
+        "file": "MesloLGSNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "MesloLGS Nerd Font Mono Regular",
+        "sha256": "d14fdc035e41392917b9d665f91af5570b717191b63875532b5bb1b5d5aafcf8",
+        "bytes": 2944312
+      },
+      {
+        "file": "MesloLGSNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "MesloLGS Nerd Font Mono Bold",
+        "sha256": "640778cf27cf13d44f29d8d7cfddfdbd2979d6fce30732295d9ee5d610b000c4",
+        "bytes": 2961420
+      },
+      {
+        "file": "MesloLGSNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "MesloLGS Nerd Font Mono Italic",
+        "sha256": "11d958b5b54017a9e896f8a159b37a24b8998b1937577160a56f2ec2fb2a3f8b",
+        "bytes": 2903580
+      },
+      {
+        "file": "MesloLGSNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "MesloLGS Nerd Font Mono Bold Italic",
+        "sha256": "f6f421d599ab25cac00f88eb9a7ed5ff56bc8f618dfe0642a59ca6d033798648",
+        "bytes": 2919904
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Monaspice",
+    "alias": "Monaspace",
+    "pack": "Monaspace",
+    "bytes": 19257096,
+    "sha256": "7cdb44b7cd3855a231641b3cc4cf38f434d615d12e1c475eb86232868c667dc0",
+    "classic_family": "MonaspiceNe NFM",
+    "family": "MonaspiceNe Nerd Font Mono",
+    "faces": [
+      {
+        "file": "MonaspiceNeNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "MonaspiceNe NFM",
+        "sha256": "052c899680aec112098999cba87958d5e15d643c79eae79fa853b0af43b8d2d7",
+        "bytes": 2763032
+      },
+      {
+        "file": "MonaspiceNeNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "MonaspiceNe NFM Bold",
+        "sha256": "5ae3341267b78f722e1337fd14cd6a095bfbcd5d7bc0cb11d99ec06e3f563b90",
+        "bytes": 2763216
+      },
+      {
+        "file": "MonaspiceNeNerdFontMono-Italic.otf",
+        "style": "Italic",
+        "full": "MonaspiceNe NFM Italic",
+        "sha256": "a737bac0969c322ac37b593afeee2f596d398688f1181c664dc54697ccf7ff17",
+        "bytes": 2780636
+      },
+      {
+        "file": "MonaspiceNeNerdFontMono-BoldItalic.otf",
+        "style": "BoldItalic",
+        "full": "MonaspiceNe NFM Bold Italic",
+        "sha256": "14e52c56446a61be1ddeeeb39513a347680688298d01f079d76832f94b00f15c",
+        "bytes": 2784884
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Monofur",
+    "alias": "Monofur",
+    "pack": "Monofur",
+    "bytes": 2674020,
+    "sha256": "2df31b59b5144b335de6895e6f841cedfd5c2e336b3b08b004033515e4003be9",
+    "classic_family": "Monofur Nerd Font Mono",
+    "family": "Monofur Nerd Font Mono",
+    "faces": [
+      {
+        "file": "MonofurNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Monofur Nerd Font Mono",
+        "sha256": "a5aaa5d168f57eadc0824baba936054413ad9a0a9738a7fcf003821196e07842",
+        "bytes": 2643524
+      },
+      {
+        "file": "MonofurNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Monofur Nerd Font Mono Bold",
+        "sha256": "483816923c0f6ad81ab04b8436972b6ced5891d31c878d32fc55929f897fa25a",
+        "bytes": 2629480
+      },
+      {
+        "file": "MonofurNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Monofur Nerd Font Mono Italic",
+        "sha256": "e0ec181f053947fb103fda5268228440f28e5266093dae02792413112c8a427a",
+        "bytes": 2656196
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Monoid",
+    "alias": "Monoid",
+    "pack": "Monoid",
+    "bytes": 2385388,
+    "sha256": "235d997cb92171296eab51871824a9c0d1a673a01f89a88312e1c0540ae3030d",
+    "classic_family": "Monoid Nerd Font Mono",
+    "family": "Monoid Nerd Font Mono",
+    "faces": [
+      {
+        "file": "MonoidNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Monoid Nerd Font Mono Regular",
+        "sha256": "4253ca7816d423af878eb057e416942930710d9b42ae450b216aecebaa55961c",
+        "bytes": 2499976
+      },
+      {
+        "file": "MonoidNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Monoid Nerd Font Mono Bold",
+        "sha256": "13a680721bae6439c1394a7e920a945d65fd3a064497ef96639df98268cb9b16",
+        "bytes": 2490320
+      },
+      {
+        "file": "MonoidNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Monoid Nerd Font Mono Italic",
+        "sha256": "fa9f228f47e4ef249d583d2a70a16473fde38e4a6b16e2cf95cb3951da08f2d8",
+        "bytes": 2512436
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Mononoki",
+    "alias": "Mononoki",
+    "pack": "Mononoki",
+    "bytes": 2337792,
+    "sha256": "84cf96bf81645f97eb11a410e6febad864784a0a254bba4a348d6ff9665a0114",
+    "classic_family": "Mononoki Nerd Font Mono",
+    "family": "Mononoki Nerd Font Mono",
+    "faces": [
+      {
+        "file": "MononokiNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Mononoki Nerd Font Mono Regular",
+        "sha256": "0d01bc20457ceae88bcd2a006fb4054c91768ba3b0e662ae703f4d0033531e2e",
+        "bytes": 2432116
+      },
+      {
+        "file": "MononokiNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Mononoki Nerd Font Mono Bold",
+        "sha256": "d2eec0f89664daf4e9cb71185eca5f51a3c19f2ca39a4511df014c8e5aa1c9c1",
+        "bytes": 2440384
+      },
+      {
+        "file": "MononokiNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Mononoki Nerd Font Mono Italic",
+        "sha256": "fb1c05ff2c8e8715f3c775baf02248bb4175515d7ce39b114b821aff6a01137b",
+        "bytes": 2445964
+      },
+      {
+        "file": "MononokiNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Mononoki Nerd Font Mono Bold Italic",
+        "sha256": "4fb6f6f9142255804d26c73e3ad3603b91dbc62b1ed7b565f0f5e8bb361dee7e",
+        "bytes": 2450472
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "M+",
+    "alias": "MPlus",
+    "pack": "MPlus",
+    "bytes": 22565836,
+    "sha256": "e159e842616b340d88e402524a1f78795bb36e445a2c54967900fc462fa602dd",
+    "classic_family": "M+1Code Nerd Font Mono",
+    "family": "M+1Code Nerd Font Mono",
+    "faces": [
+      {
+        "file": "M+1CodeNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "M+1Code Nerd Font Mono",
+        "sha256": "431f9a0945f2daddbfd9e68a3cc162052710cb26a52545d2af3d35eadeaad351",
+        "bytes": 4045984
+      },
+      {
+        "file": "M+1CodeNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "M+1Code Nerd Font Mono Bold",
+        "sha256": "ba6459add2b19498f9e4035a3b4256c5b83ca3973d275779a7e8fd428e25757b",
+        "bytes": 4030076
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Noto",
+    "alias": "Noto",
+    "pack": "Noto",
+    "bytes": 72554252,
+    "sha256": "818deb4370c71315986b7d7a92c0dc508dd785a8d57f7cdfa871397a3a3834ab",
+    "classic_family": "NotoSansM NFM",
+    "family": "NotoSansM Nerd Font Mono",
+    "faces": [
+      {
+        "file": "NotoSansMNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "NotoSansM NFM Reg",
+        "sha256": "93066c7f2bd7b31807b6eb47f8e9b432a4f23b359c605328b5a3919d3dccc448",
+        "bytes": 2723784
+      },
+      {
+        "file": "NotoSansMNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "NotoSansM NFM Bold",
+        "sha256": "efc4c9409aaaa677db532444377f93b16f0df45bb4aeea95509e699da1deb7b9",
+        "bytes": 2723388
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "OpenDyslexic",
+    "alias": "OpenDyslexic",
+    "pack": "OpenDyslexic",
+    "bytes": 3532612,
+    "sha256": "5f3b8c84ea93982c28fa11d74a6b7e9d90f13f6eb3e228c4603007d9c62aea78",
+    "classic_family": "OpenDyslexicM Nerd Font Mono",
+    "family": "OpenDyslexicM Nerd Font Mono",
+    "faces": [
+      {
+        "file": "OpenDyslexicMNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "OpenDyslexicM Nerd Font Mono",
+        "sha256": "6a17d6675bdf9838ae1be5273af479fe3f5c2d79a79feb062c0e24c9bba35fb3",
+        "bytes": 2352304
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Overpass",
+    "alias": "Overpass",
+    "pack": "Overpass",
+    "bytes": 4776028,
+    "sha256": "ee7b45d4dc481371cac12d0de5c2408826c21f3031b2ef826fb157d077f7353d",
+    "classic_family": "OverpassM Nerd Font Mono",
+    "family": "OverpassM Nerd Font Mono",
+    "faces": [
+      {
+        "file": "OverpassMNerdFontMono-Regular.otf",
+        "style": "Regular",
+        "full": "OverpassM Nerd Font Mono Reg",
+        "sha256": "28587185a8bdd10e330a197557668c01d002341c31cb37039b085c9a37a62bdf",
+        "bytes": 2363000
+      },
+      {
+        "file": "OverpassMNerdFontMono-Bold.otf",
+        "style": "Bold",
+        "full": "OverpassM Nerd Font Mono Bold",
+        "sha256": "b32044c88b66beb7b04145a8d691101b9a4fb4ed591a1ca381fd7050637a5af1",
+        "bytes": 2363764
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "ProFont",
+    "alias": "ProFont",
+    "pack": "ProFont",
+    "bytes": 3835940,
+    "sha256": "186917bff8fe3d7aaf6a0151e7caf76ef2962f2dd825454dc42c3c7285c8f821",
+    "classic_family": "ProFontWindows Nerd Font Mono",
+    "family": "ProFontWindows Nerd Font Mono",
+    "faces": [
+      {
+        "file": "ProFontWindowsNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "ProFontWindows Nerd Font Mono",
+        "sha256": "b74a9cf119f766c0b7f3a8578d92fe34dc7dd452ea5df498767f46d4741b367d",
+        "bytes": 2369460
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "ProggyClean",
+    "alias": "ProggyCleanTT",
+    "pack": "ProggyClean",
+    "bytes": 2423052,
+    "sha256": "b7c0b6d558f92764fa26481d557ef867e6608e932d951a2aa8705b9fc6a50fd6",
+    "classic_family": "ProggyClean Nerd Font Mono",
+    "family": "ProggyClean Nerd Font Mono",
+    "faces": [
+      {
+        "file": "ProggyCleanNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "ProggyClean Nerd Font Mono",
+        "sha256": "65bb7631c49deebb6b1753b750e10b830d1be6f11eb059263e67136895194344",
+        "bytes": 2486116
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "RecMono",
+    "alias": "Recursive Mono",
+    "pack": "Recursive",
+    "bytes": 3819032,
+    "sha256": "fb1e116c950b021c42235345a23380b4516b8bb318c57ab0085bdb33068feb56",
+    "classic_family": "RecMonoLinear Nerd Font Mono",
+    "family": "RecMonoLinear Nerd Font Mono",
+    "faces": [
+      {
+        "file": "RecMonoLinearNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "RecMonoLinear Nerd Font Mono",
+        "sha256": "51a165c4ab36d9e6831e7a50bdf661864e76332baeb1c9073f1dfacae51f947d",
+        "bytes": 2716096
+      },
+      {
+        "file": "RecMonoLinearNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "RecMonoLinear Nerd Font Mono Bold",
+        "sha256": "e372b828b062dc7828a77e0da0496bf43bdfef8479143ef4f7fee9c834e02a93",
+        "bytes": 2717680
+      },
+      {
+        "file": "RecMonoLinearNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "RecMonoLinear Nerd Font Mono Italic",
+        "sha256": "9d9ab37b5b2b3a8ce9b4797acfaf77d5328831e5f5d41f4f029f1638fa5c6302",
+        "bytes": 2725148
+      },
+      {
+        "file": "RecMonoLinearNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "RecMonoLinear Nerd Font Mono Bold Italic",
+        "sha256": "7ee562b4bfb6d974f3c8a234d764869182918c48082dd61a28d1b0feee1abb35",
+        "bytes": 2718272
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "RobotoMono",
+    "alias": "RobotoMono",
+    "pack": "RobotoMono",
+    "bytes": 4188612,
+    "sha256": "61f53438b240a00c87c92dc2c372db0bbb264473b36a8144ea62babf787f8383",
+    "classic_family": "RobotoMono Nerd Font Mono",
+    "family": "RobotoMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "RobotoMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "RobotoMono Nerd Font Mono",
+        "sha256": "bed2c53786d6ca07be14c73371f23638e97261426028b119da4adf8c47b8fd13",
+        "bytes": 2572816
+      },
+      {
+        "file": "RobotoMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "RobotoMono Nerd Font Mono Bd",
+        "sha256": "e4937b80c45afdd6706834d8b9d5d8e575c0affcae8975b9b9844398f8d9d592",
+        "bytes": 2572972
+      },
+      {
+        "file": "RobotoMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "RobotoMono Nerd Font Mono It",
+        "sha256": "68252111b8ad592f244407b786a6e4379d3faff1e271f7797307a18ed92f682d",
+        "bytes": 2579160
+      },
+      {
+        "file": "RobotoMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "RobotoMono Nerd Font Mono Bd It",
+        "sha256": "fd6a83dbe9ca02aa1b1b20616e55d1bd5af864398ad4c8a637802ac38418068c",
+        "bytes": 2579388
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "ShureTechMono",
+    "alias": "Share Tech Mono",
+    "pack": "ShareTechMono",
+    "bytes": 2058628,
+    "sha256": "002de1c65aa0b1d61e71ff91ec3afc45a88cfeed26433796f00c8d264be66ffa",
+    "classic_family": "ShureTechMono Nerd Font Mono",
+    "family": "ShureTechMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "ShureTechMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "ShureTechMono Nerd Font Mono",
+        "sha256": "9a821c1499aeab3c7cb03ab606678ffaca681497d5e0f0aa96a610ba9ff92a01",
+        "bytes": 2336172
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "SauceCodePro",
+    "alias": "Source Code Pro",
+    "pack": "SourceCodePro",
+    "bytes": 3308312,
+    "sha256": "50ead7bb7addce27cf4b55f4fffb669b5f1899fece675fad623a2a75a478c8c7",
+    "classic_family": "SauceCodePro NFM",
+    "family": "SauceCodePro Nerd Font Mono",
+    "faces": [
+      {
+        "file": "SauceCodeProNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "SauceCodePro NFM",
+        "sha256": "cbfe6a91123b9d78a1b593cb2efa10a806a704490e3cea6b894078b86d67c0b1",
+        "bytes": 2495268
+      },
+      {
+        "file": "SauceCodeProNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "SauceCodePro NFM Bold",
+        "sha256": "fedd1dcdfc4228621075dc8a61190474aace7617aff61d1faca877d340a40ff6",
+        "bytes": 2491888
+      },
+      {
+        "file": "SauceCodeProNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "SauceCodePro NFM Italic",
+        "sha256": "a7f108988ed9c38001ba6e2554c537744d75ed326b7a64be1eacc0cb695969f2",
+        "bytes": 2455436
+      },
+      {
+        "file": "SauceCodeProNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "SauceCodePro NFM Bold Italic",
+        "sha256": "bc723ce781926ee93fbfb7585bd13e151f755ee2cdc08310e0e3200a753db8f3",
+        "bytes": 2458196
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "SpaceMono",
+    "alias": "SpaceMono",
+    "pack": "SpaceMono",
+    "bytes": 2289120,
+    "sha256": "c7d7ac234030c008dbd7a47bc577e624b8d9ae367860c0b4ba148b33374e74a1",
+    "classic_family": "SpaceMono Nerd Font Mono",
+    "family": "SpaceMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "SpaceMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "SpaceMono Nerd Font Mono",
+        "sha256": "193a8f8864bb1ca515ce86018e547ce2b3ac7d66a868f3afe425c002a9dec1de",
+        "bytes": 2415520
+      },
+      {
+        "file": "SpaceMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "SpaceMono Nerd Font Mono Bold",
+        "sha256": "0abf96475977dbe67f3cea9da17f487996d48e67aa7827c26fc75129bc7dd997",
+        "bytes": 2414488
+      },
+      {
+        "file": "SpaceMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "SpaceMono Nerd Font Mono Italic",
+        "sha256": "7586b906d899c307ac284866190293b3de44eede2d975f0d3f42a430bf4c1f8d",
+        "bytes": 2424892
+      },
+      {
+        "file": "SpaceMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "SpaceMono Nerd Font Mono Bold Italic",
+        "sha256": "fca45c3584e58299b0d9d56882640eacfc676f8b1995fad82f8da00d473a47ec",
+        "bytes": 2415284
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Symbols",
+    "alias": "Symbols Only",
+    "pack": "NerdFontsSymbolsOnly",
+    "bytes": 2362384,
+    "sha256": "01172f37db8543edb102e5cb5c64101c9f4686630804d49b419aa07b23a69996",
+    "classic_family": "Symbols Nerd Font Mono",
+    "family": "Symbols Nerd Font Mono",
+    "faces": [
+      {
+        "file": "SymbolsNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Symbols Nerd Font Mono",
+        "sha256": "fe471e538392f51910faab985fa8e192a39dd3426125edd15b71b3680df0e749",
+        "bytes": 2610012
+      }
+    ],
+    "symbol_only": true,
+    "proportional": false
+  },
+  {
+    "label": "Terminess",
+    "alias": "Terminus",
+    "pack": "Terminus",
+    "bytes": 2517124,
+    "sha256": "80c6431f5789a72dc7464ecce3ee820cdc0f0123585befada87b13876d2fda90",
+    "classic_family": "Terminess Nerd Font Mono",
+    "family": "Terminess Nerd Font Mono",
+    "faces": [
+      {
+        "file": "TerminessNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "Terminess Nerd Font Mono",
+        "sha256": "1f0b30594e217a4771770dbdcae90ecbf1620b8b15429d01a23481865cce4de8",
+        "bytes": 2747608
+      },
+      {
+        "file": "TerminessNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "Terminess Nerd Font Mono Bold",
+        "sha256": "cf1fb6943644d01fb8032a56e542af4c207d60b4d0eb80eb89cc0690ca3ae01a",
+        "bytes": 2749228
+      },
+      {
+        "file": "TerminessNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "Terminess Nerd Font Mono Italic",
+        "sha256": "86812c1732c453feade05dfaf10c2cee1de830fed1df0aa7452ce01a745b27f2",
+        "bytes": 2782024
+      },
+      {
+        "file": "TerminessNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Terminess Nerd Font Mono Bold Italic",
+        "sha256": "17ea3719e06979e47fcf3fc351ab2709a214efc8ce693072f059ae463d491fdc",
+        "bytes": 2798768
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "Tinos",
+    "alias": "Tinos",
+    "pack": "Tinos",
+    "bytes": 2041048,
+    "sha256": "70c5b9b6fac0c3bbb645b1470171023ddccd33ed70105ef41373f7af66f01129",
+    "classic_family": "Tinos Nerd Font",
+    "family": "Tinos Nerd Font",
+    "faces": [
+      {
+        "file": "TinosNerdFont-Regular.ttf",
+        "style": "Regular",
+        "full": "Tinos Nerd Font",
+        "sha256": "2b866077f46a38dbceaccb62f2606f65af29fbc0fcf9d828cfc1edf6a90a68f2",
+        "bytes": 2904032
+      },
+      {
+        "file": "TinosNerdFont-Bold.ttf",
+        "style": "Bold",
+        "full": "Tinos Nerd Font Bold",
+        "sha256": "d0c225d586e105b2ca4c05d0bf0a06b23e41aa8cab342a9066c2bbef0084ef86",
+        "bytes": 2882748
+      },
+      {
+        "file": "TinosNerdFont-Italic.ttf",
+        "style": "Italic",
+        "full": "Tinos Nerd Font Italic",
+        "sha256": "844e8c2ab81c5267f62361491db3b4cdf1815a801f0f944f4ff8b55414486e16",
+        "bytes": 2885580
+      },
+      {
+        "file": "TinosNerdFont-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Tinos Nerd Font Bold Italic",
+        "sha256": "adc25172e1a5f064e059f8f7beaddf5b1193134c5a1e2e78fb91d44fcb685ccb",
+        "bytes": 2886540
+      }
+    ],
+    "symbol_only": false,
+    "proportional": true
+  },
+  {
+    "label": "Ubuntu",
+    "alias": "Ubuntu",
+    "pack": "Ubuntu",
+    "bytes": 2805900,
+    "sha256": "e84b2dbb9e6303e6ce45f0c80e6a083b31fda329fd0de0dd21fb8f851be141bd",
+    "classic_family": "Ubuntu Nerd Font",
+    "family": "Ubuntu Nerd Font",
+    "faces": [
+      {
+        "file": "UbuntuNerdFont-Regular.ttf",
+        "style": "Regular",
+        "full": "Ubuntu Nerd Font",
+        "sha256": "c52a40fa70e12dc84d58e1bc0b9f65678876eac3d639657f8afd13e9f5a322bd",
+        "bytes": 2535756
+      },
+      {
+        "file": "UbuntuNerdFont-Bold.ttf",
+        "style": "Bold",
+        "full": "Ubuntu Nerd Font Bold",
+        "sha256": "ae798128c58f69abd8e4e57bc37056d200908cacd46831ff3656a12546a8f742",
+        "bytes": 2509300
+      },
+      {
+        "file": "UbuntuNerdFont-Italic.ttf",
+        "style": "Italic",
+        "full": "Ubuntu Nerd Font Italic",
+        "sha256": "fcc0ab3ede480d7a08f4871a5d6536b9ceb062f800c8c284e282942f2b14548c",
+        "bytes": 2564812
+      },
+      {
+        "file": "UbuntuNerdFont-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "Ubuntu Nerd Font Bold Italic",
+        "sha256": "b984210ff37ef3c31d511e144a5ea169ba5fd2845e7cba6eb0f02a3fa17078cf",
+        "bytes": 2522128
+      }
+    ],
+    "symbol_only": false,
+    "proportional": true
+  },
+  {
+    "label": "UbuntuMono",
+    "alias": "UbuntuMono",
+    "pack": "UbuntuMono",
+    "bytes": 2489284,
+    "sha256": "9c4d18e23e1ff809849fa0afec79ade67c58e22150c95ea373d22598c1ddea18",
+    "classic_family": "UbuntuMono Nerd Font Mono",
+    "family": "UbuntuMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "UbuntuMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "UbuntuMono Nerd Font Mono",
+        "sha256": "6ac1e06816ef535f4d28f564a855032783784731ff8c7c8ec62955a08bb83932",
+        "bytes": 2474552
+      },
+      {
+        "file": "UbuntuMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "UbuntuMono Nerd Font Mono Bold",
+        "sha256": "087dba61f187fc34ff7317de72b305f6c591311ab06f2c8009ad0d590d7d9ef6",
+        "bytes": 2458664
+      },
+      {
+        "file": "UbuntuMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "UbuntuMono Nerd Font Mono Italic",
+        "sha256": "e58637b8f4473e031eecdff18f494b727fc5b1544f3b5d53359572f6969f7f43",
+        "bytes": 2480756
+      },
+      {
+        "file": "UbuntuMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "UbuntuMono Nerd Font Mono Bold Italic",
+        "sha256": "b186eaaf05c6a6e065c112a1111f8e52b68d5e96cfbc4d146cc7e8b876b5da8a",
+        "bytes": 2484192
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "UbuntuSans",
+    "alias": "UbuntuSans",
+    "pack": "UbuntuSans",
+    "bytes": 4273464,
+    "sha256": "abcbf48bb68e2dd09d43dc0ea04f6878cc8ee46334a9f9ce52b51e06f31aa0d0",
+    "classic_family": "UbuntuSansMono NFM",
+    "family": "UbuntuSansMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "UbuntuSansMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "UbuntuSansMono NFM",
+        "sha256": "7934e268068b085be274cb695fa508d62ffab26cc5b05cdca629142199d617b8",
+        "bytes": 2502356
+      },
+      {
+        "file": "UbuntuSansMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "UbuntuSansMono NFM Bold",
+        "sha256": "f9bb69dd42a60c8b2a8efd16ab685a4192806d46171a011721cd937a4f059594",
+        "bytes": 2503496
+      },
+      {
+        "file": "UbuntuSansMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "UbuntuSansMono NFM Italic",
+        "sha256": "6121dc474394de77dc5a082603333e8ae5be6bc051a6a8c83f2b7ea4890a24f3",
+        "bytes": 2503468
+      },
+      {
+        "file": "UbuntuSansMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "UbuntuSansMono NFM Bold Italic",
+        "sha256": "9579ac9429d7f0a0b6c0b623873b3d800bd57dcaf620cc7adc0375a9fb00dec1",
+        "bytes": 2502364
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "VictorMono",
+    "alias": "VictorMono",
+    "pack": "VictorMono",
+    "bytes": 3715280,
+    "sha256": "c6c52657921835862314b7edbbccf5695146c1e6c5d3507c3deab88e555215ed",
+    "classic_family": "VictorMono NFM",
+    "family": "VictorMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "VictorMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "VictorMono NFM Regular",
+        "sha256": "9e43726e7c3ff61785a05a7f0691dde1a361cafaab849ae28467f84eb42ad7d1",
+        "bytes": 2528020
+      },
+      {
+        "file": "VictorMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "VictorMono NFM Bold",
+        "sha256": "1be17391d3e88e8c4cac97eedd6c053e551f076934a7b87ae04392549ea53681",
+        "bytes": 2533492
+      },
+      {
+        "file": "VictorMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "VictorMono NFM Italic",
+        "sha256": "f56aaa48a3f601b2fc7353e123d730d4b7bed6fc5f419ce930ee7f626b900ade",
+        "bytes": 2571492
+      },
+      {
+        "file": "VictorMonoNerdFontMono-Oblique.ttf",
+        "style": "Oblique",
+        "full": "VictorMono NFM Oblique",
+        "sha256": "c3106a3132f44c8229e916151e7013b7d7683e5bc501a711c72a9fe49ce39152",
+        "bytes": 2536632
+      },
+      {
+        "file": "VictorMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "VictorMono NFM Bold Italic",
+        "sha256": "e53d7f57877655ea017e3e3fa0ffe7069e8fb2969b0d5e2999a351816ece0880",
+        "bytes": 2581844
+      },
+      {
+        "file": "VictorMonoNerdFontMono-BoldOblique.ttf",
+        "style": "BoldOblique",
+        "full": "VictorMono NFM Bold Oblique",
+        "sha256": "011cb3fe049bcc7e72d5593650a0d4880ea60b8cc7d0e0942442ff244c5cf019",
+        "bytes": 2543696
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  },
+  {
+    "label": "ZedMono",
+    "alias": "ZedMono",
+    "pack": "ZedMono",
+    "bytes": 48514336,
+    "sha256": "0411af0883248778335d34bbad8e400466b638d5d896e15c2eb37cd9d4518321",
+    "classic_family": "ZedMono NFM",
+    "family": "ZedMono Nerd Font Mono",
+    "faces": [
+      {
+        "file": "ZedMonoNerdFontMono-Regular.ttf",
+        "style": "Regular",
+        "full": "ZedMono NFM",
+        "sha256": "331624c1876100a91b86acab15350b492bfb5d65e158a3c94a8a9da4820c34d9",
+        "bytes": 8217472
+      },
+      {
+        "file": "ZedMonoNerdFontMono-Bold.ttf",
+        "style": "Bold",
+        "full": "ZedMono NFM Bold",
+        "sha256": "f801a56ae912f7fbe3c7ff69733268de5305d49676fffe9c5e2a610da78996b0",
+        "bytes": 8218384
+      },
+      {
+        "file": "ZedMonoNerdFontMono-Italic.ttf",
+        "style": "Italic",
+        "full": "ZedMono NFM Italic",
+        "sha256": "81283ab288a7c7a2c83d046ad7aafde0417c6fabd8a77a83d8074f9e0ffaca24",
+        "bytes": 8423772
+      },
+      {
+        "file": "ZedMonoNerdFontMono-Oblique.ttf",
+        "style": "Oblique",
+        "full": "ZedMono NFM Oblique",
+        "sha256": "acc7a6546cf3eec55301437944e8d64269a5ae509cc46ebd5c3f5b4f72ab7852",
+        "bytes": 8406320
+      },
+      {
+        "file": "ZedMonoNerdFontMono-BoldItalic.ttf",
+        "style": "BoldItalic",
+        "full": "ZedMono NFM Bold Italic",
+        "sha256": "10acbe3cbc54d755806894a5f06c67e9a079fa2109509f4b333b2a4d011762b8",
+        "bytes": 8434132
+      },
+      {
+        "file": "ZedMonoNerdFontMono-BoldOblique.ttf",
+        "style": "BoldOblique",
+        "full": "ZedMono NFM Bold Oblique",
+        "sha256": "9bbf538ea1df0dd77f0505055b41cde332ac1c47f8ffe525741aaca552fc9847",
+        "bytes": 8418568
+      }
+    ],
+    "symbol_only": false,
+    "proportional": false
+  }
+]
