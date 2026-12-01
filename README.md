@@ -1,6 +1,6 @@
 # WTE · Window Theme Engine
 
-WTE is a Rust desktop app for Windows 11. Apply one palette across your wallpaper, Windows appearance, VS Code, Neovim, Windows Terminal, GlazeWM borders, and Rillshift borders and bar accent. Export a matching Oh My Posh prompt and themes for Chrome and Firefox. Start from one of three bundled presets or let WTE pick an accent and build a theme from a photograph. VS Code and Neovim share ExoVoid syntax colors in both modes, with darker ink for light backgrounds.
+WTE is a Rust desktop app for Windows 11. Apply one palette across your wallpaper, Windows appearance, mouse pointers, VS Code, Neovim, Windows Terminal, GlazeWM borders, and Rillshift borders and bar accent. Export a matching Oh My Posh prompt and themes for Chrome and Firefox. Start from one of three bundled presets or let WTE pick an accent and build a theme from a photograph. VS Code and Neovim share ExoVoid syntax colors in both modes, with darker ink for light backgrounds.
 
 [Install WTE](#install-wte) · [Build from source](#build-from-source) · [Apply a preset](#apply-a-preset) · [Restore previous settings](#restore-previous-settings) · [Create a custom theme](#create-a-custom-theme) · [Browser setup](#load-a-browser-theme) · [Screenshots](#screenshot-gallery)
 
@@ -8,9 +8,9 @@ WTE is a Rust desktop app for Windows 11. Apply one palette across your wallpape
 
 ## Install WTE
 
-Run `WTE-0.7.0-windows-x64-setup.exe`, then open **Window Theme Engine** from Start. Setup installs for your account in `%LOCALAPPDATA%\Programs\WTE`. To upgrade, close WTE and run the new installer. To uninstall, use **Settings → Apps → Installed apps → Window Theme Engine**. Your saved themes, pictures and restore points stay in `%LOCALAPPDATA%\WTE`. If you also want to undo applied themes, use **Library → Restore** before uninstalling.
+Run `WTE-0.8.0-windows-x64-setup.exe`, then open **Window Theme Engine** from Start. Setup installs for your account in `%LOCALAPPDATA%\Programs\WTE`. To upgrade, close WTE and run the new installer. To uninstall, use **Settings → Apps → Installed apps → Window Theme Engine**. Your saved themes, pictures and restore points stay in `%LOCALAPPDATA%\WTE`. If you also want to undo applied themes, use **Library → Restore** before uninstalling.
 
-For portable use, extract `WTE-0.7.0-windows-x64.zip` and double-click `wte.exe`.
+For portable use, extract `WTE-0.8.0-windows-x64.zip` and double-click `wte.exe`.
 
 WTE opens in **Library**. Select a card to preview its wallpaper and use its palette throughout the app. The **App · Light** or **App · Dark** button switches the window appearance independently of the selected theme. WTE remembers both choices. The editor follows draft palette changes as you make them. Each integration is optional. The apply results identify any enabled integration WTE could not find.
 
@@ -35,7 +35,7 @@ Install NSIS 3 on the build machine. On Windows the packager checks the standard
 cargo installer
 ```
 
-Cargo builds the x64 Windows release and packages it as `target/dist/WTE-0.7.0-windows-x64-setup.exe`. A custom `CARGO_TARGET_DIR` moves the `dist` folder there. The installer contains the application, fonts, wallpapers and license notices. It runs offline with standard user permissions.
+Cargo builds the x64 Windows release and packages it as `target/dist/WTE-0.8.0-windows-x64-setup.exe`. A custom `CARGO_TARGET_DIR` moves the `dist` folder there. The installer contains the application, fonts, wallpapers and license notices. It runs offline with standard user permissions.
 
 ### From Linux for Windows x64
 
@@ -92,6 +92,16 @@ Choose **Save theme** to copy the imported wallpaper to the local library and re
 | Oh My Posh | Exports a local prompt with a path, Git branch and command marker. Its stable filename lets the same shell profile follow subsequent WTE themes. [Oh My Posh configuration](https://ohmyposh.dev/docs/installation/customize) |
 | Chrome | Updates one unpacked Manifest V3 theme with colors for the frame, toolbar, tabs, address bar and new tab page. Chrome picks up the latest palette on its next full launch. [Chrome theme format](https://developer.chrome.com/docs/extensions/develop/ui/themes) |
 | Firefox | Exports a static WebExtension theme as a single XPI with colors for the frame, toolbar, tabs, address bar and new tab page. It declares the theme’s light or dark color scheme. [Firefox theme format](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/theme) |
+
+### Frosted glass pointers
+
+In **Theme editor → Components**, enable **Windows wallpaper, accent and mode** and **Frosted glass pointers**. Choose **Use wallpaper colors** to pick up a new photograph’s accent, or edit **Accent** yourself. The four-pointer preview updates as you edit. Save the theme and choose **Apply theme**. Presets and new themes include the pointers. In a theme saved before 0.8, turn on **Frosted glass pointers** to use the new set.
+
+The set covers 17 Windows roles. Each file contains 32, 48, 64, 96 and 128 px artwork with its own click point. The tinted center lets the background show through, and light and dark edges define the silhouette. Busy and working pointers use a static hourglass. Apps and games that draw their own pointers control their appearance.
+
+WTE stores the cursor files in `%LOCALAPPDATA%\WTE\cursors`. Windows Personalization applies them with the desktop theme. If Windows keeps the old pointers, check whether themes can change pointers in **Mouse Properties → Pointers**. **Library → Restore** returns to the saved desktop and pointer settings. [Microsoft cursor documentation](https://learn.microsoft.com/en-us/windows/win32/menurc/about-cursors)
+
+![All 17 frosted glass pointers in Sienna on a light surface and Blue Hour on a dark surface](docs/screenshots/frosted-pointers.png)
 
 ### Rillshift colors
 
@@ -155,7 +165,7 @@ Choose **Library → Restore → Restore settings**. WTE remembers each componen
 
 | Component | What to expect after Restore |
 | --- | --- |
-| Windows desktop | WTE opens a saved copy of your previous desktop theme, through Windows Personalization. It restores the wallpaper, accent and appearance mode, and reapplies separately assigned monitor wallpapers. |
+| Windows desktop | WTE opens a saved copy of your previous desktop theme, through Windows Personalization. It restores the wallpaper, accent, appearance mode and saved mouse pointer assignments, and reapplies separately assigned monitor wallpapers. |
 | Windows Terminal, VS Code and GlazeWM | WTE restores the original config files byte for byte and removes a settings file it created. It asks VS Code to uninstall any theme extension it installed. Reload the editor window. WTE requests a GlazeWM reload when the CLI is available. |
 | Rillshift | WTE restores each edited profile from its original bytes. It reloads the active profile when Rillshift is running and unpaused. |
 | Neovim | WTE restores existing files and removes the package files and startup hook it added. Restart Neovim. To check the detected profile, compare the paths in **Apply results** with `:echo stdpath('config')` and `:echo stdpath('data')`. |

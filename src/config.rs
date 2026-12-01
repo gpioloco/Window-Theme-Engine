@@ -334,15 +334,21 @@ pub fn nvim_palette(t: &Theme) -> String {
     out
 }
 
-pub fn desktop_theme(t: &Theme, wallpaper: &str) -> Result<Vec<u8>> {
+#[cfg(any(windows, test))]
+pub fn desktop_theme(
+    t: &Theme,
+    wallpaper: &str,
+    pointers: &crate::pointers::Scheme,
+) -> Result<Vec<u8>> {
     ensure!(
         !wallpaper.contains(['\r', '\n', '\0']),
         "Invalid wallpaper path."
     );
     let color = hex(t.palette.accent);
     let content = format!(
-        "[Theme]\r\nDisplayName=WTE {}\r\n\r\n[Control Panel\\Desktop]\r\nWallpaper={}\r\nTileWallpaper=0\r\nWallpaperStyle=10\r\n\r\n[VisualStyles]\r\nPath=%SystemRoot%\\resources\\Themes\\Aero\\Aero.msstyles\r\nColorStyle=NormalColor\r\nSize=NormalSize\r\nSystemMode={mode}\r\nAppMode={mode}\r\nAutoColorization=0\r\nColorizationColor=0xFF{}\r\n\r\n[MasterThemeSelector]\r\nMTSM=DABJDKT\r\n",
+        "[Theme]\r\nDisplayName=WTE {}\r\n\r\n{}\r\n[Control Panel\\Desktop]\r\nWallpaper={}\r\nTileWallpaper=0\r\nWallpaperStyle=10\r\n\r\n[VisualStyles]\r\nPath=%SystemRoot%\\resources\\Themes\\Aero\\Aero.msstyles\r\nColorStyle=NormalColor\r\nSize=NormalSize\r\nSystemMode={mode}\r\nAppMode={mode}\r\nAutoColorization=0\r\nColorizationColor=0xFF{}\r\n\r\n[MasterThemeSelector]\r\nMTSM=DABJDKT\r\n",
         t.name,
+        pointers.section()?,
         wallpaper,
         &color[1..],
         mode = t.mode.label(),

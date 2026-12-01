@@ -573,6 +573,7 @@ impl App {
         palette_readout(ui, &selected);
         let components = [
             (selected.desktop, "Windows"),
+            (selected.desktop && selected.pointers, "Pointers"),
             (selected.vscode, "VS Code"),
             (selected.nvim, "Neovim"),
             (selected.glaze, "GlazeWM"),
@@ -962,9 +963,53 @@ fn effects_section(ui: &mut Ui, t: &mut Theme) {
         effect(ui, "Film grain", &mut t.effects.grain);
     });
 }
+fn pointer_preview(ui: &mut Ui, accent: crate::theme::Rgb) {
+    use crate::pointers::{ROLES, render};
+    let id = ui.id().with("frosted-pointer-texture");
+    let cached = ui
+        .ctx()
+        .data(|data| data.get_temp::<(crate::theme::Rgb, TextureHandle)>(id));
+    let texture = if let Some((_, texture)) = cached.filter(|(rgb, _)| *rgb == accent) {
+        texture
+    } else {
+        let mut strip = image::RgbaImage::new(4 * 64, 64);
+        for (i, key) in ["Arrow", "Hand", "IBeam", "Wait"].iter().enumerate() {
+            let role = ROLES.iter().position(|r| r.key == *key).unwrap();
+            image::imageops::replace(&mut strip, &render(role, 64, accent), i as i64 * 64, 0);
+        }
+        let image = ColorImage::from_rgba_unmultiplied([256, 64], strip.as_raw());
+        let texture =
+            ui.ctx()
+                .load_texture("Frosted glass pointers", image, TextureOptions::LINEAR);
+        ui.ctx()
+            .data_mut(|data| data.insert_temp(id, (accent, texture.clone())));
+        texture
+    };
+    let (r, response) = ui.allocate_exact_size(vec2(144.0, 40.0), Sense::hover());
+    let (light, dark) = r.split_left_right_at_fraction(0.5);
+    ui.painter().rect_filled(light, 3, Color32::from_gray(228));
+    ui.painter().rect_filled(dark, 3, Color32::from_gray(45));
+    ui.painter().image(
+        texture.id(),
+        r.shrink2(vec2(8.0, 4.0)),
+        Rect::from_min_max(Pos2::ZERO, pos2(1.0, 1.0)),
+        Color32::WHITE,
+    );
+    response.on_hover_text("Normal select, link, text and busy pointers");
+}
+
 fn components_section(ui: &mut Ui, t: &mut Theme) {
     section(ui, "Components", |ui| {
         ui.checkbox(&mut t.desktop, "Windows wallpaper, accent and mode");
+        if t.desktop {
+            ui.indent("windows-pointers", |ui| {
+                ui.checkbox(&mut t.pointers, "Frosted glass pointers")
+                    .on_hover_text("Color the Windows pointer set with this theme’s accent");
+                if t.pointers {
+                    pointer_preview(ui, t.palette.accent);
+                }
+            });
+        }
         ui.checkbox(&mut t.vscode, "Visual Studio Code");
         if t.vscode {
             ui.add(TextEdit::singleline(&mut t.code_theme).background_color(ui.visuals().panel_fill).margin(Margin::symmetric(8,6)).hint_text("ExoVoid, or installed VS Code theme").desired_width(f32::INFINITY)).on_hover_text("Leave blank to use ExoVoid syntax with your palette. WTE installs the bundled ExoVoid theme through VS Code on first use.");

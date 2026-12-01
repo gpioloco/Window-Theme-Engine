@@ -170,7 +170,7 @@ mod platform {
             COINIT_APARTMENTTHREADED, COINIT_DISABLE_OLE1DDE, CoInitializeEx, CoUninitialize,
         },
         UI::{
-            Shell::{SEE_MASK_NOASYNC, SHELLEXECUTEINFOW, ShellExecuteExW},
+            Shell::{SEE_MASK_FLAG_NO_UI, SEE_MASK_NOASYNC, SHELLEXECUTEINFOW, ShellExecuteExW},
             WindowsAndMessaging::SW_SHOWNORMAL,
         },
     };
@@ -178,24 +178,42 @@ mod platform {
     pub fn desktop(point: &mut RestorePoint, root: &Path, t: &Theme) -> Result<String> {
         let image = wallpaper::render(&wallpaper::load(&t.wallpaper)?, t.effects);
         let photo = stored_asset(root, "renders", "jpg", &wallpaper::jpeg(&image)?)?;
-        let contents =
-            config::desktop_theme(t, photo.to_str().context("Invalid wallpaper filename")?)?;
+        let previous_pointers = crate::desktop::current_pointers()?;
         let base = directories::BaseDirs::new().context("Find the Windows user theme folder")?;
+        if let Some(theme) = point.changes.iter().find_map(|c| match c {
+            Change::Desktop { theme } => Some(theme),
+            _ => None,
+        }) {
+            if t.pointers {
+                crate::desktop::upgrade_pointer_snapshot(theme, &previous_pointers)?;
+            }
+        } else {
+            let theme = crate::desktop::snapshot(root, &previous_pointers)?;
+            point.remember(Change::Desktop { theme })?;
+        }
+        let pointers = if t.pointers {
+            crate::pointers::Scheme::install(point, root, t.palette.accent)?
+        } else {
+            previous_pointers
+        };
+        let contents = config::desktop_theme(
+            t,
+            photo.to_str().context("Invalid wallpaper filename")?,
+            &pointers,
+        )?;
         let hash = crate::store::asset_hash(&contents);
         let file = base
             .data_local_dir()
             .join("Microsoft/Windows/Themes")
             .join(format!("WTE-{hash:016x}.theme"));
-        if !point
-            .changes
-            .iter()
-            .any(|c| matches!(c, Change::Desktop { .. }))
-        {
-            let theme = crate::desktop::snapshot(root)?;
-            point.remember(Change::Desktop { theme })?;
-        }
         point.write(Component::Desktop, &file, &contents)?;
-        crate::desktop::activate(&file, &photo, &t.name, open_theme)
+        crate::desktop::activate(
+            &file,
+            &photo,
+            &t.name,
+            t.pointers.then_some(&pointers),
+            open_theme,
+        )
     }
 
     pub fn open_theme(file: &Path) -> Result<()> {
@@ -204,7 +222,7 @@ mod platform {
         // The shell handler can use COM. Finish the handoff before this worker exits.
         let mut request = SHELLEXECUTEINFOW {
             cbSize: std::mem::size_of::<SHELLEXECUTEINFOW>() as u32,
-            fMask: SEE_MASK_NOASYNC,
+            fMask: SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI,
             lpFile: path.as_ptr(),
             lpVerb: verb.as_ptr(),
             nShow: SW_SHOWNORMAL,
@@ -640,7 +658,7 @@ pub fn restore(root: &Path) -> Result<Report> {
         Change::Desktop { theme } => Some((i, theme)),
         _ => None,
     }) {
-        match crate::desktop::restore(theme, platform::open_theme) {
+        match crate::desktop::restore(theme, &root.join("cursors"), platform::open_theme) {
             Ok(()) => {
                 point.finish(i)?;
                 restored.push(Component::Desktop);
@@ -939,7 +957,7 @@ mod tests {
             .unwrap();
         assert!(vim.contains(&format!("@lsp.type.numberLiteral guifg={fg} ")));
         let ini: String = String::from_utf16(
-            &config::desktop_theme(&t, "local.jpg")?[2..]
+            &config::desktop_theme(&t, "local.jpg", &Default::default())?[2..]
                 .as_chunks::<2>()
                 .0
                 .iter()
@@ -1142,7 +1160,7 @@ mod tests {
     fn generated_theme_references_the_render_and_exact_argb_accent() -> Result<()> {
         let theme = Theme::preset(Photo::Sienna);
         let path = r"C:\Users\Joséphine\AppData\Local\WTE\renders\a.jpg";
-        let data = config::desktop_theme(&theme, path)?;
+        let data = config::desktop_theme(&theme, path, &Default::default())?;
         assert_eq!(data[..2], [0xff, 0xfe]);
         let ini = String::from_utf16(
             &data[2..]

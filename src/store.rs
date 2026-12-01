@@ -237,6 +237,7 @@ mod tests {
             "terminal",
             "terminal_fit",
             "rillshift",
+            "pointers",
         ] {
             legacy.as_object_mut().unwrap().remove(key);
         }
@@ -256,7 +257,13 @@ mod tests {
         assert_eq!(library.themes[0].palette, original.palette);
         library.app_mode = Appearance::Dark;
         let theme = &mut library.themes[0];
-        assert!(!theme.posh && !theme.terminal && !theme.terminal_fit && !theme.rillshift);
+        assert!(
+            !theme.posh
+                && !theme.terminal
+                && !theme.terminal_fit
+                && !theme.rillshift
+                && !theme.pointers
+        );
         theme.set_mode(Appearance::Light);
         theme.palette.accent = [40, 80, 100];
         let custom_light = theme.palette.clone();

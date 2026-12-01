@@ -101,6 +101,8 @@ pub struct Theme {
     alternate_palette: Option<Palette>,
     pub effects: Effects,
     pub desktop: bool,
+    #[serde(default)]
+    pub pointers: bool,
     pub vscode: bool,
     pub nvim: bool,
     pub glaze: bool,
@@ -186,6 +188,7 @@ impl Theme {
             alternate_palette: None,
             effects: Effects::default(),
             desktop: true,
+            pointers: true,
             vscode: true,
             nvim: true,
             glaze: true,

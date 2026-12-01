@@ -10,6 +10,7 @@ mod exovoid;
 #[cfg(any(windows, test))]
 mod nvim;
 mod palette;
+mod pointers;
 mod restore;
 #[cfg(windows)]
 mod rillshift;

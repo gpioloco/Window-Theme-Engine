@@ -1,4 +1,5 @@
 //! Capture the active Windows personalization before handing off a WTE .theme.
+use crate::pointers::{ROLES, Scheme};
 use anyhow::{Context, Result, ensure};
 use std::{
     ffi::{OsStr, OsString},
@@ -27,7 +28,8 @@ use windows_sys::Win32::{
     System::{
         Environment::ExpandEnvironmentStringsW,
         Registry::{
-            HKEY_CURRENT_USER, RRF_RT_REG_DWORD, RRF_RT_REG_EXPAND_SZ, RRF_RT_REG_SZ, RegGetValueW,
+            HKEY_CURRENT_USER, RRF_NOEXPAND, RRF_RT_REG_DWORD, RRF_RT_REG_EXPAND_SZ, RRF_RT_REG_SZ,
+            RegGetValueW,
         },
         WindowsProgramming::{GetPrivateProfileStringW, WritePrivateProfileStringW},
     },
@@ -65,7 +67,13 @@ fn reg(key: &str, name: &str, flags: u32, buf: &mut [u16]) -> Result<bool> {
 }
 fn string(key: &str, name: &str) -> Result<Option<OsString>> {
     let mut buf = vec![0; 32768];
-    Ok(reg(key, name, RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ, &mut buf)?.then(|| text(&buf)))
+    Ok(reg(
+        key,
+        name,
+        RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ | RRF_NOEXPAND,
+        &mut buf,
+    )?
+    .then(|| text(&buf)))
 }
 fn number(key: &str, name: &str) -> Result<Option<u32>> {
     let mut buf = [0; 2];
@@ -249,6 +257,98 @@ fn snapshot_wallpaper(directory: &Path, mut monitors: Vec<MonitorWallpaper>) -> 
 
 const THEMES: &str = r"Software\Microsoft\Windows\CurrentVersion\Themes";
 
+const CURSORS: &str = r"Control Panel\Cursors";
+
+pub fn current_pointers() -> Result<Scheme> {
+    let read = |key: &str| -> Result<String> {
+        let value = string(CURSORS, key)?
+            .unwrap_or_default()
+            .into_string()
+            .map_err(|_| anyhow::anyhow!("Invalid Windows pointer setting for {key}"))?;
+        ensure!(
+            !value.chars().any(char::is_control),
+            "Invalid Windows pointer setting for {key}"
+        );
+        Ok(value)
+    };
+    let mut scheme = Scheme {
+        name: read("")?,
+        ..Default::default()
+    };
+    for (role, path) in ROLES.iter().zip(&mut scheme.paths) {
+        *path = read(role.key)?;
+    }
+    Ok(scheme)
+}
+
+fn pointers_match(wanted: &Scheme) -> bool {
+    current_pointers().is_ok_and(|active| {
+        active.paths.iter().zip(&wanted.paths).all(|(a, b)| {
+            Path::new(a)
+                .as_os_str()
+                .eq_ignore_ascii_case(Path::new(b).as_os_str())
+        })
+    })
+}
+
+// Personalization may report the desktop before it releases the previous cursor files.
+fn previous_pointers_active(theme: &Path, folder: &Path) -> Result<bool> {
+    let ini = Ini(wide(theme));
+    for (role, live) in ROLES.iter().zip(current_pointers()?.paths) {
+        let wanted = ini.get(CURSORS, role.key);
+        if wanted.eq_ignore_ascii_case(OsStr::new(&live)) {
+            continue;
+        }
+        let path = expanded(OsStr::new(&live))?;
+        if !wanted.is_empty() {
+            if !path
+                .as_os_str()
+                .eq_ignore_ascii_case(expanded(&wanted)?.as_os_str())
+            {
+                return Ok(false);
+            }
+        } else if path
+            .ancestors()
+            .any(|p| p.as_os_str().eq_ignore_ascii_case(folder.as_os_str()))
+        {
+            // A blank entry requests a system default. Windows may resolve that
+            // to a stock file, but it must release WTE's files before cleanup.
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+// Older restore points may predate pointer capture. Keep any scheme they already
+// describe; otherwise add the live one before this feature first changes it.
+pub fn upgrade_pointer_snapshot(theme: &Path, live: &Scheme) -> Result<()> {
+    let mut keys = [0u16; 8];
+    let count = unsafe {
+        GetPrivateProfileStringW(
+            wide(CURSORS).as_ptr(),
+            ptr::null(),
+            ptr::null(),
+            keys.as_mut_ptr(),
+            keys.len() as u32,
+            wide(theme).as_ptr(),
+        )
+    };
+    if count == 0 {
+        let mut contents = fs::read(theme)?;
+        ensure!(
+            contents.starts_with(&[0xff, 0xfe]),
+            "Invalid saved Windows theme encoding"
+        );
+        contents.extend(
+            format!("\r\n{}", live.section()?)
+                .encode_utf16()
+                .flat_map(u16::to_le_bytes),
+        );
+        crate::store::atomic_write(theme, &contents)?;
+    }
+    Ok(())
+}
+
 fn current_theme() -> Result<Option<PathBuf>> {
     string(THEMES, "CurrentTheme")?
         .map(|v| expanded(&v))
@@ -318,9 +418,11 @@ pub fn activate(
     theme: &Path,
     wallpaper: &Path,
     name: &str,
+    pointers: Option<&Scheme>,
     open: impl FnOnce(&Path) -> Result<()>,
 ) -> Result<String> {
     if is_current(theme).unwrap_or(false)
+        && pointers.is_none_or(pointers_match)
         && with_desktop(|desktop| {
             let active = owned_string(unsafe { desktop.GetWallpaper(PCWSTR::null())? })?;
             Ok(Path::new(&active) == wallpaper)
@@ -331,6 +433,20 @@ pub fn activate(
     }
     let handoff = open(theme);
     if handoff.is_ok() && wait_for_theme(theme).unwrap_or(false) {
+        if let Some(scheme) = pointers {
+            let until = std::time::Instant::now() + std::time::Duration::from_secs(2);
+            while !pointers_match(scheme) {
+                if std::time::Instant::now() >= until {
+                    return Ok(format!(
+                        "Windows selected WTE {name}, but the pointer set was not confirmed. Check whether Mouse Properties allows themes to change pointers."
+                    ));
+                }
+                std::thread::sleep(std::time::Duration::from_millis(150));
+            }
+            return Ok(format!(
+                "Windows selected WTE {name} and its frosted glass pointers."
+            ));
+        }
         return Ok(format!("Windows selected WTE {name}."));
     }
     // Wallpaper has its own documented setter. The shell owns full-theme selection.
@@ -341,24 +457,42 @@ pub fn activate(
         }
         Ok(())
     }).with_context(|| format!("Windows did not confirm the theme or accept its wallpaper. Select WTE {name} in Personalization ({})", theme.display()))?;
+    let settings = if pointers.is_some() {
+        "accent, mode and mouse pointers"
+    } else {
+        "accent and mode"
+    };
     if let Err(error) = handoff {
         anyhow::bail!(
-            "Wallpaper applied. Opening the theme failed: {error:#}. Select WTE {name} in Personalization for the accent and mode."
+            "Wallpaper applied. Opening the theme failed: {error:#}. Select WTE {name} in Personalization for its {settings}."
         );
     }
     Ok(format!(
-        "Wallpaper applied. Windows has not confirmed the full theme. If needed, select WTE {name} in Personalization for its accent and mode."
+        "Wallpaper applied. Windows has not confirmed the full theme. If needed, select WTE {name} in Personalization for its {settings}."
     ))
 }
 
-pub fn restore(theme: &Path, open: impl FnOnce(&Path) -> Result<()>) -> Result<()> {
-    if !is_current(theme)? {
+pub fn restore(
+    theme: &Path,
+    pointer_folder: &Path,
+    open: impl FnOnce(&Path) -> Result<()>,
+) -> Result<()> {
+    if !is_current(theme)? || !previous_pointers_active(theme, pointer_folder)? {
         open(theme)?;
         ensure!(
             wait_for_theme(theme)?,
             "Windows has not confirmed the saved theme. Open {} in Personalization, then retry Restore.",
             theme.display()
         );
+    }
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(3);
+    while !previous_pointers_active(theme, pointer_folder)? {
+        ensure!(
+            std::time::Instant::now() < until,
+            "Windows has not confirmed the previous pointer settings. Apply {} in Personalization or select your previous scheme in Mouse Properties, then retry Restore.",
+            theme.display()
+        );
+        std::thread::sleep(std::time::Duration::from_millis(150));
     }
     let Some(data) = crate::store::read_optional(&theme.with_file_name("monitors.json"))? else {
         return Ok(());
@@ -392,7 +526,7 @@ pub fn restore(theme: &Path, open: impl FnOnce(&Path) -> Result<()>) -> Result<(
     })
 }
 
-pub fn snapshot(root: &Path) -> Result<PathBuf> {
+pub fn snapshot(root: &Path, pointers: &Scheme) -> Result<PathBuf> {
     const DESKTOP: &str = r"Control Panel\Desktop";
     let folder = root.join("restore-desktop");
     fs::create_dir_all(&folder)?;
@@ -414,6 +548,9 @@ pub fn snapshot(root: &Path) -> Result<PathBuf> {
         )?;
     copy_theme(&base, &target)?;
     let ini = Ini(wide(&target));
+    for (key, value) in pointers.entries() {
+        ini.set(CURSORS, key, value)?;
+    }
     // For a saved slideshow or Spotlight, keep the source and rotation settings.
     let dynamic =
         !ini.get("Slideshow", "Interval").is_empty() || ini.get(DESKTOP, "SpotlightEnabled") == "1";
@@ -468,6 +605,33 @@ pub fn snapshot(root: &Path) -> Result<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn captures_custom_pointers_once_for_an_older_restore_point() -> Result<()> {
+        // The live scheme can contain REG_SZ, REG_EXPAND_SZ, and missing roles.
+        current_pointers()?;
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("previous.theme");
+        let contents: Vec<u8> = "\u{feff}[Theme]\r\nDisplayName=Original\r\n"
+            .encode_utf16()
+            .flat_map(u16::to_le_bytes)
+            .collect();
+        fs::write(&path, contents)?;
+        let mut live = Scheme {
+            name: "Original scheme".into(),
+            ..Default::default()
+        };
+        live.paths[0] = r"%SystemRoot%\Cursors\original.cur".into();
+        live.paths[5] = r"C:\個人\text.cur".into();
+        upgrade_pointer_snapshot(&path, &live)?;
+        let saved = fs::read(&path)?;
+        upgrade_pointer_snapshot(&path, &Scheme::default())?;
+        assert_eq!(fs::read(&path)?, saved);
+        for (key, value) in live.entries() {
+            assert_eq!(Ini(wide(&path)).get(CURSORS, key), OsStr::new(value));
+        }
+        Ok(())
+    }
 
     #[test]
     fn recognizes_a_rewritten_theme_and_checks_its_accent_and_mode() -> Result<()> {

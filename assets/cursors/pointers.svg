@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2176" height="128" viewBox="0 0 544 32">
+  <!-- Original WTE artwork. Each 32-unit cell is a Windows pointer, in ROLES order.
+       Black and white encode the two outlines. Green encodes glass and blue the badge ink.
+       Regenerate the embedded 4x mask with: rsvg-convert pointers.svg -o mask.png -->
+  <defs>
+    <path id="arrow" d="M4 3 23 17.5 14.7 18.2 19.5 27.3 15.5 29.2 10.8 20 4.5 25Z"/>
+    <path id="glass" fill-rule="evenodd" d="M7 4H25V7C25 11 22.2 13.8 19 16C22.2 18.2 25 21 25 25V28H7V25C7 21 9.8 18.2 13 16C9.8 13.8 7 11 7 7ZM10 7C10.6 10.3 13.1 12.3 16 14.3C18.9 12.3 21.4 10.3 22 7ZM10.2 24.8H21.8L16 20Z"/>
+    <path id="cross" d="M15 3H17V12H15ZM20 15H29V17H20ZM15 20H17V29H15ZM3 15H12V17H3Z"/>
+    <path id="beam" d="M9 4H13Q15 4 16 5.7Q17 4 19 4H23V6H19Q17.4 6 17.4 8V24Q17.4 26 19 26H23V28H19Q17 28 16 26.3Q15 28 13 28H9V26H13Q14.6 26 14.6 24V8Q14.6 6 13 6H9Z"/>
+    <path id="pen" d="M4 27 6 19.5 21.5 4Q23 2.5 24.5 4L28 7.5Q29.5 9 28 10.5L12.5 26 4 28Z"/>
+    <path id="no" fill-rule="evenodd" d="M16 3.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 1 1 0-25Zm-7.6 7A9.4 9.4 0 0 0 21.5 23.6Zm15.2 11A9.4 9.4 0 0 0 10.5 8.4Z"/>
+    <path id="resize" d="M16 2.8 22.2 9.6H17.7V22.4H22.2L16 29.2 9.8 22.4H14.3V9.6H9.8Z"/>
+    <path id="move" d="M16 2.8 20.6 8.3H17.6V14.4H23.7V11.4L29.2 16 23.7 20.6V17.6H17.6V23.7H20.6L16 29.2 11.4 23.7H14.4V17.6H8.3V20.6L2.8 16 8.3 11.4V14.4H14.4V8.3H11.4Z"/>
+    <path id="up" d="M16 3 26 14H19V28H13V14H6Z"/>
+    <path id="hand" d="M10 17V5.2C10 2 14.7 2 14.7 5.2V13.2V11.7C14.7 9.4 18.7 9.4 18.9 12V13.3C19.1 10.9 22.9 11.2 23 13.8V15C23.4 13.1 26.8 13.6 26.8 16.2V20.8C26.8 23.6 24.9 26.8 23.8 29H13C12.4 27.3 11.5 26.4 10.3 24.9L4.7 18.5C2.8 16.1 5.3 13.8 7.3 15Z"/>
+    <g id="pointer"><use xlink:href="#arrow"/></g>
+    <g id="help"><use xlink:href="#arrow" transform="translate(0 1) scale(.85)"/><circle cx="23" cy="9" r="6.7"/></g>
+    <g id="working"><use xlink:href="#arrow" transform="translate(0 1) scale(.86)"/><use xlink:href="#glass" transform="translate(16 1) scale(.48)"/></g>
+    <g id="pin"><use xlink:href="#hand" transform="translate(0 1) scale(.85)"/><path fill-rule="evenodd" d="M24 2.5A5.8 5.8 0 0 1 29.8 8.3C29.8 12.4 25.8 15.2 24 17.7C22.2 15.2 18.2 12.4 18.2 8.3A5.8 5.8 0 0 1 24 2.5ZM24 6.2A2.2 2.2 0 1 0 24 10.6A2.2 2.2 0 1 0 24 6.2Z"/></g>
+    <g id="person"><use xlink:href="#hand" transform="translate(0 1) scale(.85)"/><circle cx="24.4" cy="5.8" r="3.2"/><path d="M19.4 14.8V14C19.4 8.9 29.4 8.9 29.4 14V14.8Z"/></g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 0)">
+      <use xlink:href="#pointer" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#pointer" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#pointer" fill="#0f0"/>
+    </g>
+    <g transform="translate(32 0)">
+      <use xlink:href="#help" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#help" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#help" fill="#0f0"/>
+      <path d="M20.7 7.2C20.8 3.9 26.6 4.3 25.6 7.7C25.2 9 23 9.1 23 10.7" fill="none" stroke="#00f" stroke-width="1.7"/><circle cx="23" cy="13" r="1" fill="#00f"/>
+    </g>
+    <g transform="translate(64 0)">
+      <use xlink:href="#working" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#working" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#working" fill="#0f0"/>
+    </g>
+    <g transform="translate(96 0)">
+      <use xlink:href="#glass" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#glass" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#glass" fill="#0f0"/>
+    </g>
+    <g transform="translate(128 0)">
+      <use xlink:href="#cross" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#cross" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#cross" fill="#0f0"/>
+    </g>
+    <g transform="translate(160 0)">
+      <use xlink:href="#beam" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#beam" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#beam" fill="#0f0"/>
+    </g>
+    <g transform="translate(192 0)">
+      <use xlink:href="#pen" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#pen" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#pen" fill="#0f0"/>
+      <path d="m6.6 20.3 5 5m8.8-19 5.3 5.3" fill="none" stroke="#00f" stroke-width="1.1"/>
+    </g>
+    <g transform="translate(224 0)">
+      <use xlink:href="#no" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#no" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#no" fill="#0f0"/>
+    </g>
+    <g transform="translate(256 0)">
+      <use xlink:href="#resize" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#resize" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#resize" fill="#0f0"/>
+    </g>
+    <g transform="translate(288 0) rotate(90 16 16)">
+      <use xlink:href="#resize" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#resize" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#resize" fill="#0f0"/>
+    </g>
+    <g transform="translate(320 0) rotate(-45 16 16)">
+      <use xlink:href="#resize" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#resize" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#resize" fill="#0f0"/>
+    </g>
+    <g transform="translate(352 0) rotate(45 16 16)">
+      <use xlink:href="#resize" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#resize" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#resize" fill="#0f0"/>
+    </g>
+    <g transform="translate(384 0)">
+      <use xlink:href="#move" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#move" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#move" fill="#0f0"/>
+    </g>
+    <g transform="translate(416 0)">
+      <use xlink:href="#up" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#up" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#up" fill="#0f0"/>
+    </g>
+    <g transform="translate(448 0)">
+      <use xlink:href="#hand" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#hand" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#hand" fill="#0f0"/>
+    </g>
+    <g transform="translate(480 0)">
+      <use xlink:href="#pin" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#pin" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#pin" fill="#0f0"/>
+    </g>
+    <g transform="translate(512 0)">
+      <use xlink:href="#person" fill="#000" stroke="#000" stroke-width="3.2"/>
+      <use xlink:href="#person" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+      <use xlink:href="#person" fill="#0f0"/>
+    </g>
+  </g>
+</svg>
