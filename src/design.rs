@@ -83,7 +83,7 @@ pub fn tab(ui: &mut Ui, label: &str, selected: bool, width: f32) -> Response {
         ui.painter().hline(
             r.left() + 4.0..=r.right() - 4.0,
             r.bottom() - 1.0,
-            Stroke::new(2.0_f32, line),
+            Stroke::new(1.5_f32, line),
         );
     }
     if response.has_focus() {
@@ -177,23 +177,55 @@ pub fn appearance(ctx: &Context, mode: Appearance, palette: &Palette) {
     ctx.set_style_of(theme, style);
 }
 
-pub fn logo(p: &Painter, r: Rect, palette: &Palette) {
-    p.rect_filled(r, 7, color(palette.accent));
-    let s = r.width() / 36.0;
-    let ink = readable(palette.text, palette.accent);
-    for (i, c) in [
-        color(ink),
-        color(mix(ink, palette.accent, 0.24)),
-        color(mix(ink, palette.accent, 0.48)),
-    ]
-    .into_iter()
-    .enumerate()
-    .rev()
-    {
-        let x = 5.5 + 6.6 * i as f32;
-        let points = [(x, 12.0), (x + 5.9, 9.0), (x + 11.1, 23.5), (x + 5.1, 27.0)]
-            .map(|(a, b)| r.min + vec2(a * s, b * s));
-        p.add(Shape::convex_polygon(points.to_vec(), c, Stroke::NONE));
+/// Three wallpaper proofs, drawn back to front. The fixed hit rectangle lets
+/// the sheets separate under the pointer without moving its hover target.
+pub fn wallpaper_mark(ui: &mut Ui) {
+    let (r, response) = ui.allocate_exact_size(vec2(42.0, 36.0), Sense::hover());
+    let lift = ui
+        .ctx()
+        .animate_bool_with_time(response.id, response.hovered(), 0.16);
+    let ground = ui.visuals().window_fill;
+    let outline = ui.visuals().weak_text_color();
+    let accent = ui.visuals().hyperlink_color;
+    let p = ui.painter();
+    for layer in 0..3 {
+        let i = layer as f32;
+        let center = r.center()
+            + vec2(
+                (i - 1.0) * (1.25 + 2.0 * lift),
+                6.0 - i * (4.0 + 2.2 * lift),
+            );
+        let project = |u: f32, v: f32| center + vec2(12.5 * u + 6.2 * v, -4.8 * u + 6.0 * v);
+        let top = layer == 2;
+        let ink = if top { accent } else { outline };
+        let corners = [
+            (-0.94, -1.),
+            (0.94, -1.),
+            (1., -0.92),
+            (1., 0.92),
+            (0.94, 1.),
+            (-0.94, 1.),
+            (-1., 0.92),
+            (-1., -0.92),
+        ];
+        let rim = corners.into_iter().map(|(u, v)| project(u, v)).collect();
+        p.add(Shape::convex_polygon(
+            rim,
+            ground,
+            Stroke::new(1.1_f32, ink),
+        ));
+        if top {
+            p.add(Shape::line(
+                vec![
+                    project(-0.74, 0.6),
+                    project(-0.18, -0.39),
+                    project(0.1, 0.12),
+                    project(0.32, -0.15),
+                    project(0.74, 0.6),
+                ],
+                Stroke::new(1.0_f32, ink),
+            ));
+        }
     }
 }
 

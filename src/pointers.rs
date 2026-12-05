@@ -186,7 +186,10 @@ impl Scheme {
             "glass-v1-{:02x}{:02x}{:02x}",
             accent[0], accent[1], accent[2]
         ));
-        let mut scheme = Self::default();
+        let mut scheme = Self {
+            name: format!("WTE Glass {}", crate::theme::hex(accent)),
+            ..Default::default()
+        };
         for (index, role) in ROLES.iter().enumerate() {
             let path = folder.join(format!("{}.cur", role.key));
             point.write(

@@ -34,7 +34,7 @@ use windows_sys::Win32::{
         WindowsProgramming::{GetPrivateProfileStringW, WritePrivateProfileStringW},
     },
     UI::WindowsAndMessaging::{
-        GetSystemMetrics, SM_CMONITORS, SPI_GETDESKWALLPAPER, SystemParametersInfoW,
+        GetSystemMetrics, SM_CMONITORS, SPI_GETDESKWALLPAPER, SPI_SETCURSORS, SystemParametersInfoW,
     },
 };
 
@@ -104,6 +104,19 @@ impl Ini {
         };
         ensure!(result != 0, "Could not capture {section} / {key}");
         Ok(())
+    }
+    fn has_section(&self, section: &str) -> bool {
+        let mut keys = [0u16; 8];
+        unsafe {
+            GetPrivateProfileStringW(
+                wide(section).as_ptr(),
+                ptr::null(),
+                ptr::null(),
+                keys.as_mut_ptr(),
+                keys.len() as u32,
+                self.0.as_ptr(),
+            ) != 0
+        }
     }
     fn get(&self, section: &str, key: &str) -> OsString {
         let mut buf = vec![0; 32768];
@@ -281,14 +294,81 @@ pub fn current_pointers() -> Result<Scheme> {
     Ok(scheme)
 }
 
-fn pointers_match(wanted: &Scheme) -> bool {
-    current_pointers().is_ok_and(|active| {
-        active.paths.iter().zip(&wanted.paths).all(|(a, b)| {
-            Path::new(a)
-                .as_os_str()
-                .eq_ignore_ascii_case(Path::new(b).as_os_str())
-        })
-    })
+fn same_pointer(a: &OsStr, b: &OsStr) -> Result<bool> {
+    Ok(a.eq_ignore_ascii_case(b)
+        || expanded(a)?
+            .as_os_str()
+            .eq_ignore_ascii_case(expanded(b)?.as_os_str()))
+}
+
+fn pointers_match(wanted: &Scheme) -> Result<bool> {
+    for (live, expected) in current_pointers()?.paths.iter().zip(&wanted.paths) {
+        if !same_pointer(live.as_ref(), expected.as_ref())? {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+fn refresh_pointers() -> Result<()> {
+    if unsafe { SystemParametersInfoW(SPI_SETCURSORS, 0, ptr::null_mut(), 0) } == 0 {
+        return Err(std::io::Error::last_os_error()).context("Reload the Windows system pointers");
+    }
+    Ok(())
+}
+
+// Personalization can accept the .theme without assigning its cursors when the
+// same theme was already selected. Repair just the current user's role values.
+fn assign_pointers(scheme: &Scheme) -> Result<()> {
+    use winreg::{
+        RegKey,
+        enums::{HKEY_CURRENT_USER, KEY_SET_VALUE, REG_EXPAND_SZ},
+        types::ToRegValue,
+    };
+    const POLICY: &str = r"Software\Policies\Microsoft\Windows\Personalization";
+    ensure!(
+        number(POLICY, "NoChangingMousePointers")?.unwrap_or(0) == 0
+            && number(
+                r"Software\Microsoft\Windows\CurrentVersion\Policies\Explorer",
+                "NoThemesTab"
+            )?
+            .unwrap_or(0)
+                == 0,
+        "Windows policy restricts personalization of mouse pointers."
+    );
+    ensure!(
+        number(THEMES, "ThemeChangesMousePointers")? != Some(0),
+        "Windows is set to keep your mouse pointers when themes change."
+    );
+    let key = RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(CURSORS, KEY_SET_VALUE)?;
+    for (role, path) in ROLES.iter().zip(&scheme.paths) {
+        let mut value = path.to_reg_value();
+        if path.contains('%') {
+            value.vtype = REG_EXPAND_SZ;
+        }
+        key.set_raw_value(role.key, &value)
+            .with_context(|| format!("Assign the {} pointer", role.key))?;
+    }
+    key.set_value("", &scheme.name)?;
+    Ok(())
+}
+
+fn activate_pointers(scheme: &Scheme) -> Result<()> {
+    // Let the asynchronous shell finish first. In the common case this returns
+    // immediately, including reapplication when only the live cache is stale.
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(2);
+    while !pointers_match(scheme)? {
+        if std::time::Instant::now() >= until {
+            assign_pointers(scheme)?;
+            ensure!(
+                pointers_match(scheme)?,
+                "Windows did not retain the requested pointer assignments."
+            );
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+    refresh_pointers()
 }
 
 // Personalization may report the desktop before it releases the previous cursor files.
@@ -322,18 +402,7 @@ fn previous_pointers_active(theme: &Path, folder: &Path) -> Result<bool> {
 // Older restore points may predate pointer capture. Keep any scheme they already
 // describe; otherwise add the live one before this feature first changes it.
 pub fn upgrade_pointer_snapshot(theme: &Path, live: &Scheme) -> Result<()> {
-    let mut keys = [0u16; 8];
-    let count = unsafe {
-        GetPrivateProfileStringW(
-            wide(CURSORS).as_ptr(),
-            ptr::null(),
-            ptr::null(),
-            keys.as_mut_ptr(),
-            keys.len() as u32,
-            wide(theme).as_ptr(),
-        )
-    };
-    if count == 0 {
+    if !Ini(wide(theme)).has_section(CURSORS) {
         let mut contents = fs::read(theme)?;
         ensure!(
             contents.starts_with(&[0xff, 0xfe]),
@@ -422,27 +491,26 @@ pub fn activate(
     open: impl FnOnce(&Path) -> Result<()>,
 ) -> Result<String> {
     if is_current(theme).unwrap_or(false)
-        && pointers.is_none_or(pointers_match)
         && with_desktop(|desktop| {
             let active = owned_string(unsafe { desktop.GetWallpaper(PCWSTR::null())? })?;
             Ok(Path::new(&active) == wallpaper)
         })
         .unwrap_or(false)
     {
+        if let Some(scheme) = pointers {
+            activate_pointers(scheme)?;
+            return Ok(format!(
+                "WTE {name} is active. Windows reloaded its frosted glass pointers."
+            ));
+        }
         return Ok(format!("WTE {name} is already active."));
     }
     let handoff = open(theme);
     if handoff.is_ok() && wait_for_theme(theme).unwrap_or(false) {
         if let Some(scheme) = pointers {
-            let until = std::time::Instant::now() + std::time::Duration::from_secs(2);
-            while !pointers_match(scheme) {
-                if std::time::Instant::now() >= until {
-                    return Ok(format!(
-                        "Windows selected WTE {name}, but the pointer set was not confirmed. Check whether Mouse Properties allows themes to change pointers."
-                    ));
-                }
-                std::thread::sleep(std::time::Duration::from_millis(150));
-            }
+            activate_pointers(scheme).with_context(|| {
+                format!("Windows selected WTE {name} but could not activate its pointers")
+            })?;
             return Ok(format!(
                 "Windows selected WTE {name} and its frosted glass pointers."
             ));
@@ -475,6 +543,7 @@ pub fn activate(
 pub fn restore(
     theme: &Path,
     pointer_folder: &Path,
+    changed_pointers: bool,
     open: impl FnOnce(&Path) -> Result<()>,
 ) -> Result<()> {
     if !is_current(theme)? || !previous_pointers_active(theme, pointer_folder)? {
@@ -487,12 +556,37 @@ pub fn restore(
     }
     let until = std::time::Instant::now() + std::time::Duration::from_secs(3);
     while !previous_pointers_active(theme, pointer_folder)? {
-        ensure!(
-            std::time::Instant::now() < until,
-            "Windows has not confirmed the previous pointer settings. Apply {} in Personalization or select your previous scheme in Mouse Properties, then retry Restore.",
-            theme.display()
-        );
+        if std::time::Instant::now() >= until {
+            let ini = Ini(wide(theme));
+            // A restore point from before pointer support may have no section.
+            // Never synthesize a blank scheme from such a snapshot.
+            ensure!(
+                changed_pointers && ini.has_section(CURSORS),
+                "Windows has not activated the saved pointer scheme."
+            );
+            let read = |key: &str| {
+                ini.get(CURSORS, key)
+                    .into_string()
+                    .map_err(|_| anyhow::anyhow!("Invalid saved pointer setting for {key}"))
+            };
+            let mut scheme = Scheme {
+                name: read("DefaultValue")?,
+                ..Default::default()
+            };
+            for (role, path) in ROLES.iter().zip(&mut scheme.paths) {
+                *path = read(role.key)?;
+            }
+            assign_pointers(&scheme)?;
+            ensure!(
+                previous_pointers_active(theme, pointer_folder)?,
+                "Windows did not restore the previous pointer assignments."
+            );
+            break;
+        }
         std::thread::sleep(std::time::Duration::from_millis(150));
+    }
+    if changed_pointers {
+        refresh_pointers()?;
     }
     let Some(data) = crate::store::read_optional(&theme.with_file_name("monitors.json"))? else {
         return Ok(());
@@ -605,6 +699,16 @@ pub fn snapshot(root: &Path, pointers: &Scheme) -> Result<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn compares_live_expanded_pointer_paths_with_the_saved_scheme() -> Result<()> {
+        let path = OsStr::new(r"%SystemRoot%\Cursors\Arrow.cur");
+        let expanded = expanded(path)?;
+        assert!(same_pointer(path, expanded.as_os_str())?);
+        assert!(same_pointer(OsStr::new(""), OsStr::new(""))?);
+        assert!(!same_pointer(path, OsStr::new(r"C:\WTE\Other.cur"))?);
+        Ok(())
+    }
 
     #[test]
     fn captures_custom_pointers_once_for_an_older_restore_point() -> Result<()> {

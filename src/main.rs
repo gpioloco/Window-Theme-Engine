@@ -1,6 +1,8 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 mod apply;
 mod browser;
+#[cfg(any(windows, test))]
+mod clogger;
 #[cfg_attr(not(any(windows, test)), allow(dead_code))]
 mod config;
 mod design;

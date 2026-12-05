@@ -572,6 +572,19 @@ fn desktop_components(point: &mut RestorePoint, report: &mut Report, root: &Path
     if t.glaze {
         report.record("GlazeWM", platform::glaze(point, t, &backups));
     }
+    if t.clogger {
+        let result = directories::BaseDirs::new()
+            .context("Locate roaming AppData")
+            .and_then(|base| {
+                crate::clogger::apply(
+                    point,
+                    &base.config_dir().join("clogger/settings.json"),
+                    &backups,
+                    t,
+                )
+            });
+        report.record(Component::Clogger.name(), result);
+    }
     if t.rillshift {
         report.record("Rillshift", crate::rillshift::apply(point, t, &backups));
     }
@@ -610,7 +623,15 @@ pub fn run(root: &Path, t: &Theme) -> Result<Report> {
     #[cfg(windows)]
     desktop_components(&mut point, &mut report, root, t);
     #[cfg(not(windows))]
-    if t.desktop || t.vscode || t.nvim || t.glaze || t.rillshift || t.terminal || t.terminal_fit {
+    if t.desktop
+        || t.vscode
+        || t.nvim
+        || t.glaze
+        || t.rillshift
+        || t.clogger
+        || t.terminal
+        || t.terminal_fit
+    {
         report.entries.push(Entry {
             component: "Desktop integrations",
             detail: "These components require Windows.".into(),
@@ -662,7 +683,11 @@ pub fn restore(root: &Path) -> Result<Report> {
         Change::Desktop { theme } => Some((i, theme)),
         _ => None,
     }) {
-        match crate::desktop::restore(theme, &root.join("cursors"), platform::open_theme) {
+        let cursors = root.join("cursors");
+        let changed_pointers = point.changes.iter().any(|change| matches!(change,
+            Change::File { component: Component::Desktop, path, .. } if path.starts_with(&cursors)
+        ));
+        match crate::desktop::restore(theme, &cursors, changed_pointers, platform::open_theme) {
             Ok(()) => {
                 point.finish(i)?;
                 restored.push(Component::Desktop);
@@ -766,6 +791,9 @@ pub fn restore(root: &Path) -> Result<Report> {
         }
         let detail = match component {
             Component::Desktop => "Restored the previous desktop theme.",
+            Component::Clogger => {
+                "Restored the previous Clogger settings. Clogger reloads them automatically."
+            }
             Component::Code => "Restored your previous VS Code setup. Reload the editor window.",
             Component::Neovim => {
                 "Restored the previous files. Restart Neovim to load your original configuration."

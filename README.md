@@ -1,16 +1,16 @@
 # WTE · Window Theme Engine
 
-WTE is a Rust desktop app for Windows 11. Apply one palette across your wallpaper, Windows appearance, mouse pointers, VS Code, Neovim, Windows Terminal, GlazeWM borders, and Rillshift borders and bar accent. Export a matching Oh My Posh prompt and themes for Chrome and Firefox. Start from one of three bundled presets or let WTE pick an accent and build a theme from a photograph. VS Code and Neovim share ExoVoid syntax colors in both modes, with darker ink for light backgrounds.
+WTE is a Rust desktop app for Windows 11. Apply one palette across your wallpaper, Windows appearance, mouse pointers, VS Code, Neovim, Windows Terminal, GlazeWM borders, and Rillshift borders and bar accent. Export a matching Oh My Posh prompt and themes for Chrome and Firefox. Clogger can follow the same palette and appearance mode. Start from one of three bundled presets or let WTE pick an accent and build a theme from a photograph. VS Code and Neovim share ExoVoid syntax colors in both modes, with darker ink for light backgrounds.
 
-[Install WTE](#install-wte) · [Build from source](#build-from-source) · [Apply a preset](#apply-a-preset) · [Restore previous settings](#restore-previous-settings) · [Create a custom theme](#create-a-custom-theme) · [Nerd Fonts](#nerd-fonts) · [Browser setup](#load-a-browser-theme) · [Screenshots](#screenshot-gallery)
+[Install WTE](#install-wte) · [Build from source](#build-from-source) · [Apply a preset](#apply-a-preset) · [Restore previous settings](#restore-previous-settings) · [Create a custom theme](#create-a-custom-theme) · [Library components](#manage-components-across-the-library) · [Nerd Fonts](#nerd-fonts) · [Browser setup](#load-a-browser-theme) · [Screenshots](#screenshot-gallery)
 
 ![WTE’s theme library with the Canopy forest wallpaper selected and the Sienna and Blue Hour presets beside it](docs/screenshots/theme-library.png)
 
 ## Install WTE
 
-Run `WTE-0.9.0-windows-x64-setup.exe`, then open **Window Theme Engine** from Start. Setup installs for your account in `%LOCALAPPDATA%\Programs\WTE`. To upgrade, close WTE and run the new installer. To uninstall, use **Settings → Apps → Installed apps → Window Theme Engine**. Your saved themes, pictures and restore points stay in `%LOCALAPPDATA%\WTE`. If you also want to undo applied themes, use **Library → Restore** before uninstalling.
+Run `WTE-0.10.0-windows-x64-setup.exe`, then open **Window Theme Engine** from Start. Setup installs for your account in `%LOCALAPPDATA%\Programs\WTE`. To upgrade, close WTE and run the new installer. To uninstall, use **Settings → Apps → Installed apps → Window Theme Engine**. Your saved themes, pictures and restore points stay in `%LOCALAPPDATA%\WTE`. If you also want to undo applied themes, use **Library → Restore** before uninstalling.
 
-For portable use, extract `WTE-0.9.0-windows-x64.zip` and double-click `wte.exe`.
+For portable use, build the Windows executable with Cargo and run `wte.exe` directly.
 
 WTE opens in **Library**. Select a card to preview its wallpaper and use its palette throughout the app. The **App · Light** or **App · Dark** button switches the window appearance independently of the selected theme. WTE remembers both choices. The editor follows draft palette changes as you make them. Each integration is optional. The apply results identify any enabled integration WTE could not find.
 
@@ -35,7 +35,7 @@ Install NSIS 3 on the build machine. On Windows the packager checks the standard
 cargo installer
 ```
 
-Cargo builds the x64 Windows release and packages it as `target/dist/WTE-0.9.0-windows-x64-setup.exe`. A custom `CARGO_TARGET_DIR` moves the `dist` folder there. The installer contains the application, fonts, wallpapers and license notices. It runs offline with standard user permissions.
+Cargo builds the x64 Windows release and packages it as `target/dist/WTE-0.10.0-windows-x64-setup.exe`. A custom `CARGO_TARGET_DIR` moves the `dist` folder there. The installer contains the application, fonts, wallpapers and license notices. It runs offline with standard user permissions.
 
 ### From Linux for Windows x64
 
@@ -60,7 +60,7 @@ Run `cargo test --locked` from the repository root. With `nvim` on `PATH`, `carg
 | Sienna | A red dune in Deadvlei, Namibia | Clay, copper and sand |
 | Blue Hour | The Dolomites above St. Magdalena at dusk | Midnight blue, periwinkle and ice |
 
-1. In **Library**, select a card in **Collection**. Switch between **Wallpaper** and **Editor** in the preview to see the photograph and a code sample in the selected palette.
+1. In **Library**, select a theme in the list. Switch between **Wallpaper** and **Editor** in the preview to see the photograph and a code sample in the selected palette.
 2. Select **Apply theme**. WTE asks Windows to select the new desktop theme and checks the active theme. If Windows still needs a selection, **Apply results** gives the exact name to choose in Personalization.
 3. Read **Apply results** for each enabled component. Restart open Neovim sessions after the first application. If GlazeWM reports that it saved the colors and requests a reload, use your GlazeWM reload binding or restart it.
 
@@ -73,11 +73,19 @@ Run `cargo test --locked` from the repository root. With `nvim` on `PATH`, `carg
 5. **Accent** supplies the Windows accent and Rillshift’s bar accent. It also supplies the focused border for GlazeWM and Rillshift. **Surface** supplies the unfocused border. Clear **Use palette** beside either border to choose its color independently.
 6. Under **Components**, select the applications to update. Leave the editor theme fields blank for ExoVoid syntax with wallpaper-based backgrounds, highlights and borders. Enter an installed VS Code theme or Neovim colorscheme name to use that editor's own theme.
 
-![Alpine Rain in the theme editor with WTE in dark mode, a light code preview, wallpaper effects and both browser components selected](docs/screenshots/theme-editor.png)
+![Alpine Rain in the theme editor with WTE in dark mode, a light code preview, wallpaper effects and component settings](docs/screenshots/theme-editor.png)
 
-Choose **Save theme** to copy the imported wallpaper to the local library and return to the collection. Under **Collection**, select **Custom** to find it again. The **Editor** preview shows how the colors read together. Select **Apply theme** when you want to update your setup.
+Choose **Save theme** to copy the imported wallpaper to the local library and return to the collection. In the library, select **Custom** to find it again. The **Editor** preview shows how the colors read together. Select **Apply theme** when you want to update your setup.
 
 ![The saved Alpine Rain theme in the Custom collection, with a code sample over the filtered wallpaper and the Apply theme button](docs/screenshots/saved-theme.png)
+
+## Manage components across the library
+
+Open **Components**, find **Clogger**, choose **On**, then **Apply to all themes**. This saves the switch on every preset and custom theme and sets the default for future themes. Each theme supplies its own colors. **Off** disables a component across the library. **Keep** preserves individual choices. Switches in the theme editor still let you make exceptions. To update the running applications, select a theme in **Library** and choose **Apply theme**.
+
+![Library components showing which themes have Clogger enabled and a change staged for the whole library](docs/screenshots/library-components.png)
+
+To remove a theme, select it in **Library**, choose **Delete theme…** beneath the preview and confirm the deletion. Deleting a custom theme removes its library entry. Wallpaper files, the current desktop and your restore point are kept. Deleted presets can be brought back with **Restore bundled presets** in the library.
 
 ## What WTE changes
 
@@ -88,6 +96,7 @@ Choose **Save theme** to copy the imported wallpaper to the local library and re
 | Neovim | WTE asks the installed Neovim for its config and data directories. If the executable is missing, it looks for an existing profile in Local and Roaming AppData, including `NVIM_APPNAME` and XDG overrides. It writes the colorscheme and its loader under `stdpath('data')/site/pack/wte/start/wte` and adds `after/plugin/wte-theme-engine.lua` under `stdpath('config')` for plugin managers such as lazy.nvim. Classic highlights, Tree-sitter captures and LSP token groups use colors from the same ExoVoid theme. After the initial restart, changes load on startup or when the frontend delivers `FocusGained`. [Neovim packages](https://neovim.io/doc/user/pack/) |
 | GlazeWM v3 | WTE edits the colors of the focused and unfocused borders in `%USERPROFILE%\.glzr\glazewm\config.yaml` or the absolute path in `GLAZEWM_CONFIG_PATH`. The existing border enablement, tile gaps and window rules are preserved. When colors change, WTE requests a reload and redraw through the GlazeWM CLI. Border effects require Windows 11. [GlazeWM configuration](https://github.com/glzr-io/glazewm#config-window-effects) |
 | Rillshift | Updates the focused and inactive border colors and the built-in bar’s accent in the active YAML profile. WTE uses `rillshift-cli.exe` to identify the running manager and reload its profile. When Rillshift is closed, WTE checks `RILLSHIFT_CONFIG_PATH`, then `PROJECTWM_CONFIG_PATH`, then `%USERPROFILE%\.rillshift\config.yaml`. Start Rillshift once to create or migrate its default profile. |
+| Clogger | WTE updates the 11 color roles in both palettes and selects the theme’s light or dark mode in the existing `%APPDATA%\clogger\settings.json`. Start Clogger once to create this file. Filters, color rules, scrolling and detail preferences are preserved. Clogger reloads the file while running. A custom `--settings` path is outside this integration. [Clogger settings](https://github.com/gpioloco/clogger#colors-settings-and-rules) |
 | Windows Terminal | WTE updates the named color scheme, profile defaults and explicit profile color overrides in existing Stable, Preview, Canary and unpackaged settings. It preserves JSONC comments. Presets include Terminal colors. Themes saved before 0.5 can opt in from the editor. [Windows Terminal settings paths](https://learn.microsoft.com/en-us/windows/terminal/faq#where-can-i-find-the-settings-file) |
 | Oh My Posh | Exports a local prompt with a path, Git branch and command marker. Its stable filename lets the same shell profile follow subsequent WTE themes. [Oh My Posh configuration](https://ohmyposh.dev/docs/installation/customize) |
 | Chrome | Updates one unpacked Manifest V3 theme with colors for the frame, toolbar, tabs, address bar and new tab page. Chrome picks up the latest palette on its next full launch. [Chrome theme format](https://developer.chrome.com/docs/extensions/develop/ui/themes) |
@@ -99,9 +108,17 @@ In **Theme editor → Components**, enable **Windows wallpaper, accent and mode*
 
 The set covers 17 Windows roles. Each file contains 32, 48, 64, 96 and 128 px artwork with its own click point. The tinted center lets the background show through, and light and dark edges define the silhouette. Busy and working pointers use a static hourglass. Apps and games that draw their own pointers control their appearance.
 
-WTE stores the cursor files in `%LOCALAPPDATA%\WTE\cursors`. Windows Personalization applies them with the desktop theme. If Windows keeps the old pointers, check whether themes can change pointers in **Mouse Properties → Pointers**. **Library → Restore** returns to the saved desktop and pointer settings. [Microsoft cursor documentation](https://learn.microsoft.com/en-us/windows/win32/menurc/about-cursors)
+WTE stores each accent’s 17 files under `%LOCALAPPDATA%\WTE\cursors\glass-v1-<hex>`. It asks Windows to reload the system pointers on every apply, including when the same theme is already selected. If Personalization selects a theme but leaves stale assignments, WTE repairs the current user’s pointer roles in `HKCU\Control Panel\Cursors` when Windows allows theme-driven pointer changes. Apply results reports restrictions or reload failures. **Library → Restore** reapplies the saved pointer assignments and refreshes them before removing WTE’s cursor files. [Windows cursor reload API](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfow)
 
 ![All 17 frosted glass pointers in Sienna on a light surface and Blue Hour on a dark surface](docs/screenshots/frosted-pointers.png)
+
+### Clogger colors
+
+The log stream, selection, controls and log severity text follow the theme. WTE uses the matching light and dark palettes saved in the theme. **Restore** recovers Clogger’s original settings file.
+
+| Sienna · Dark | Alpine Rain · Light |
+| --- | --- |
+| [![Clogger with Sienna’s brown surfaces and copper accents](docs/screenshots/clogger-sienna.png)](docs/screenshots/clogger-sienna.png) | [![Clogger’s log stream with the Alpine Rain light palette](docs/screenshots/clogger-alpine-rain.png)](docs/screenshots/clogger-alpine-rain.png) |
 
 ### Rillshift colors
 
@@ -195,11 +212,13 @@ WTE stores its restore point under `%LOCALAPPDATA%\WTE`. If you edited a file af
 
 Full restore points begin with version 0.4. WTE can also recover the earliest available VS Code backup from an older release and a GlazeWM backup when its other settings match the current profile. Earlier releases did not capture the original desktop or Neovim state.
 
-WTE runs with the current user’s privileges. Theme switching works offline without a service, scheduled task, startup entry, direct registry edits or editor extension downloads. The separate Nerd Fonts installer uses Windows’ HTTPS client and the current user’s standard Fonts registration under `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts`. Setup registers WTE in the current user’s Installed apps list. Local builds of the app and installer are unsigned. An organization’s application-control policy may require an approved or signed build. The repository includes the Rust source, dependency lockfile and Windows privilege manifest for review.
+WTE runs with the current user’s privileges. Theme switching works offline without a service, scheduled task, startup entry or editor extension downloads. The optional pointer repair writes only the current user’s mouse scheme name and role paths. The separate Nerd Fonts installer uses Windows’ HTTPS client and the current user’s standard Fonts registration under `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts`. Setup registers WTE in the current user’s Installed apps list. Local builds of the app and installer are unsigned. An organization’s application-control policy may require an approved or signed build. The repository includes the Rust source, dependency lockfile and Windows privilege manifest for review.
 
 ## Credits
 
 ExoVoid is by GinoPioLoco and uses the MIT license. WTE bundles the published 1.4.0 extension. Its Dark Soft Blue JSON matches the pinned source. [Theme source](https://github.com/gpioloco/ExoVoid/blob/58413770f8575c8835073f6d769c9951f46bbe55/themes/ExoVoidClassicSyntax_DarkSoftBlue.json) · [Extension listing](https://marketplace.visualstudio.com/items?itemName=GinoPioLoco.exovoid) · [ExoVoid license](assets/exovoid/LICENSE)
+
+The header’s stacked wallpaper sheets use Lucas Markes’s Hairline approach to isometric linework and hover motion, drawn directly in egui. [Hairline](https://github.com/lucasmarkes/hairline)
 
 The bundled photographs use the Unsplash License. The UI uses DM Sans under the SIL Open Font License. [Wallpaper credits](assets/wallpapers/CREDITS.md) · [Unsplash License](https://unsplash.com/license) · [DM Sans license](assets/fonts/OFL.txt)
 

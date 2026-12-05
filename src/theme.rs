@@ -109,6 +109,8 @@ pub struct Theme {
     #[serde(default)]
     pub rillshift: bool,
     #[serde(default)]
+    pub clogger: bool,
+    #[serde(default)]
     pub terminal: bool,
     #[serde(default)]
     pub terminal_fit: bool,
@@ -122,6 +124,44 @@ pub struct Theme {
     pub vim_scheme: String,
     pub focused: Option<Rgb>,
     pub unfocused: Option<Rgb>,
+}
+
+// The same typed options drive the library-wide controls and saved defaults.
+// Theme keeps its original, flat on-disk shape for existing libraries.
+macro_rules! component_options {
+    ($( $option:ident => $field:ident, $label:literal; )+) => {
+        #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
+        #[serde(rename_all = "snake_case")]
+        pub enum ThemeOption { $( $option, )+ }
+
+        impl ThemeOption {
+            pub const ALL: &'static [Self] = &[$( Self::$option, )+];
+            pub fn label(self) -> &'static str {
+                match self { $( Self::$option => $label, )+ }
+            }
+            pub fn enabled(self, theme: &Theme) -> bool {
+                match self { $( Self::$option => theme.$field, )+ }
+            }
+            pub fn set(self, theme: &mut Theme, enabled: bool) {
+                match self { $( Self::$option => theme.$field = enabled, )+ }
+            }
+        }
+    };
+}
+
+component_options! {
+    Desktop => desktop, "Windows desktop";
+    Pointers => pointers, "Frosted glass pointers";
+    Code => vscode, "Visual Studio Code";
+    Neovim => nvim, "Neovim";
+    Clogger => clogger, "Clogger";
+    Terminal => terminal, "Windows Terminal colors";
+    TerminalFit => terminal_fit, "Fit Terminal to tiled windows";
+    Posh => posh, "Oh My Posh";
+    Glaze => glaze, "GlazeWM borders";
+    Rillshift => rillshift, "Rillshift borders and accent";
+    Chrome => chrome, "Chrome";
+    Firefox => firefox, "Firefox";
 }
 
 impl Theme {
@@ -193,6 +233,7 @@ impl Theme {
             nvim: true,
             glaze: true,
             rillshift: true,
+            clogger: true,
             terminal: true,
             terminal_fit: false,
             posh: false,
@@ -265,6 +306,7 @@ impl Theme {
             self.desktop
                 || self.vscode
                 || self.nvim
+                || self.clogger
                 || self.rillshift
                 || self.glaze
                 || self.terminal

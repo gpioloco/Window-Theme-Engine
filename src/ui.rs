@@ -1,16 +1,17 @@
 mod font_browser;
+mod library_components;
 use crate::{
     apply,
     design::*,
     palette,
     store::{Library, Store},
-    theme::{Appearance, Effects, Palette, Photo, Theme, Wallpaper, hex},
+    theme::{Appearance, Effects, Palette, Photo, Theme, ThemeOption, Wallpaper, hex},
     wallpaper,
 };
 use anyhow::{Context as _, Result};
 use eframe::egui::*;
 use std::{
-    collections::HashMap,
+    collections::{BTreeMap, HashMap},
     path::PathBuf,
     sync::mpsc::{self, Receiver},
 };
@@ -19,6 +20,7 @@ use std::{
 enum Page {
     Library,
     Editor,
+    Components,
     Fonts,
 }
 #[derive(Clone, Copy, PartialEq)]
@@ -120,6 +122,8 @@ type PickResult = Result<Option<(PathBuf, PhotoSample)>>;
 pub struct App {
     picker: rfd::FileDialog,
     confirm_restore: bool,
+    delete_theme: Option<Theme>,
+    component_edits: BTreeMap<ThemeOption, bool>,
     pending_photo: Option<(PickFor, Receiver<PickResult>)>,
     store: Store,
     library: Library,
@@ -142,6 +146,8 @@ impl App {
             picker,
             pending_photo: None,
             confirm_restore: false,
+            delete_theme: None,
+            component_edits: BTreeMap::new(),
             store,
             library,
             styled: None,
@@ -158,28 +164,19 @@ impl App {
         }
     }
     fn themes(&self) -> Vec<Theme> {
-        Photo::ALL
-            .into_iter()
-            .map(Theme::preset)
-            .chain(self.library.themes.iter().cloned())
-            .collect()
+        self.library.all().collect()
     }
     fn current(&self) -> Theme {
         self.library
-            .themes
-            .iter()
+            .all()
             .find(|t| t.id == self.library.selected)
-            .cloned()
-            .or_else(|| {
-                Photo::ALL
-                    .into_iter()
-                    .map(Theme::preset)
-                    .find(|t| t.id == self.library.selected)
-            })
-            .unwrap_or_else(|| Theme::preset(Photo::Canopy))
+            .unwrap_or_else(|| self.library.with_defaults(Theme::preset(Photo::Canopy)))
     }
     fn start_edit(&mut self, new: bool) {
         let mut theme = self.current();
+        if new {
+            theme = self.library.with_defaults(theme);
+        }
         if new || !theme.id.starts_with("custom-") {
             theme.id = format!("custom-{}", crate::unique_id());
             theme.name = if new {
@@ -234,7 +231,10 @@ impl App {
                 self.photos.bases.insert(source.clone(), Ok(sample));
                 match target {
                     PickFor::NewTheme => match palette {
-                        Some(palette) => self.request_edit(Theme::from_wallpaper(&path, palette)),
+                        Some(palette) => self.request_edit(
+                            self.library
+                                .with_defaults(Theme::from_wallpaper(&path, palette)),
+                        ),
                         None => {
                             self.message = Some((
                                 "Could not create theme".into(),
@@ -320,7 +320,7 @@ impl App {
             ctx.request_repaint();
         });
     }
-    fn header(&mut self, ctx: &eframe::egui::Context, p: &Palette, margin: i8) {
+    fn header(&mut self, ctx: &eframe::egui::Context, margin: i8) {
         let style = ctx.style();
         TopBottomPanel::top("masthead")
             .frame(
@@ -329,13 +329,11 @@ impl App {
                     .inner_margin(Margin::symmetric(margin, 8)),
             )
             .show(ctx, |ui| {
-                let narrow = ui.available_width() < 725.0;
+                let narrow = ui.available_width() < 850.0;
                 ui.horizontal(|ui| {
-                    let (mark, _) = ui
-                        .allocate_exact_size(vec2(CONTROL_HEIGHT, CONTROL_HEIGHT), Sense::hover());
-                    logo(ui.painter(), mark, p);
+                    wallpaper_mark(ui);
                     ui.label(title("WTE", 20.0));
-                    if ui.available_width() > 880.0 {
+                    if ui.available_width() > 990.0 {
                         ui.label(muted("Window Theme Engine"));
                     }
                     if !narrow {
@@ -365,7 +363,7 @@ impl App {
                     });
                 });
                 if narrow {
-                    let width = (ui.available_width() - 2.0 * ui.spacing().item_spacing.x) / 3.0;
+                    let width = (ui.available_width() - 3.0 * ui.spacing().item_spacing.x) / 4.0;
                     ui.horizontal(|ui| self.navigation(ui, width));
                 }
             });
@@ -375,6 +373,7 @@ impl App {
         for (page, label) in [
             (Page::Library, "Library"),
             (Page::Editor, "Theme editor"),
+            (Page::Components, "Components"),
             (Page::Fonts, "Nerd Fonts"),
         ] {
             if tab(ui, label, self.page == page, width).clicked() {
@@ -402,9 +401,15 @@ impl App {
         let gap = 20.0;
         ui.horizontal_top(|ui| {
             ui.spacing_mut().item_spacing.x = gap;
+            let left = ui.cursor().min;
+            ui.painter().vline(
+                left.x + sidebar + gap * 0.5,
+                left.y..=left.y + height,
+                ui.visuals().window_stroke,
+            );
             column(ui, sidebar, |ui| self.theme_list(ui, Some(height)));
             column(ui, width - sidebar - gap, |ui| {
-                self.theme_workspace(ui, (height - 208.0).max(212.0));
+                self.theme_workspace(ui, (height - 249.0).max(180.0));
             });
         });
     }
@@ -412,7 +417,13 @@ impl App {
     fn theme_list(&mut self, ui: &mut Ui, height: Option<f32>) {
         ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
         let top = ui.cursor().top();
-        ui.label(title("Theme library", 24.0));
+        ui.horizontal(|ui| {
+            ui.label(title("Theme library", 24.0));
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                ui.label(small(format!("{} themes", self.library.all().count())))
+                    .on_hover_text("Themes in the library");
+            });
+        });
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 4.0;
             for (filter, label, width) in [
@@ -425,6 +436,22 @@ impl App {
                 }
             }
         });
+        if !self.library.hidden_presets.is_empty() && ui.link("Restore bundled presets").clicked() {
+            let mut library = self.library.clone();
+            library.hidden_presets.clear();
+            if library.selected.is_empty() {
+                library.selected = "canopy".into();
+            }
+            match self.store.save(&library) {
+                Ok(()) => {
+                    self.library = library;
+                    self.filter = Filter::All;
+                }
+                Err(e) => {
+                    self.message = Some(("Could not restore presets".into(), format!("{e:#}")))
+                }
+            }
+        }
         let list_height =
             height.map_or(168.0, |h| (h - (ui.cursor().top() - top) - 96.0).max(168.0));
         ScrollArea::vertical()
@@ -468,6 +495,8 @@ impl App {
                             ui.visuals().hyperlink_color,
                         );
                     }
+                    ui.painter()
+                        .hline(r.x_range(), r.bottom(), ui.visuals().window_stroke);
                     let thumb = Rect::from_min_size(r.min + vec2(12.0, 8.0), vec2(52.0, 36.0));
                     self.preview(ui, thumb, &t, CornerRadius::same(3), false);
                     let text = Rect::from_min_max(
@@ -505,7 +534,11 @@ impl App {
                     }
                 }
                 if empty {
-                    ui.label(muted("No custom themes yet"));
+                    ui.label(muted(if self.filter == Filter::Custom {
+                        "No custom themes yet"
+                    } else {
+                        "No themes in this collection"
+                    }));
                     if button(ui, "Create a theme", false).clicked() {
                         self.start_edit(true);
                     }
@@ -537,6 +570,13 @@ impl App {
     }
 
     fn theme_workspace(&mut self, ui: &mut Ui, photo_height: f32) {
+        if self.library.all().next().is_none() {
+            ui.label(title("Your theme library is empty", 24.0));
+            ui.label(muted(
+                "Create a theme from a wallpaper or restore the bundled presets.",
+            ));
+            return;
+        }
         let selected = self.current();
         ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
         ui.horizontal(|ui| {
@@ -589,6 +629,7 @@ impl App {
             (selected.nvim, "Neovim"),
             (selected.glaze, "GlazeWM"),
             (selected.rillshift, "Rillshift"),
+            (selected.clogger, "Clogger"),
             (selected.terminal || selected.terminal_fit, "Terminal"),
             (selected.posh, "Oh My Posh"),
             (selected.chrome, "Chrome"),
@@ -598,7 +639,23 @@ impl App {
         .filter_map(|(on, name)| on.then_some(name))
         .collect::<Vec<_>>()
         .join(" · ");
-        ui.label(muted(format!("Applies to   {components}")));
+        ui.separator();
+        ui.horizontal(|ui| {
+            let width = ui.available_width() - 115.0 - ui.spacing().item_spacing.x;
+            column(ui, width, |ui| {
+                ui.label(muted(format!("Applies to   {components}")));
+            });
+            if ui
+                .add_enabled_ui(self.job.is_none(), |ui| {
+                    control(ui, "Delete theme…", false, 115.0)
+                })
+                .inner
+                .on_hover_text("Remove this theme from the library")
+                .clicked()
+            {
+                self.delete_theme = Some(selected);
+            }
+        });
     }
 
     fn preview(
@@ -637,7 +694,9 @@ impl App {
 
     fn workspace_preview(&mut self, ui: &mut Ui, t: &Theme, height: f32) {
         let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::hover());
-        self.preview(ui, r, t, CornerRadius::same(6), true);
+        self.preview(ui, r, t, CornerRadius::same(3), true);
+        ui.painter()
+            .rect_stroke(r, 3, ui.visuals().window_stroke, StrokeKind::Inside);
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 4.0;
             for (code, name, width) in [(false, "Wallpaper", 80.0), (true, "Editor", 56.0)] {
@@ -806,6 +865,37 @@ impl App {
                 Err(mpsc::TryRecvError::Empty) => {}
             }
         }
+        if let Some(theme) = self.delete_theme.clone() {
+            let modal = Modal::new(Id::new("delete-theme")).show(ctx, |ui| {
+                ui.set_width(360.0);
+                ui.label(title("Delete theme?", 22.0));
+                ui.label(format!("Remove “{}” from your library? Your current desktop and wallpaper files are kept.", theme.name));
+                if self.draft.as_ref().is_some_and(|d| d.theme.id == theme.id && d.theme != d.original) {
+                    ui.label("Unsaved edits to this theme will also be discarded.");
+                }
+                if !theme.id.starts_with("custom-") { ui.label(muted("You can restore bundled presets from the library.")); }
+                ui.horizontal(|ui| {
+                    if button(ui, "Cancel", false).clicked() { self.delete_theme = None; }
+                    if button(ui, "Delete theme", true).clicked() {
+                        let mut library = self.library.clone();
+                        match library.delete(&theme.id).and_then(|()| self.store.save(&library)) {
+                            Ok(()) => {
+                                self.library = library;
+                                self.photos.previews.remove(&theme.id);
+                                if self.draft.as_ref().is_some_and(|d| d.theme.id == theme.id) { self.draft = None; }
+                                self.filter = Filter::All;
+                            },
+                            Err(e) => self.message = Some(("Could not delete theme".into(), format!("{e:#}"))),
+                        }
+                        self.delete_theme = None;
+                    }
+                });
+            });
+            if modal.should_close() {
+                self.delete_theme = None;
+            }
+            return;
+        }
         if self.confirm_restore {
             let modal = Modal::new(Id::new("restore-confirm")).show(ctx, |ui| {
                 ui.set_width(410.0);
@@ -916,11 +1006,11 @@ fn palette_readout(ui: &mut Ui, t: &Theme) {
             let left = r.left() + col as f32 * w;
             let origin = pos2(left, r.top());
             ui.painter().rect_filled(
-                Rect::from_min_size(origin, vec2(w, 8.0)),
+                Rect::from_min_size(origin, vec2(w, 16.0)),
                 0,
                 color(colors[i]),
             );
-            let label_rect = Rect::from_min_size(origin + vec2(0.0, 12.0), vec2(w, 40.0));
+            let label_rect = Rect::from_min_size(origin + vec2(0.0, 19.0), vec2(w, 36.0));
             let mut labels = ui.new_child(UiBuilder::new().max_rect(label_rect));
             labels.spacing_mut().item_spacing.y = 1.0;
             labels.add(Label::new(RichText::new(roles[i]).size(12.0)).truncate());
@@ -1055,6 +1145,7 @@ fn components_section(ui: &mut Ui, t: &mut Theme) {
                 "Load the exported theme in Firefox using the path in Apply results.",
             ));
         }
+        ui.checkbox(&mut t.clogger, "Clogger colors and mode");
         ui.checkbox(&mut t.terminal, "Windows Terminal colors");
         ui.checkbox(&mut t.terminal_fit, "Fit terminal to tiled windows")
                     .on_hover_text("Align inherited font metrics with the startup profile, remove padding, hide the scrollbar and allow smooth resizing. Restore recovers your original settings.");
@@ -1071,11 +1162,17 @@ fn components_section(ui: &mut Ui, t: &mut Theme) {
     });
 }
 fn section(ui: &mut Ui, name: &str, body: impl FnOnce(&mut Ui)) {
-    ui.label(title(name, 16.0));
+    ui.horizontal(|ui| {
+        ui.label(title(name, 16.0));
+        let r = ui.available_rect_before_wrap();
+        ui.painter().hline(
+            r.x_range(),
+            ui.min_rect().center().y,
+            ui.visuals().window_stroke,
+        );
+    });
     body(ui);
-    ui.add_space(4.0);
-    ui.separator();
-    ui.add_space(4.0);
+    ui.add_space(8.0);
 }
 fn effect(ui: &mut Ui, label: &str, value: &mut u8) {
     ui.horizontal(|ui| {
@@ -1161,7 +1258,7 @@ impl eframe::App for App {
         } else {
             24
         };
-        self.header(ctx, &palette, margin);
+        self.header(ctx, margin);
         CentralPanel::default()
             .frame(
                 Frame::new()
@@ -1178,6 +1275,7 @@ impl eframe::App for App {
                         match self.page {
                             Page::Library => self.library_ui(ui, height),
                             Page::Editor => self.editor_ui(ui, height),
+                            Page::Components => self.library_components(ui),
                             Page::Fonts => {
                                 if let Some((index, targets)) =
                                     self.fonts.show(ui, height, self.job.is_some())

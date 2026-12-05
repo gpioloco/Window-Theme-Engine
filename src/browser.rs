@@ -183,12 +183,9 @@ mod tests {
     fn browser_only_apply_exports_selected_components_and_reuses_paths() -> Result<()> {
         let tmp = tempfile::tempdir()?;
         let mut t = Theme::preset(Photo::Canopy);
-        t.desktop = false;
-        t.vscode = false;
-        t.nvim = false;
-        t.glaze = false;
-        t.rillshift = false;
-        t.terminal = false;
+        for option in crate::theme::ThemeOption::ALL {
+            option.set(&mut t, false);
+        }
         assert!(t.validate().is_err());
         t.chrome = true;
         t.name = r#"An "Alpine" morning"#.into();

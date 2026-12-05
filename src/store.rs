@@ -1,8 +1,8 @@
-use crate::theme::{Appearance, Theme};
+use crate::theme::{Appearance, Photo, Theme, ThemeOption};
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
 use std::{
-    collections::HashSet,
+    collections::{BTreeMap, HashSet},
     fs,
     io::{ErrorKind, Write},
     path::{Path, PathBuf},
@@ -12,6 +12,10 @@ use tempfile::NamedTempFile;
 #[derive(Clone, Serialize, Deserialize)]
 pub struct Library {
     pub themes: Vec<Theme>,
+    #[serde(default)]
+    component_defaults: BTreeMap<ThemeOption, bool>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hidden_presets: Vec<String>,
     #[serde(default = "default_selection")]
     pub selected: String,
     #[serde(default)]
@@ -31,10 +35,69 @@ impl Default for Library {
     fn default() -> Self {
         Self {
             themes: Vec::new(),
+            component_defaults: BTreeMap::new(),
+            hidden_presets: Vec::new(),
             selected: default_selection(),
             dark_accents_updated: true,
             app_mode: default_app_mode(),
         }
+    }
+}
+
+impl Library {
+    pub fn with_defaults(&self, mut theme: Theme) -> Theme {
+        for (&option, &enabled) in &self.component_defaults {
+            option.set(&mut theme, enabled);
+        }
+        theme
+    }
+
+    pub fn all(&self) -> impl Iterator<Item = Theme> + '_ {
+        Photo::ALL
+            .into_iter()
+            .map(|photo| self.with_defaults(Theme::preset(photo)))
+            .filter(|theme| !self.hidden_presets.contains(&theme.id))
+            .chain(self.themes.iter().cloned())
+    }
+
+    pub fn update_components(&self, changes: &BTreeMap<ThemeOption, bool>) -> Result<Self> {
+        let mut next = self.clone();
+        next.component_defaults.extend(changes);
+        for theme in &mut next.themes {
+            for (&option, &enabled) in changes {
+                option.set(theme, enabled);
+            }
+        }
+        for theme in Photo::ALL
+            .into_iter()
+            .map(|p| next.with_defaults(Theme::preset(p)))
+            .chain(next.themes.iter().cloned())
+        {
+            theme
+                .validate()
+                .with_context(|| format!("Check components for {}", theme.name))?;
+        }
+        Ok(next)
+    }
+
+    pub fn delete(&mut self, id: &str) -> Result<()> {
+        let index = self
+            .all()
+            .position(|t| t.id == id)
+            .context("Theme is no longer in the library.")?;
+        if let Some(custom) = self.themes.iter().position(|t| t.id == id) {
+            self.themes.remove(custom);
+        } else {
+            self.hidden_presets.push(id.to_owned());
+        }
+        if self.selected == id {
+            let remaining: Vec<_> = self.all().collect();
+            self.selected = remaining
+                .get(index.min(remaining.len().saturating_sub(1)))
+                .map(|t| t.id.clone())
+                .unwrap_or_default();
+        }
+        Ok(())
     }
 }
 
@@ -224,6 +287,41 @@ mod tests {
     use crate::theme::Photo;
 
     #[test]
+    fn bulk_edits_preserve_individual_choices_and_survive_deletion() -> Result<()> {
+        let mut library = Library::default();
+        let mut theme = Theme::preset(Photo::Sienna);
+        theme.id = "custom-original".into();
+        theme.clogger = false;
+        theme.pointers = false;
+        library.themes.push(theme.clone());
+        let choices = BTreeMap::from([(ThemeOption::Clogger, true), (ThemeOption::Firefox, true)]);
+        let library = library.update_components(&choices)?;
+        assert!(library.all().all(|t| t.clogger && t.firefox));
+        assert!(!library.themes[0].pointers);
+        assert_eq!(library.themes[0].palette, theme.palette);
+        let mut saved: Library = serde_json::from_str(&serde_json::to_string(&library)?)?;
+        saved.themes[0].firefox = false;
+        assert!(!saved.all().last().unwrap().firefox);
+        saved.selected = theme.id.clone();
+        saved.delete(&theme.id)?;
+        assert_eq!(saved.selected, "blue-hour");
+        for id in ["sienna", "canopy", "blue-hour"] {
+            saved.delete(id)?;
+        }
+        assert_eq!(saved.all().count(), 0);
+        assert!(saved.selected.is_empty());
+        saved.hidden_presets.clear();
+        assert_eq!(saved.all().filter(|t| t.firefox && t.clogger).count(), 3);
+        assert!(saved.with_defaults(theme).firefox);
+        assert!(
+            saved
+                .update_components(&ThemeOption::ALL.iter().map(|&o| (o, false)).collect())
+                .is_err()
+        );
+        Ok(())
+    }
+
+    #[test]
     fn legacy_library_and_independent_appearance_preferences_round_trip() -> Result<()> {
         let mut original = Theme::preset(Photo::Sienna);
         original.id = "custom-legacy".into();
@@ -237,6 +335,7 @@ mod tests {
             "terminal",
             "terminal_fit",
             "rillshift",
+            "clogger",
             "pointers",
         ] {
             legacy.as_object_mut().unwrap().remove(key);
@@ -261,6 +360,7 @@ mod tests {
             !theme.posh
                 && !theme.terminal
                 && !theme.terminal_fit
+                && !theme.clogger
                 && !theme.rillshift
                 && !theme.pointers
         );
