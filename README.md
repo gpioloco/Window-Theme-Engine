@@ -226,6 +226,14 @@ The bundled photographs use the Unsplash License. The UI uses DM Sans under the 
 
 The WTE screenshots show the Windows build running under Wine. The component screenshots show the generated themes loaded in isolated Linux application profiles. Select a thumbnail to open it at full size.
 
+| Theme library | Apply a component to all themes |
+| --- | --- |
+| [![Canopy selected in the theme library with its wallpaper and palette visible](docs/screenshots/theme-library.png)](docs/screenshots/theme-library.png) | [![The Components tab with Clogger set to On for all themes](docs/screenshots/library-components.png)](docs/screenshots/library-components.png) |
+
+| Clogger · Sienna, dark | Clogger · Alpine Rain, light |
+| --- | --- |
+| [![Clogger’s message stream with Sienna’s dark brown surfaces](docs/screenshots/clogger-sienna.png)](docs/screenshots/clogger-sienna.png) | [![Clogger’s message stream with Alpine Rain’s light blue surfaces](docs/screenshots/clogger-alpine-rain.png)](docs/screenshots/clogger-alpine-rain.png) |
+
 | Sienna preset | Blue Hour preset |
 | --- | --- |
 | [![Sienna with its copper and sand swatches and red dune wallpaper](docs/screenshots/preset-sienna.png)](docs/screenshots/preset-sienna.png) | [![Blue Hour with its mountain wallpaper and blue and periwinkle swatches](docs/screenshots/preset-blue-hour.png)](docs/screenshots/preset-blue-hour.png) |
