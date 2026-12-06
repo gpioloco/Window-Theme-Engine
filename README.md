@@ -1,5 +1,7 @@
 # WTE · Window Theme Engine
 
+**[Download WTE 0.10.0 for Windows x64 (.exe)](https://github.com/gpioloco/Window-Theme-Engine/releases/download/v0.10.0/WTE-0.10.0-windows-x64-setup.exe)**
+
 WTE is a Rust desktop app for Windows 11. Apply one palette across your wallpaper, Windows appearance, mouse pointers, VS Code, Neovim, Windows Terminal, GlazeWM borders, and Rillshift borders and bar accent. Export a matching Oh My Posh prompt and themes for Chrome and Firefox. Clogger can follow the same palette and appearance mode. Start from one of three bundled presets or let WTE pick an accent and build a theme from a photograph. VS Code and Neovim share ExoVoid syntax colors in both modes, with darker ink for light backgrounds.
 
 [Install WTE](#install-wte) · [Build from source](#build-from-source) · [Apply a preset](#apply-a-preset) · [Restore previous settings](#restore-previous-settings) · [Create a custom theme](#create-a-custom-theme) · [Library components](#manage-components-across-the-library) · [Nerd Fonts](#nerd-fonts) · [Browser setup](#load-a-browser-theme) · [Screenshots](#screenshot-gallery)
