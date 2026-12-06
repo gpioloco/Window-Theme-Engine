@@ -8,11 +8,8 @@ mod config;
 mod design;
 #[cfg(windows)]
 mod desktop;
-#[cfg(windows)]
-mod desktop_glow;
 mod exovoid;
 mod fonts;
-mod glow;
 #[cfg(any(windows, test))]
 mod nvim;
 mod palette;
@@ -47,15 +44,6 @@ fn unique_id() -> String {
 }
 
 fn main() -> eframe::Result {
-    #[cfg(windows)]
-    if let Some(mode) = std::env::args_os().nth(1)
-        && mode == "--desktop-glow"
-    {
-        if desktop_glow::run().is_err() {
-            std::process::exit(1);
-        }
-        return Ok(());
-    }
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
             .with_inner_size([1120.0, 737.0])

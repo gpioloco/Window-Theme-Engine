@@ -37,20 +37,9 @@ Function .onInit
     ${EndIf}
 FunctionEnd
 
-!define GLOW_RUN_KEY "Software\Microsoft\Windows\CurrentVersion\Run"
-
-!macro StopGlow
-    FindWindow $1 "WTE.DesktopGlow.1"
-    ${If} $1 != 0
-        SendMessage $1 ${WM_CLOSE} 0 0 /TIMEOUT=3000
-        Sleep 250
-    ${EndIf}
-!macroend
-
 Section "Install"
     SetShellVarContext current
     SetRegView 64
-    !insertmacro StopGlow
     SetOutPath "$INSTDIR"
     File "/oname=wte.exe" "${WTE_EXE}"
     File "/oname=ExoVoid-LICENSE.txt" "${SOURCE}\assets\exovoid\LICENSE"
@@ -72,18 +61,11 @@ Section "Install"
     WriteRegStr HKCU "${UNINSTALL_KEY}" "QuietUninstallString" '"$INSTDIR\uninstall.exe" /S'
     WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
     WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
-    ReadRegStr $0 HKCU "${GLOW_RUN_KEY}" "WTEDesktopGlow"
-    ${If} $0 == '"$INSTDIR\wte.exe" --desktop-glow'
-        Exec '"$INSTDIR\wte.exe" --desktop-glow'
-    ${EndIf}
 SectionEnd
 
 Section "Uninstall"
     SetShellVarContext current
     SetRegView 64
-    !insertmacro StopGlow
-    DeleteRegValue HKCU "${GLOW_RUN_KEY}" "WTEDesktopGlow"
-    Delete "$LOCALAPPDATA\WTE\desktop-glow.json"
     IfFileExists "$INSTDIR\wte.exe" 0 appRemoved
     ClearErrors
     Delete "$INSTDIR\wte.exe"

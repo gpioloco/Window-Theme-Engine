@@ -1,6 +1,6 @@
 # WTE · Window Theme Engine
 
-**[Download WTE 0.11.0 for Windows x64 (.exe)](https://github.com/gpioloco/Window-Theme-Engine/releases/download/v0.11.0/WTE-0.11.0-windows-x64-setup.exe)**
+**[Download WTE 0.10.0 for Windows x64 (.exe)](https://github.com/gpioloco/Window-Theme-Engine/releases/download/v0.10.0/WTE-0.10.0-windows-x64-setup.exe)**
 
 WTE is a Rust desktop app for Windows 11. Apply one palette across your wallpaper, Windows appearance, mouse pointers, VS Code, Neovim, Windows Terminal, GlazeWM borders, and Rillshift borders and bar accent. Export a matching Oh My Posh prompt and themes for Chrome and Firefox. Clogger can follow the same palette and appearance mode. Start from one of three bundled presets or let WTE pick an accent and build a theme from a photograph. VS Code and Neovim share ExoVoid syntax colors in both modes, with darker ink for light backgrounds.
 
@@ -10,7 +10,7 @@ WTE is a Rust desktop app for Windows 11. Apply one palette across your wallpape
 
 ## Install WTE
 
-Run `WTE-0.11.0-windows-x64-setup.exe`, then open **Window Theme Engine** from Start. Setup installs for your account in `%LOCALAPPDATA%\Programs\WTE`. To upgrade, close WTE and run the new installer. To uninstall, use **Settings → Apps → Installed apps → Window Theme Engine**. Your saved themes, pictures and restore points stay in `%LOCALAPPDATA%\WTE`. If you also want to undo applied themes, use **Library → Restore** before uninstalling.
+Run `WTE-0.10.0-windows-x64-setup.exe`, then open **Window Theme Engine** from Start. Setup installs for your account in `%LOCALAPPDATA%\Programs\WTE`. To upgrade, close WTE and run the new installer. To uninstall, use **Settings → Apps → Installed apps → Window Theme Engine**. Your saved themes, pictures and restore points stay in `%LOCALAPPDATA%\WTE`. If you also want to undo applied themes, use **Library → Restore** before uninstalling.
 
 For portable use, build the Windows executable with Cargo and run `wte.exe` directly.
 
@@ -37,7 +37,7 @@ Install NSIS 3 on the build machine. On Windows the packager checks the standard
 cargo installer
 ```
 
-Cargo builds the x64 Windows release and packages it as `target/dist/WTE-0.11.0-windows-x64-setup.exe`. A custom `CARGO_TARGET_DIR` moves the `dist` folder there. The installer contains the application, fonts, wallpapers and license notices. It runs offline with standard user permissions.
+Cargo builds the x64 Windows release and packages it as `target/dist/WTE-0.10.0-windows-x64-setup.exe`. A custom `CARGO_TARGET_DIR` moves the `dist` folder there. The installer contains the application, fonts, wallpapers and license notices. It runs offline with standard user permissions.
 
 ### From Linux for Windows x64
 
@@ -71,7 +71,7 @@ Run `cargo test --locked` from the repository root. With `nvim` on `PATH`, `carg
 1. In **Library**, choose **Theme from wallpaper…** and pick a local JPEG or PNG up to 40 megapixels. The native Windows file picker accepts a selection or **Cancel**. WTE reads the image in the background and opens an editable draft named after the file. It samples visible pixels locally, groups similar hues, and selects a prominent accent and a supporting color. Grayscale photos produce neutral palettes. WTE adjusts the extracted colors for contrast against the selected surfaces.
 2. To start from a preset instead, select its card and choose **New theme**. In the editor, **Choose local image…** replaces the wallpaper. **Use wallpaper colors** regenerates the six swatches from the selected image, including bundled wallpapers. You can tweak each swatch and rename the draft before saving.
 3. In **Color palette → Theme mode**, choose **Light** or **Dark** for this theme. Switching back restores the swatches you edited in that mode. **Use wallpaper colors** rebuilds both palettes from the photo. Dark themes use deeper accent and secondary swatches. WTE updates these two swatches in older dark palettes on upgrade. You can still edit their colors by hand.
-4. Adjust **Blur**, **Raindrops** and **Film grain** while watching the preview. The *Alpine Rain* example uses the Blue Hour photograph with blur at **8%**, raindrops at **74%** and film grain at **6%**. These three effects render into a still wallpaper.
+4. Adjust **Blur**, **Raindrops** and **Film grain** while watching the preview. The *Alpine Rain* example uses the Blue Hour photograph with blur at **8%**, raindrops at **74%** and film grain at **6%**. The effects render into a still wallpaper, so you can close WTE after applying it.
 5. **Accent** supplies the Windows accent and Rillshift’s bar accent. It also supplies the focused border for GlazeWM and Rillshift. **Surface** supplies the unfocused border. Clear **Use palette** beside either border to choose its color independently.
 6. Under **Components**, select the applications to update. Leave the editor theme fields blank for ExoVoid syntax with wallpaper-based backgrounds, highlights and borders. Enter an installed VS Code theme or Neovim colorscheme name to use that editor's own theme.
 
@@ -103,12 +103,6 @@ To remove a theme, select it in **Library**, choose **Delete theme…** beneath 
 | Oh My Posh | Exports a local prompt with a path, Git branch and command marker. Its stable filename lets the same shell profile follow subsequent WTE themes. [Oh My Posh configuration](https://ohmyposh.dev/docs/installation/customize) |
 | Chrome | Updates one unpacked Manifest V3 theme with colors for the frame, toolbar, tabs, address bar and new tab page. Chrome picks up the latest palette on its next full launch. [Chrome theme format](https://developer.chrome.com/docs/extensions/develop/ui/themes) |
 | Firefox | Exports a static WebExtension theme as a single XPI with colors for the frame, toolbar, tabs, address bar and new tab page. It declares the theme’s light or dark color scheme. [Firefox theme format](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/theme) |
-
-### Optional mouse glow
-
-In **Theme editor → Wallpaper effects**, turn on **Mouse glow**. Choose a color, a radius from **1–512 screen pixels**, softness and opacity from **0–100%**, and a follow delay from **0–1000 ms**. At zero softness the glow has a crisp edge. At full softness it fades from the center to the edge. Zero delay tracks the pointer immediately. Move the mouse over the wallpaper preview to try the settings, then **Save theme → Apply theme**.
-
-The glow is off by default for presets, new themes and existing libraries. Once applied, it appears over the exposed Windows desktop and yields to application windows. A small WTE helper keeps it running after you close the editor and resumes it at sign-in. Apply a theme with **Mouse glow** off, choose **Library → Restore**, or uninstall WTE to stop the helper and remove its sign-in entry. Each theme remembers its glow settings when you switch it off.
 
 ### Frosted glass pointers
 

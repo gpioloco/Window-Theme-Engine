@@ -667,12 +667,7 @@ impl App {
         full_preview: bool,
     ) {
         match self.photos.get(ui.ctx(), t) {
-            Ok(texture) => {
-                photo(ui.painter(), rect, &texture, radius);
-                if full_preview && t.mouse_glow {
-                    mouse_glow_preview(ui, rect, t);
-                }
-            }
+            Ok(texture) => photo(ui.painter(), rect, &texture, radius),
             Err(error) => {
                 ui.painter().rect_filled(
                     rect,
@@ -1068,90 +1063,8 @@ fn effects_section(ui: &mut Ui, t: &mut Theme) {
         effect(ui, "Blur", &mut t.effects.blur);
         effect(ui, "Raindrops", &mut t.effects.rain);
         effect(ui, "Film grain", &mut t.effects.grain);
-        ui.checkbox(&mut t.mouse_glow, "Mouse glow");
-        if t.mouse_glow {
-            let g = &mut t.glow;
-            ui.horizontal(|ui| {
-                ui.label("Glow color");
-                ui.color_edit_button_srgb(&mut g.color);
-                ui.label(small(hex(g.color)));
-            });
-            ui.label("Radius");
-            ui.add(Slider::new(&mut g.radius, 1..=512).suffix(" px"));
-            effect(ui, "Softness", &mut g.softness);
-            effect(ui, "Opacity", &mut g.opacity);
-            ui.label("Follow delay");
-            ui.add(Slider::new(&mut g.follow_ms, 0..=1000).suffix(" ms"))
-                .on_hover_text(
-                    "Zero follows the pointer immediately. Higher values ease toward it.",
-                );
-            ui.label(muted("Hover over the wallpaper to preview. Apply the theme to use the glow on your desktop."));
-        }
     });
 }
-fn mouse_glow_preview(ui: &Ui, rect: Rect, theme: &Theme) {
-    let id = ui.id().with(("mouse-glow-position", &theme.id));
-    let Some(target) = ui
-        .ctx()
-        .pointer_hover_pos()
-        .filter(|_| ui.rect_contains_pointer(rect))
-    else {
-        ui.ctx().data_mut(|d| d.remove::<Pos2>(id));
-        return;
-    };
-    let glow = theme.glow;
-    let old = ui.ctx().data(|d| d.get_temp::<Pos2>(id)).unwrap_or(target);
-    let [x, y] = glow.follow(
-        [old.x, old.y],
-        [target.x, target.y],
-        ui.input(|i| i.stable_dt),
-    );
-    let center = pos2(x, y);
-    ui.ctx().data_mut(|d| d.insert_temp(id, center));
-    if center.distance(target) > 0.25 {
-        ui.ctx().request_repaint();
-    }
-
-    // Cache one mask; color, opacity, position and radius only change the draw call.
-    let texture_id = Id::new("mouse-glow-mask");
-    let cached = ui
-        .ctx()
-        .data(|d| d.get_temp::<(u8, TextureHandle)>(texture_id));
-    let texture = if let Some((_, texture)) = cached.filter(|(s, _)| *s == glow.softness) {
-        texture
-    } else {
-        const SIDE: usize = 256;
-        let mask = crate::glow::Glow {
-            opacity: 100,
-            ..glow
-        };
-        let pixels = (0..SIDE * SIDE)
-            .map(|i| {
-                let unit = |n: usize| (n as f32 + 0.5) * (2.0 / SIDE as f32) - 1.0;
-                Color32::from_white_alpha(mask.alpha(unit(i % SIDE).hypot(unit(i / SIDE))))
-            })
-            .collect();
-        let texture = ui.ctx().load_texture(
-            "Mouse glow",
-            ColorImage::new([SIDE, SIDE], pixels),
-            TextureOptions::LINEAR,
-        );
-        ui.ctx()
-            .data_mut(|d| d.insert_temp(texture_id, (glow.softness, texture.clone())));
-        texture
-    };
-    let diameter = 2.0 * f32::from(glow.radius) / ui.ctx().pixels_per_point();
-    let [r, g, b] = glow.color;
-    ui.painter()
-        .with_clip_rect(rect.intersect(ui.clip_rect()))
-        .image(
-            texture.id(),
-            Rect::from_center_size(center, Vec2::splat(diameter)),
-            Rect::from_min_max(Pos2::ZERO, pos2(1.0, 1.0)),
-            Color32::from_rgba_unmultiplied(r, g, b, glow.alpha(0.0)),
-        );
-}
-
 fn pointer_preview(ui: &mut Ui, accent: crate::theme::Rgb) {
     use crate::pointers::{ROLES, render};
     let id = ui.id().with("frosted-pointer-texture");

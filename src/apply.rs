@@ -557,11 +557,6 @@ fn desktop_components(point: &mut RestorePoint, report: &mut Report, root: &Path
     if t.desktop {
         report.record("Windows desktop", platform::desktop(point, root, t));
     }
-    match crate::desktop_glow::apply(root, t) {
-        Ok(Some(detail)) => report.record("Mouse glow", Ok(detail)),
-        Err(e) => report.record("Mouse glow", Err(e)),
-        Ok(None) => (),
-    }
     if t.vscode {
         report.record(
             "Visual Studio Code",
@@ -629,7 +624,6 @@ pub fn run(root: &Path, t: &Theme) -> Result<Report> {
     desktop_components(&mut point, &mut report, root, t);
     #[cfg(not(windows))]
     if t.desktop
-        || t.mouse_glow
         || t.vscode
         || t.nvim
         || t.glaze
@@ -666,15 +660,6 @@ pub fn run(root: &Path, t: &Theme) -> Result<Report> {
 pub fn restore(root: &Path) -> Result<Report> {
     let mut point = restore_point(root)?;
     let mut report = Report::default();
-    #[cfg(windows)]
-    match crate::desktop_glow::disable(root) {
-        Ok(Some(detail)) => report.record("Mouse glow", Ok(detail)),
-        Err(e) => report.record("Mouse glow", Err(e)),
-        Ok(None) => (),
-    }
-    if point.changes.is_empty() && !report.entries.is_empty() {
-        return Ok(report);
-    }
     if point.changes.is_empty() {
         report.record(
             "Restore",

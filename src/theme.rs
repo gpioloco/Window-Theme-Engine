@@ -100,10 +100,6 @@ pub struct Theme {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     alternate_palette: Option<Palette>,
     pub effects: Effects,
-    #[serde(default)]
-    pub mouse_glow: bool,
-    #[serde(default)]
-    pub glow: crate::glow::Glow,
     pub desktop: bool,
     #[serde(default)]
     pub pointers: bool,
@@ -155,7 +151,6 @@ macro_rules! component_options {
 
 component_options! {
     Desktop => desktop, "Windows desktop";
-    MouseGlow => mouse_glow, "Mouse glow";
     Pointers => pointers, "Frosted glass pointers";
     Code => vscode, "Visual Studio Code";
     Neovim => nvim, "Neovim";
@@ -232,8 +227,6 @@ impl Theme {
             mode: Appearance::Dark,
             alternate_palette: None,
             effects: Effects::default(),
-            mouse_glow: false,
-            glow: Default::default(),
             desktop: true,
             pointers: true,
             vscode: true,
@@ -309,10 +302,8 @@ impl Theme {
                 .all(|v| v <= 100),
             "Effect strength must be between 0 and 100."
         );
-        self.glow.validate()?;
         ensure!(
-            self.mouse_glow
-                || self.desktop
+            self.desktop
                 || self.vscode
                 || self.nvim
                 || self.clogger
